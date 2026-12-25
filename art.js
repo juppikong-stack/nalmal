@@ -1,4 +1,4 @@
-/* 두뇌튼튼 낱말놀이 — 그림 (배경 6가지, 강아지·고양이 친구)
+/* 두뇌튼튼 낱말놀이 — 그림 (단계 배경 16가지와 첫 화면 달마다 배경 12가지, 강아지·고양이 친구)
    그림 파일 없이 코드로 그려서 용량이 아주 작습니다. */
 (function () {
 'use strict';
@@ -210,6 +210,321 @@ ART.THEMES = [
   { id: 'field', name: '유채꽃 들판', ic: '🌼', fx: 'petal2', draw: field },
   { id: 'night', name: '보름달 밤', ic: '🌕', fx: 'fly', draw: night }
 ];
+(function () {
+/* ---------- 새 배경 10가지 ---------- */
+function sky(id, st) { return '<defs>' + grad(id, st) + '</defs><rect width="400" height="860" fill="url(#' + id + ')"/>'; }
+function P(d, f, x) { return '<path d="' + d + '" fill="' + f + '"' + (x || '') + '/>'; }
+function LN(d, c, w, x) { return '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"' + (x || '') + '/>'; }
+function C(x, y, r, f, x2) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + f + '"' + (x2 || '') + '/>'; }
+function E(x, y, a, b, f, x2) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + a + '" ry="' + b + '" fill="' + f + '"' + (x2 || '') + '/>'; }
+function G(x, y, s, inner, rot) { return '<g transform="translate(' + (+x).toFixed(1) + ' ' + (+y).toFixed(1) + ') scale(' + (+s).toFixed(2) + ')' + (rot ? ' rotate(' + rot + ')' : '') + '">' + inner + '</g>'; }
+function petals(n, rx, ry, d, f) { var s = '', i; for (i = 0; i < n; i++) s += '<ellipse cy="-' + d + '" rx="' + rx + '" ry="' + ry + '" transform="rotate(' + (i * 360 / n) + ')" fill="' + f + '"/>'; return s; }
+
+function sunflower() { // 해바라기 언덕
+  var r = R(21), i, k, x, y, z, s = sky('sf1', [[0, '#7CC8F2'], [.6, '#D9F1FB'], [1, '#FFF6D6']]) + cloud(90, 190, 1, .95) + cloud(310, 260, .8, .9);
+  s += P('M0 560 Q90 505 200 545 T400 520 V860 H0Z', '#A9D383') + P('M0 610 Q120 570 240 600 T400 585 V860 H0Z', '#86BF5E');
+  s += G(318, 520, .95, '<path d="M-17 48 L-11 -20 H11 L17 48Z" fill="#FFF7E8" stroke="#C9A37A" stroke-width="2"/><path d="M-15 -18 Q0 -44 15 -18Z" fill="#D9574A"/><rect x="-6" y="24" width="12" height="24" rx="6" fill="#9B6B47"/>' + G(0, -14, 1, [0, 90, 180, 270].map(function (a) { return '<rect x="-5" y="-46" width="10" height="42" rx="2" fill="#fff" stroke="#C9A37A" stroke-width="1.5" transform="rotate(' + (a + 24) + ')"/>'; }).join('') + C(0, 0, 5, '#9B6B47')));
+  for (k = 0; k < 5; k++) for (i = 0; i < 9 - k; i++) {
+    z = .34 + k * .2; x = (i + .5 + (k % 2 ? .3 : -.1)) * 400 / (8.6 - k) + r() * 12 - 6; y = 622 + k * 48 + r() * 10;
+    s += LN('M' + x.toFixed(0) + ' ' + y.toFixed(0) + ' v' + (110 * z).toFixed(0), '#4E8F3A', 5 * z) + G(x + 11 * z, y + 48 * z, z, '<path d="M-11 6 Q8 -20 32 -8 Q18 14 -11 6Z" fill="#5DA544"/>') + G(x, y, z, petals(14, 6, 14, 21, '#FFC421') + petals(14, 4, 10, 18, '#FFDB57') + C(0, 0, 15, '#7A4A22') + C(0, 0, 9, '#5E3615'), r() * 20);
+  }
+  return svg(s);
+}
+function lotus() { // 연꽃 연못
+  var r = R(5), i, x, y, z, s = sky('lt1', [[0, '#BFE6EE'], [.6, '#F3FBEF'], [1, '#DDF3E2']]) + cloud(300, 200, .9, .8) + cloud(80, 270, .7, .7);
+  s += P('M0 545 Q70 470 150 520 Q230 455 310 515 Q360 480 400 505 V640 H0Z', '#A8D3B5') + P('M0 585 Q100 550 200 575 T400 560 V660 H0Z', '#7DBB87') + '<rect y="608" width="400" height="252" fill="#7FCBCB"/><rect y="608" width="400" height="60" fill="#A5DDD8" opacity=".6"/>';
+  s += G(292, 556, 1.25, '<path d="M-34 44 V4 M34 44 V4 M-12 44 V4 M12 44 V4" stroke="#B5452F" stroke-width="5"/><rect x="-42" y="26" width="84" height="7" fill="#C9694F"/><rect x="-46" y="42" width="92" height="8" rx="2" fill="#8D5B3A"/><path d="M-60 4 Q-46 0 -30 -20 Q-10 -36 0 -48 Q10 -36 30 -20 Q46 0 60 4 Q0 14 -60 4Z" fill="#4E6472"/>' + C(0, -49, 5, '#E0A93B'));
+  for (i = 0; i < 9; i++) s += LN('M' + (r() * 350).toFixed(0) + ' ' + (640 + r() * 200).toFixed(0) + ' q14 -5 28 0 t28 0', '#fff', 2.4, ' opacity=".55"');
+  for (i = 0; i < 17; i++) { y = 640 + i * 13; z = .5 + i * .055; x = (i * 149 + 40) % 420 - 5; s += G(x, y, z, E(0, 0, 40, 14, '#3F9B5B') + E(0, -2, 36, 11, '#5DB873') + '<path d="M0 -2 L38 -7 L36 4Z" fill="#7FCBCB"/>'); }
+  [[70, 678, .75], [215, 700, .8], [345, 725, 1], [120, 765, 1.25], [262, 800, 1.2], [30, 835, 1.1]].forEach(function (p) {
+    s += G(p[0], p[1], p[2], [-62, 62, -38, 38, -16, 16, 0].map(function (a, n) { return '<path d="M0 8 Q-13 -14 0 -40 Q13 -14 0 8Z" transform="rotate(' + a + ' 0 8)" fill="' + ['#F28DB2', '#F28DB2', '#F7A8C4', '#F7A8C4', '#FBC4D7', '#FBC4D7', '#FFDCE8'][n] + '"/>'; }).join('') + E(0, 8, 9, 5, '#FFD75E'));
+  });
+  return svg(s);
+}
+function hydrangea() { // 수국 정원
+  var r = R(31), cs = [['#7FA8EA', '#9DBDF2', '#6A92DB'], ['#B79AE8', '#CBB4F1', '#A282DB'], ['#F29BC1', '#F8B9D3', '#E681AE'], ['#8FD0E8', '#B4E2F2', '#74BEDB']], i, k, s = sky('hy1', [[0, '#C9DDF0'], [.6, '#EEF5FA'], [1, '#E3F1DC']]) + cloud(90, 200, 1.1, .9) + cloud(300, 250, 1, .9);
+  s += P('M0 560 Q110 510 220 550 T400 535 V860 H0Z', '#B9DBA8') + hanok(110, 556, .95, '#FBF3E4', '#5C6B78') + P('M0 610 Q200 580 400 605 V860 H0Z', '#9CCB86') + P('M165 860 Q212 740 196 604 H214 Q240 740 268 860Z', '#EADFCB');
+  for (i = 0; i < 6; i++) s += E(212 + (i % 2 ? 9 : -7) , 640 + i * 38, 11 + i * 2.6, 5 + i, '#CDBFA8');
+  function bush(x, y, z, c) {
+    var h = '', j; for (j = 0; j < 7; j++) h += '<path d="M0 10 Q' + (-30 + j * 10) + ' -10 ' + (-54 + j * 18) + ' ' + (18 - Math.abs(j - 3) * -4) + ' Q' + (-20 + j * 7) + ' 30 0 10Z" fill="' + (j % 2 ? '#4C9A55' : '#3E8748') + '"/>';
+    for (j = 0; j < 34; j++) { var a = r() * 6.28, d = Math.sqrt(r()) * 27; h += G(Math.cos(a) * d, -8 + Math.sin(a) * d * .85, .95 + r() * .3, '<path d="M0 0 Q-8 -8 0 -9 Q8 -8 0 0 Q8 8 9 0 Q8 -8 0 0 Q8 8 0 9 Q-8 8 0 0 Q-8 8 -9 0 Q-8 -8 0 0Z" fill="' + c[Math.floor(r() * 3)] + '"/><circle r="1.6" fill="#fff"/>', Math.floor(r() * 90)); }
+    return G(x, y, z, h);
+  }
+  for (k = 0; k < 4; k++) [[-1, 158 - k * 9], [-1, 88 - k * 14], [-1, 18 - k * 6], [1, 252 + k * 10], [1, 322 + k * 14], [1, 390 + k * 6]].forEach(function (p, n) { s += bush(p[1], 640 + k * 56 + (n % 3) * 10, .62 + k * .2, cs[(n + k) % 4]); });
+  return svg(s);
+}
+function tea() { // 초록 차밭
+  var i, s = sky('te1', [[0, '#A9DDF3'], [.55, '#EAF8F2'], [1, '#F6FBE0']]) + C(80, 180, 40, '#FFF3B8') + cloud(280, 200, 1, .95) + cloud(120, 290, .7, .8);
+  s += P('M0 540 Q80 440 170 510 Q260 430 400 520 V860 H0Z', '#B4DCC3') + P('M0 580 Q130 500 270 560 T400 545 V860 H0Z', '#93CB97');
+  var cl = ['#79BC63', '#5FA84E'];
+  for (i = 0; i < 9; i++) { var y = 585 + i * 32, b = 26 + i * 3; s += P('M-10 ' + (y + 30) + ' Q120 ' + (y - 42) + ' 260 ' + y + ' T410 ' + (y - 14) + ' V' + (y + 70) + ' H-10Z', '#C9B98C') + P('M-10 ' + (y + 34) + ' Q120 ' + (y - 36) + ' 260 ' + (y + 5) + ' T410 ' + (y - 8) + ' v' + b + ' Q340 ' + (y + b + 14) + ' 260 ' + (y + b + 2) + ' T-10 ' + (y + b + 30) + 'Z', cl[i % 2]) + LN('M-10 ' + (y + 38) + ' Q120 ' + (y - 32) + ' 260 ' + (y + 9) + ' T410 ' + (y - 4), '#A6DA84', 5); }
+  [[330, 520, .8], [366, 526, 1], [30, 545, .8]].forEach(function (p) { s += pine(p[0], p[1], p[2]); });
+  s += G(96, 668, 1.15, '<path d="M-15 40 Q-16 6 0 2 Q16 6 15 40Z" fill="#E98A9E"/><path d="M-13 14 Q-24 24 -14 32 M13 14 Q24 24 14 32" stroke="#F6D2B0" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cy="37" rx="19" ry="9" fill="#C89455"/><ellipse cy="33" rx="16" ry="6" fill="#6DB457"/><circle cy="-3" r="12" fill="#F6D2B0"/><circle cx="-4" cy="-1" r="1.6" fill="#3b2a1c"/><circle cx="5" cy="-1" r="1.6" fill="#3b2a1c"/><path d="M-3 4 Q1 7 5 4" stroke="#C0392B" stroke-width="1.6" fill="none"/><path d="M-24 -9 Q0 -34 24 -9 Q0 -3 -24 -9Z" fill="#E7C27D"/>');
+  return svg(s);
+}
+function bamboo() { // 대나무 숲
+  var r = R(8), i, x, w, y, s = sky('bb1', [[0, '#DDF3CF'], [.6, '#F5FBE4'], [1, '#CFE8B4']]) + C(200, 330, 170, '#FFFFF0', ' opacity=".75"');
+  function stalk(x, w, c1, c2) { var h = '<rect x="' + x + '" y="0" width="' + w + '" height="860" fill="' + c1 + '"/><rect x="' + (x + w * .18) + '" y="0" width="' + w * .2 + '" height="860" fill="' + c2 + '"/>', y; for (y = 30 + r() * 60; y < 860; y += 74 + w) h += '<rect x="' + (x - 1.5) + '" y="' + y.toFixed(0) + '" width="' + (w + 3) + '" height="4" rx="2" fill="#4B7F3C"/>'; return h; }
+  function leaf(x, y, z, d) { return G(x, y, z, [0, 28, 56, -24].map(function (a, n) { return '<path d="M0 0 Q20 -9 46 2 Q20 9 0 0Z" fill="' + ['#5BA548', '#79BC5E', '#4C9440', '#8CCB70'][n] + '" transform="scale(' + d + ' 1) rotate(' + a + ')"/>'; }).join('')); }
+  for (i = 0; i < 13; i++) s += '<g opacity=".45">' + stalk(i * 32 + r() * 12, 7, '#A9D18C', '#C3E2AA') + '</g>';
+  s += P('M0 650 Q200 612 400 650 V860 H0Z', '#A5CF7F') + P('M120 860 Q190 740 192 634 H212 Q222 740 300 860Z', '#EFE2C2');
+  [[8, 17], [44, 12], [82, 9], [302, 9], [334, 13], [372, 18]].forEach(function (p) { s += stalk(p[0], p[1], '#7DB85F', '#A4D583'); });
+  for (i = 0; i < 26; i++) { x = i % 2 ? r() * 105 : 295 + r() * 105; s += leaf(x, 60 + i * 27, .8 + r() * .5, i % 2 ? 1 : -1); }
+  for (i = 0; i < 8; i++) s += LN('M' + (i % 2 ? 60 + i * 10 : 330 - i * 10) + ' ' + (700 + i * 18) + ' l-5 -15 m5 15 l1 -19 m-1 19 l7 -14', '#6FAE4F', 3);
+  s += G(306, 742, 1.15, '<path d="M-26 34 Q-30 -4 0 -6 Q30 -4 26 34Z" fill="#fff"/>' + C(0, -20, 23, '#fff') + C(-18, -38, 8, '#2F3A35') + C(18, -38, 8, '#2F3A35') + '<ellipse cx="-9" cy="-20" rx="6" ry="8" fill="#2F3A35" transform="rotate(20 -9 -20)"/><ellipse cx="9" cy="-20" rx="6" ry="8" fill="#2F3A35" transform="rotate(-20 9 -20)"/>' + C(-8, -21, 2, '#fff') + C(8, -21, 2, '#fff') + E(0, -12, 4, 3, '#2F3A35') + '<path d="M-26 4 Q0 -8 26 4 Q24 18 12 10 Q0 6 -12 10 Q-24 18 -26 4Z" fill="#2F3A35"/>' + E(-15, 34, 11, 9, '#2F3A35') + E(15, 34, 11, 9, '#2F3A35'));
+  return svg(s);
+}
+function rice() { // 황금 들녘
+  var r = R(14), i, k, x, y, z, s = sky('ri1', [[0, '#6FBCEB'], [.6, '#CDEBF8'], [1, '#FFF3CF']]) + cloud(100, 180, .9) + cloud(300, 240, 1.1) + cloud(180, 330, .6, .8);
+  s += P('M0 540 Q70 450 160 515 Q250 440 330 505 Q370 480 400 500 V700 H0Z', '#8DB98A') + P('M0 580 Q200 545 400 575 V700 H0Z', '#B7C96F') + choga(82, 560, .85) + choga(150, 570, .6) + puff(r, 30, 555, 8, 18, 13, ['#D98E3A', '#E7A74C', '#C97B2E']);
+  s += P('M0 600 Q200 585 400 600 V860 H0Z', '#F0C04A') + P('M0 660 Q200 640 400 662 V860 H0Z', '#E9B23A') + P('M0 740 Q200 715 400 742 V860 H0Z', '#DDA02B') + LN('M0 658 Q200 638 400 660 M0 738 Q200 713 400 740', '#9CB552', 7);
+  for (k = 0; k < 5; k++) for (i = 0; i < 15; i++) { z = .5 + k * .17; x = i * 29 + r() * 14 - 8; y = 640 + k * 48 + r() * 10; s += G(x, y, z, LN('M0 24 Q0 0 10 -14 M0 24 Q-2 4 -10 -8 M0 24 Q4 6 17 -4', '#C58A1E', 2.4) + E(13, -15, 3.4, 8, '#FFDF7E', ' transform="rotate(55 13 -15)"') + E(-13, -8, 3.2, 7.5, '#FFDF7E', ' transform="rotate(-55 -13 -8)"') + E(20, -3, 3.2, 7, '#FFDF7E', ' transform="rotate(70 20 -3)"')); }
+  s += G(300, 650, 1.35, '<path d="M0 74 V-6 M-42 8 H42" stroke="#8A5A33" stroke-width="6" stroke-linecap="round"/><path d="M-38 -2 H38 V17 H17 L21 52 H-21 L-17 17 H-38Z" fill="#4F86C6"/><path d="M0 -2 V52" stroke="#3A6CA5" stroke-width="2"/><rect x="-12" y="26" width="12" height="12" fill="#F2B84B"/>' + C(0, -17, 15, '#FBE6C3') + C(-5, -18, 2, '#3b2a1c') + C(5, -18, 2, '#3b2a1c') + '<path d="M-5 -11 Q0 -7 5 -11" stroke="#C0392B" stroke-width="2" fill="none"/><path d="M-27 -24 Q0 -52 27 -24 Q0 -18 -27 -24Z" fill="#D9A84E"/>');
+  [[120, 420], [150, 405], [230, 430]].forEach(function (p) { s += LN('M' + p[0] + ' ' + p[1] + ' q7 -8 13 0 q7 -8 13 0', '#5B5148', 2.4); });
+  return svg(s);
+}
+function cosmos() { // 코스모스 길
+  var r = R(17), c = ['#F27FB0', '#F9B2D0', '#FFFFFF', '#D9488B', '#F598C1'], i, x, y, z, s = sky('cs1', [[0, '#5FB1E8'], [.6, '#C3E6F8'], [1, '#FDEFF4']]) + cloud(90, 200, .9) + cloud(290, 170, .7) + cloud(320, 310, 1, .9);
+  s += P('M0 560 Q120 490 240 545 T400 520 V860 H0Z', '#9CC98F') + P('M0 605 Q200 575 400 602 V860 H0Z', '#83B86B') + P('M140 860 Q200 730 222 592 H236 Q262 730 300 860Z', '#F3E3C5');
+  s += G(228, 640, .8, '<g fill="none" stroke="#39485A" stroke-width="4"><circle cx="-34" cy="20" r="22"/><circle cx="38" cy="20" r="22"/><path d="M-34 20 L-12 -10 L26 -10 L4 20Z M-12 -10 L4 20 M38 20 L24 -22 H34 M-17 -18 H-3" stroke="#E0533D" stroke-width="5"/></g><path d="M24 -20 h26 l-4 18 h-18Z" fill="#C89455"/>' + G(32, -24, .5, petals(8, 5, 9, 11, '#F27FB0') + C(0, 0, 5, '#FFD43B')) + G(44, -23, .45, petals(8, 5, 9, 11, '#fff') + C(0, 0, 5, '#FFD43B')));
+  for (i = 0; i < 74; i++) { z = .38 + i * .0125; y = 615 + i * 3.1; var e = 150 - (y - 615) * .1; x = i % 2 ? r() * e : 400 - r() * e; s += LN('M' + x.toFixed(0) + ' ' + y.toFixed(0) + ' q' + (r() * 10 - 5).toFixed(0) + ' ' + (30 * z).toFixed(0) + ' 0 ' + (66 * z).toFixed(0), '#4F9A48', 2.4 * z) + G(x, y, z, petals(8, 5.6, 9.5, 11.5, c[Math.floor(r() * 5)]) + C(0, 0, 5.5, '#FFD43B'), Math.floor(r() * 45)); }
+  [[110, 470, '#E8590C'], [292, 440, '#E03131']].forEach(function (p) { s += G(p[0], p[1], 1, '<path d="M-16 0 H14" stroke="' + p[2] + '" stroke-width="4" stroke-linecap="round"/><g fill="#fff" stroke="#8FB8CF" stroke-width="1.2" opacity=".9"><ellipse cx="6" cy="-9" rx="4" ry="11" transform="rotate(20 6 -9)"/><ellipse cx="6" cy="9" rx="4" ry="11" transform="rotate(-20 6 9)"/><ellipse cx="-1" cy="-8" rx="3.4" ry="10" transform="rotate(-14 -1 -8)"/><ellipse cx="-1" cy="8" rx="3.4" ry="10" transform="rotate(14 -1 8)"/></g>' + C(16, 0, 4.5, p[2]), -18); });
+  return svg(s);
+}
+function persimmon() { // 감나무 마당
+  var r = R(23), i, s = sky('pe1', [[0, '#8FCDEE'], [.6, '#E4F3F6'], [1, '#FFF0D6']]) + cloud(110, 190, 1) + cloud(260, 290, .7, .85);
+  s += P('M0 550 Q110 470 210 530 T400 500 V700 H0Z', '#C9B877') + P('M0 580 Q200 545 400 575 V700 H0Z', '#D9A860') + hanok(128, 604, 1.6, '#FBF1DE', '#4F5B66') + '<rect y="648" width="400" height="212" fill="#EAD6B0"/>' + P('M0 690 Q200 670 400 692 V860 H0Z', '#E0C798');
+  for (i = 0; i < 17; i++) s += E(i * 25, 652 + (i % 2) * 3, 15, 9, ['#A79C8C', '#BDB2A1', '#958A7B'][i % 3]);
+  s += LN('M352 700 Q344 600 354 520 Q356 440 330 380 M352 560 Q300 510 262 492 M354 510 Q392 470 400 440 M344 440 Q300 420 280 392', '#7A5238', 13) + LN('M300 516 Q288 540 270 548 M318 470 Q290 455 270 456', '#7A5238', 6);
+  for (i = 0; i < 30; i++) s += E(258 + r() * 142, 372 + r() * 190, 11, 6, ['#C9612B', '#E08A35', '#9DAE4A'][i % 3], ' transform="rotate(' + Math.floor(r() * 60 - 30) + ' 330 460)"');
+  [[266, 500], [292, 468], [318, 520], [284, 402], [340, 392], [372, 452], [390, 500], [312, 432], [274, 556], [364, 544], [336, 486]].forEach(function (p) { s += G(p[0], p[1], 1.05, C(0, 0, 14, '#F4772A') + E(-5, -4, 4, 5, '#FBA35F') + '<path d="M-8 -11 Q0 -17 8 -11 Q0 -6 -8 -11Z" fill="#5E8B3A"/>'); });
+  [[40, 742, 1.5], [82, 752, 1.25], [118, 760, 1], [20, 790, 1.7], [68, 798, 1.6], [116, 800, 1.3]].forEach(function (p) { s += jar(p[0], p[1], p[2]); });
+  s += G(262, 770, 1.1, E(0, 12, 58, 18, '#C89455') + E(0, 8, 50, 13, '#E3B877') + [-30, -10, 12, 32, -20, 2, 23].map(function (x, n) { return C(x, n < 4 ? 8 : -5, 11, '#F4772A') + '<path d="M' + (x - 6) + ' ' + ((n < 4 ? 8 : -5) - 9) + ' q6 -5 12 0 q-6 4 -12 0Z" fill="#5E8B3A"/>'; }).join(''));
+  return svg(s);
+}
+function sunrise() { // 해돋이 등대
+  var i, r = R(9), s = sky('su1', [[0, '#6E9BD1'], [.35, '#F7B9A2'], [.62, '#FFD98A'], [1, '#FFE9B8']]);
+  s += C(185, 560, 118, '#FFE9A8', ' opacity=".5"') + C(185, 560, 82, '#FFD15C', ' opacity=".7"') + C(185, 560, 54, '#FF7A45') + cloud(80, 260, .9, .6) + cloud(310, 330, .8, .55);
+  s += '<rect y="566" width="400" height="294" fill="#3F86B5"/><rect y="566" width="400" height="60" fill="#6FA9CB" opacity=".7"/>';
+  for (i = 0; i < 9; i++) s += '<rect x="' + (185 - 44 + i * 3 - r() * 16).toFixed(0) + '" y="' + (574 + i * 19) + '" width="' + (92 - i * 5 + r() * 22).toFixed(0) + '" height="7" rx="4" fill="#FFC36B" opacity="' + (.95 - i * .07).toFixed(2) + '"/>';
+  for (i = 0; i < 16; i++) s += LN('M' + (r() * 370).toFixed(0) + ' ' + (612 + r() * 220).toFixed(0) + ' q12 -7 24 0 t24 0', '#A9D3E8', 2.6, ' opacity=".7"');
+  s += P('M250 860 Q262 720 300 690 Q330 664 400 660 V860Z', '#6B5B55') + P('M292 700 Q330 668 400 664 V690 Q340 690 292 700Z', '#7FA65A') + P('M0 860 V800 Q40 780 80 806 Q120 820 130 860Z', '#5C4D48');
+  s += G(344, 610, 1.25, '<path d="M-17 54 L-12 -34 H12 L17 54Z" fill="#fff"/><path d="M-15.600 30 L-14.300 8 H14.300 L15.600 30Z M-13 -14 L-12 -34 H12 L13 -14Z" fill="#E03131"/><rect x="-17" y="-40" width="34" height="7" rx="2" fill="#39485A"/><rect x="-9" y="-58" width="18" height="18" fill="#FFF3B0" stroke="#39485A" stroke-width="2.500"/><path d="M-13 -58 Q0 -76 13 -58Z" fill="#E03131"/><rect x="-5" y="36" width="10" height="18" rx="5" fill="#39485A"/>');
+  s += G(82, 668, 1.2, '<path d="M-44 0 H44 Q36 24 24 24 H-26 Q-38 22 -44 0Z" fill="#fff"/><path d="M-41 8 H41 L38 14 H-38Z" fill="#2F6FB0"/><rect x="-12" y="-20" width="26" height="20" rx="3" fill="#F2B84B"/><rect x="-6" y="-14" width="9" height="8" fill="#DDF1FA"/><path d="M22 0 V-34 L36 -26 L22 -20" stroke="#8A5A33" stroke-width="3" fill="#E03131"/>');
+  [[120, 440], [160, 420], [270, 450], [60, 480]].forEach(function (p) { s += LN('M' + p[0] + ' ' + p[1] + ' q9 -11 17 0 q8 -11 17 0', '#fff', 3.4); });
+  return svg(s);
+}
+function kites() { // 연 날리는 언덕
+  var i, s = sky('ki1', [[0, '#79C3F0'], [.6, '#DFF3FB'], [1, '#FFF9E2']]) + cloud(70, 250, .9) + cloud(330, 210, .8) + cloud(200, 390, 1, .85);
+  s += P('M0 570 Q80 490 180 545 Q270 480 400 540 V860 H0Z', '#BFDDB0') + hanok(330, 578, .8, '#FBF3E4', '#5C6B78') + hanok(258, 588, .55, '#FBF3E4', '#6C7B88') + P('M0 640 Q140 575 270 625 T400 615 V860 H0Z', '#A3CF7C') + P('M0 740 Q200 690 400 745 V860 H0Z', '#8CC063');
+  function kid(x, y, z, top, bot, girl) { return G(x, y, z, '<path d="' + (girl ? 'M-22 46 Q-20 10 0 8 Q20 10 22 46Z' : 'M-15 46 V20 H15 V46 H3 V30 H-3 V46Z') + '" fill="' + bot + '"/><path d="M-17 26 Q-18 2 0 0 Q18 2 17 26 Q0 32 -17 26Z" fill="' + top + '"/><path d="M-3 2 L3 14 M0 12 q-9 5 -5 14" stroke="#fff" stroke-width="3" fill="none"/><path d="M14 8 L32 -12" stroke="' + top + '" stroke-width="9" stroke-linecap="round"/>' + C(34, -14, 4.5, '#F9DBBB') + C(0, -14, 15, '#F9DBBB') + '<path d="M-16 -14 Q-16 -32 0 -32 Q16 -32 16 -14 Q8 -24 0 -24 Q-8 -24 -16 -14Z" fill="#3A2A20"/>' + (girl ? C(-17, -4, 5, '#3A2A20') + C(-17, 3, 3, '#E03131') : '') + C(-5, -13, 1.9, '#3b2a1c') + C(6, -13, 1.9, '#3b2a1c') + '<path d="M-4 -7 Q1 -3 6 -7" stroke="#C0392B" stroke-width="2" fill="none"/>'); }
+  s += LN('M118 686 Q180 600 118 455 M232 700 Q330 590 318 420', '#8A8A8A', 1.5);
+  s += kid(78, 706, 1.2, '#F2B632', '#E8557A', 1) + kid(192, 720, 1.2, '#3E86D0', '#F3E9DA', 0);
+  s += G(112, 425, 1.25, '<rect x="-22" y="-28" width="44" height="56" fill="#fff" stroke="#B08860" stroke-width="2"/><path d="M-22 -28 H22 V-10 H-22Z" fill="#E03131"/><path d="M-22 28 H22 V12 H-22Z" fill="#1C7ED6"/>' + C(0, 1, 9, '#fff') + '<path d="M-22 -28 L22 28 M22 -28 L-22 28" stroke="#B08860" stroke-width="1"/>' + C(0, 1, 8, '#FFD43B'), -10);
+  s += G(320, 385, 1.2, '<path d="M0 -32 L26 0 L0 32 L-26 0Z" fill="#FFD43B" stroke="#B08860" stroke-width="2"/><path d="M0 -32 L26 0 H-26Z" fill="#40C057"/><path d="M0 32 q-12 16 0 30 q12 14 0 30" stroke="#E8590C" stroke-width="5" fill="none"/><path d="M-26 0 q-14 10 -8 26 M26 0 q14 10 8 26" stroke="#E64980" stroke-width="4" fill="none"/>', 12);
+  for (i = 0; i < 16; i++) s += G([14, 52, 128, 160, 236, 262, 300, 338, 372, 392, 30, 104, 148, 286, 324, 360][i], [778, 806, 790, 826, 800, 772, 822, 784, 812, 766, 836, 834, 762, 842, 756, 840][i], .7, petals(5, 4, 6, 6, i % 2 ? '#fff' : '#FFE066') + C(0, 0, 3.4, '#F59F00'));
+  return svg(s);
+}
+/* ---------- 첫 화면 계절 배경 시안 12가지 ---------- */
+function can(r, x, y, w, c, n) { // 겹겹이 풍성한 나뭇잎
+  var s = '', k, i, a, d; for (k = 0; k < c.length; k++) for (i = 0; i < (n || 13); i++) { a = r() * 6.283; d = Math.sqrt(r()) * w * (.86 - k * .1); s += C((x + Math.cos(a) * d - k * w * .05).toFixed(1), (y + Math.sin(a) * d * .66 - k * w * .1).toFixed(1), (w * (.31 - k * .055) * (.7 + r() * .5)).toFixed(1), c[k]); } return s;
+}
+function trunk(x, y, h, w, c, d) { return P('M' + (x - w) + ' ' + y + ' Q' + (x - w * .3) + ' ' + (y - h * .4) + ' ' + (x - w * .5 + d * .5) + ' ' + (y - h) + ' h' + w + ' Q' + (x + w * .7) + ' ' + (y - h * .4) + ' ' + (x + w * 1.3) + ' ' + y + 'Z', c) + LN('M' + (x + w * .1) + ' ' + (y - h * .55) + ' q' + d + ' ' + (-h * .2) + ' ' + d * 2 + ' ' + (-h * .42) + ' M' + (x + w * .1) + ' ' + (y - h * .7) + ' q' + (-d * .7) + ' ' + (-h * .12) + ' ' + (-d * 1.5) + ' ' + (-h * .32), c, w * .6); }
+function flip(inner) { return '<g transform="translate(400 0) scale(-1 1)">' + inner + '</g>'; }
+function glow(x, y, a, c) { return C(x, y, a, c, ' opacity=".22"') + C(x, y, a * .74, c, ' opacity=".35"'); }
+function mist(y, c) { return E(80, y, 190, 16, c || '#fff', ' opacity=".45"') + E(330, y + 10, 170, 14, c || '#fff', ' opacity=".4"'); }
+function branch(r, fn) { // 위 구석에서 드리운 가지
+  var b = [[20, 62], [52, 74], [84, 78], [112, 92], [136, 112], [40, 100], [62, 122], [16, 118], [30, 146], [96, 112]];
+  return LN('M-10 44 Q50 60 96 84 T146 118 M34 66 Q50 100 66 128 M6 54 Q10 100 26 150', '#7A5546', 5) + b.map(function (p, i) { return fn(p[0], p[1], i); }).join('');
+}
+var BL = ['#FFD9E5', '#FFC2D4', '#FFB0C8', '#FFEAF0'];
+function springA() { // 벚꽃 흐르는 시냇가
+  var r = R(3), i, s = sky('qa', [[0, '#A9DBF5'], [.3, '#DDF0FB'], [.48, '#FFE9F0'], [1, '#F2F7DE']]) + glow(200, 300, 150, '#FFFFFF') + cloud(110, 200, .8, .9) + cloud(300, 170, .9, .9);
+  s += P('M0 380 Q60 318 130 356 Q205 296 280 350 Q340 312 400 350 V470 H0Z', '#C9DFE3') + P('M0 402 Q110 356 210 388 T400 376 V470 H0Z', '#B9DDB9') + mist(398);
+  for (i = 0; i < 9; i++) { var x = 14 + i * 47; s += '<rect x="' + (x - 2) + '" y="398" width="4" height="16" fill="#9B7462"/>' + can(r, x, 392, 21, ['#F5A9C2', '#FFC2D4', '#FFE1EA'], 7); }
+  s += P('M0 412 Q200 398 400 412 V860 H0Z', '#BFE29D') + P('M186 408 H214 Q236 440 300 480 Q360 540 330 640 Q300 760 340 860 H60 Q100 760 70 640 Q40 540 100 480 Q164 440 186 408Z', '#9ADAEE') + P('M194 410 H206 Q222 450 250 500 Q290 600 250 860 H190 Q220 600 180 500 Q176 450 194 410Z', '#C9EEF8');
+  s += '<path d="M146 426 Q200 376 254 426 L248 434 Q200 394 152 434Z" fill="#D9CDBB"/><path d="M146 426 Q200 376 254 426" stroke="#A8957D" stroke-width="4" fill="none"/>' + LN('M160 414 v-12 M180 404 v-13 M200 401 v-13 M220 404 v-13 M240 414 v-12 M156 403 Q200 370 244 403', '#A8957D', 3);
+  s += trunk(40, 470, 150, 13, '#8A6152', 22) + can(r, 34, 300, 92, ['#EE9DB9', '#F9B4CA', '#FFCEDC', '#FFE8EF'], 16) + flip(trunk(34, 462, 160, 13, '#8A6152', 20) + can(r, 26, 286, 88, ['#EE9DB9', '#F9B4CA', '#FFCEDC', '#FFE8EF'], 16));
+  for (i = 0; i < 46; i++) s += blossom(i % 2 ? r() * 105 : 295 + r() * 105, 235 + r() * 125, .85 + r() * .5, BL[i % 4], '#E8678A', r() * 70);
+  s += branch(r, function (x, y) { return clusterBlossoms(r, x, y, 9, 17, 1.1); });
+  for (i = 0; i < 60; i++) { var x2 = r() * 400, y2 = 440 + r() * 400; s += E(x2.toFixed(0), y2.toFixed(0), 3.6, 2, '#FFB7CD', ' transform="rotate(' + Math.floor(r() * 90) + ' ' + x2.toFixed(0) + ' ' + y2.toFixed(0) + ')"'); }
+  return svg(s);
+}
+function springB() { // 제주 유채꽃과 돌담
+  var r = R(6), i, x, y, z, s = sky('qb', [[0, '#6FC3F2'], [.36, '#CDEBFA'], [.48, '#F2FAFB'], [1, '#FFF3B0']]) + cloud(90, 210, .9) + cloud(300, 185, 1.05);
+  s += P('M0 384 Q110 350 170 306 Q200 288 232 306 Q300 350 400 380 V420 H0Z', '#A9C8DC') + P('M186 296 Q200 288 216 296 L226 306 L212 302 L202 310 L190 302 L178 306Z', '#fff') + '<rect y="376" width="400" height="44" fill="#4FA9D6"/><rect y="376" width="400" height="12" fill="#86C9E6"/>' + G(292, 380, .42, '<path d="M-44 0 H44 Q36 24 24 24 H-26 Q-38 22 -44 0Z" fill="#fff"/><path d="M0 -4 V-64 L36 -8Z" fill="#fff"/>');
+  s += P('M0 412 Q120 396 230 410 T400 402 V860 H0Z', '#F7D43A') + P('M0 412 Q120 396 230 410 T400 402 V418 Q300 414 230 424 T0 428Z', '#9CCB5E');
+  for (i = 0; i < 260; i++) { y = 420 + Math.pow(r(), 1.3) * 420; z = .5 + (y - 420) / 260; x = r() * 400; s += C(x.toFixed(0), y.toFixed(0), (3.2 * z).toFixed(1), ['#FFE352', '#FFF08A', '#FFC919', '#7DB548'][i % 4]); }
+  for (i = 0; i < 26; i++) { x = i * 16.5 - 6; y = 450 + Math.sin(i * .35) * 5; s += E(x, y, 11.5, 9, ['#5F5B5A', '#77716E', '#8A8480'][i % 3]) + E(x + 7, y + 14, 12, 9, ['#6B6664', '#58534F', '#7D7774'][i % 3]); }
+  s += G(48, 392, 1.25, '<path d="M-27 66 L-25 6 Q-24 -22 0 -24 Q24 -22 25 6 L27 66Z" fill="#7B7672"/><path d="M-25 -18 Q-24 -46 0 -48 Q24 -46 25 -18 Q0 -10 -25 -18Z" fill="#69645F"/>' + C(-10, -5, 6.5, '#ECE7DF') + C(10, -5, 6.5, '#ECE7DF') + C(-10, -5, 3, '#33302e') + C(10, -5, 3, '#33302e') + '<path d="M-4 -4 Q-8 10 0 11 Q8 10 4 -4Z" fill="#8F8A85"/><path d="M-7 18 Q0 23 7 18" stroke="#3f3b38" stroke-width="2.5" fill="none"/><path d="M-22 32 Q-8 24 2 36 M22 46 Q8 38 -2 50" stroke="#5a5551" stroke-width="7" fill="none" stroke-linecap="round"/>');
+  function rape(x, y, z) { var h = LN('M0 70 V0 M0 40 Q-14 26 -18 12 M0 46 Q14 32 18 14', '#6FA83C', 4), j; for (j = 0; j < 17; j++) h += blossom([-18, 0, 18][j % 3] + r() * 18 - 9, [8, -8, 10][j % 3] + r() * 20 - 10, .95, ['#FFD91F', '#FFE85C'][j % 2], '#E8A200', r() * 70); return G(x, y, z, h); }
+  [[338, 410, 1.1], [372, 392, 1.3], [306, 440, .9], [8, 470, 1.2], [92, 474, 1], [352, 470, 1.3], [394, 460, 1.3], [40, 500, 1.3]].forEach(function (p) { s += rape(p[0], p[1], p[2]); });
+  s += flip(branch(r, function (x, y) { return [0, 1, 2, 3, 4].map(function (k) { var a = r() * 6.28, X = (x + Math.cos(a) * 11).toFixed(0), Y = (y + Math.sin(a) * 9).toFixed(0); return E(X, Y, 11, 6, ['#5FAE4B', '#7CC463', '#98D67E'][k % 3], ' transform="rotate(' + Math.floor(r() * 120 - 60) + ' ' + X + ' ' + Y + ')"'); }).join(''); }));
+  [[100, 330, '#FF922B'], [312, 320, '#fff'], [280, 360, '#FFD43B']].forEach(function (p) { s += G(p[0], p[1], .9, '<path d="M0 0 Q-16 -18 -18 -2 Q-16 10 0 2 Q16 10 18 -2 Q16 -18 0 0Z" fill="' + p[2] + '" stroke="#8a6a4a" stroke-width="1"/><path d="M0 -5 V7" stroke="#5b4636" stroke-width="2.500"/>', 14); });
+  return svg(s);
+}
+function springC() { // 진달래 피는 고향 동산
+  var r = R(12), i, s = sky('qc', [[0, '#9FD6F2'], [.34, '#E3F4FB'], [.48, '#FFF7E8'], [1, '#EAF5D2']]) + C(300, 190, 34, '#FFF1B0') + glow(300, 190, 66, '#FFF1B0') + cloud(110, 190, .95) + cloud(210, 250, .55, .8);
+  s += P('M0 370 Q70 268 150 340 Q230 250 310 330 Q360 296 400 322 V470 H0Z', '#BBD6D8') + P('M0 392 Q90 316 190 368 Q290 306 400 366 V480 H0Z', '#93C79C');
+  for (i = 0; i < 42; i++) { var x = r() * 400, y = 372 + r() * 34; s += can(r, x, y, 11, ['#D9578F', '#EE7FAE', '#F9AECB'], 3); }
+  s += mist(404) + P('M0 420 Q130 394 260 414 T400 406 V860 H0Z', '#A9D67F') + P('M172 860 Q236 640 196 520 Q176 460 232 414 H246 Q214 462 238 520 Q290 640 262 860Z', '#F5E6C8');
+  s += choga(306, 392, 1.1) + choga(352, 408, .8) + can(r, 268, 402, 18, ['#E1609A', '#F28DB5', '#FBC0D6'], 7);
+  s += trunk(52, 462, 120, 10, '#7D5B49', 18) + can(r, 46, 330, 62, ['#7DBB58', '#96CE6B', '#B4E08A', '#CBECA6'], 14);
+  function gae(x, y, z) { var h = '', j; for (j = 0; j < 9; j++) { var a = -64 + j * 16; h += LN('M0 30 Q' + a * .5 + ' ' + (-34 + Math.abs(a) * .2) + ' ' + a + ' ' + (4 + Math.abs(a) * .25), '#8A7A35', 2.4); for (var q = 1; q < 7; q++) { var t = q / 7; h += C((a * t * (.55 + .45 * t)).toFixed(1), (30 - 92 * t * (1 - t) * (1 - Math.abs(a) * .004) - (26 - Math.abs(a) * .25) * t * t + r() * 5).toFixed(1), 4.6, ['#FFD91F', '#FFEA6E', '#FFC61A'][(q + j) % 3]); } } return G(x, y, z, h); }
+  s += gae(36, 452, 1.1) + gae(368, 456, 1.15) + gae(-4, 480, 1.2) + gae(410, 492, 1.2) + gae(98, 474, .75) + gae(318, 480, .7);
+  function azal(x, y) { return can(r, x, y, 26, ['#C9437F', '#E56BA0', '#F593BC'], 8) + clusterBlossoms(r, x, y - 5, 9, 20, 1.1); }
+  s += azal(120, 500) + azal(292, 508) + azal(20, 520) + azal(388, 530) + azal(70, 640) + azal(340, 660);
+  s += branch(r, function (x, y, i2) { return i2 % 2 ? E(x, y, 9, 5, '#9CD06B', ' transform="rotate(35 ' + x + ' ' + y + ')"') + E(x + 9, y + 7, 8, 4.5, '#B9E08D', ' transform="rotate(-20 ' + x + ' ' + y + ')"') : clusterBlossoms(r, x, y, 7, 14, 1.1); });
+  [[128, 330], [270, 300]].forEach(function (p, i3) { s += G(p[0], p[1], 1, '<path d="M0 0 Q-16 -18 -18 -2 Q-16 10 0 2 Q16 10 18 -2 Q16 -18 0 0Z" fill="' + ['#FFD43B', '#fff'][i3] + '" stroke="#8a6a4a" stroke-width="1"/><path d="M0 -5 V7" stroke="#5b4636" stroke-width="2.500"/>', -12); });
+  return svg(s);
+}
+function big(x, y, s, op) { return cloud(x, y, s, op) + cloud(x - 40 * s, y + 16 * s, s * .8, op) + cloud(x + 46 * s, y + 18 * s, s * .75, op); }
+function summerA() { // 푸른 바닷가
+  var r = R(4), i, s = sky('qd', [[0, '#2E9BE6'], [.3, '#8FD2F8'], [.46, '#E3F6FD'], [1, '#FFEFC4']]) + big(90, 310, 1.15, .98) + big(320, 280, 1.3, .98) + cloud(200, 190, .6, .85);
+  s += '<rect y="366" width="400" height="120" fill="#1E93C9"/><rect y="366" width="400" height="26" fill="#1779B0"/><rect y="414" width="400" height="60" fill="#4FC0DC"/>' + P('M0 368 Q30 346 66 356 Q90 350 108 368Z', '#4F8F6B') + P('M290 368 Q330 336 372 352 L400 346 V368Z', '#5C9C74');
+  s += G(352, 336, .62, '<path d="M-13 26 L-9 -34 H9 L13 26Z" fill="#fff"/><path d="M-10 -14 L-9 -34 H9 L10 -14Z" fill="#E03131"/><rect x="-7" y="-50" width="14" height="16" fill="#FFF3B0" stroke="#39485A" stroke-width="2.500"/><path d="M-11 -50 Q0 -64 11 -50Z" fill="#E03131"/>') + G(150, 372, .55, '<path d="M-44 0 H44 Q36 22 24 22 H-26 Q-38 20 -44 0Z" fill="#fff"/><path d="M4 -5 V-80 L48 -10Z" fill="#fff"/><path d="M-3 -8 V-66 L-34 -10Z" fill="#FF8787"/>');
+  for (i = 0; i < 26; i++) s += LN('M' + (r() * 380).toFixed(0) + ' ' + (384 + r() * 72).toFixed(0) + ' h' + (8 + r() * 22).toFixed(0), '#fff', 2.2, ' opacity=".65"');
+  s += P('M0 462 Q60 446 130 460 T270 458 T400 452 V480 Q300 492 200 480 T0 488Z', '#fff', ' opacity=".9"') + P('M0 472 Q60 456 130 470 T270 468 T400 462 V860 H0Z', '#FBE3AE') + P('M0 600 Q200 570 400 600 V860 H0Z', '#F5D693');
+  s += G(338, 432, 1.35, '<path d="M4 62 L-6 -40" stroke="#fff" stroke-width="5"/><g transform="rotate(-6)"><path d="M-62 -26 Q-54 -78 -4 -82 Q50 -80 58 -26 Q43 -38 28 -26 Q12 -38 -2 -26 Q-18 -38 -32 -26 Q-46 -38 -62 -26Z" fill="#FF6B6B"/><path d="M-32 -26 Q-30 -66 -4 -82 Q22 -66 28 -26 Q12 -38 -2 -26 Q-18 -38 -32 -26Z" fill="#fff"/><path d="M-12 -31 Q-14 -64 -4 -82 Q8 -64 12 -32 Q5 -32 -2 -26 Q-7 -31 -12 -31Z" fill="#FF6B6B"/></g>') + G(318, 502, 1, '<path d="M-34 10 L22 10 L44 -22" stroke="#E8A64B" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-30 4 H20 L38 -22" stroke="#fff" stroke-width="7" fill="none"/>');
+  s += LN('M22 480 Q50 380 34 250', '#8A5E40', 14) + LN('M36 380 Q70 350 92 340 M40 320 Q10 296 -6 290', '#8A5E40', 7);
+  [[30, 232, 58], [90, 326, 34], [-2, 280, 38], [66, 268, 40]].forEach(function (p) { s += can(r, p[0], p[1], p[2], ['#1F6B45', '#2F8656', '#48A56C', '#6BBF83'], 9); });
+  s += G(66, 494, 1, C(0, 0, 19, '#fff') + '<path d="M0 -19 A19 19 0 0 1 16 10 L0 0Z" fill="#FF6B6B"/><path d="M-16 10 A19 19 0 0 1 -16 -10 L0 0Z" fill="#339AF0"/><path d="M-8 17 A19 19 0 0 0 12 15 L0 0Z" fill="#FFD43B"/>') + G(130, 510, .55, '<path d="M0 -24 L7 -7 L25 -6 L11 5 L16 23 L0 12 L-16 23 L-11 5 L-25 -6 L-7 -7Z" fill="#FF922B" stroke="#E8740C" stroke-width="2" stroke-linejoin="round"/>');
+  [[250, 220], [280, 206], [120, 236]].forEach(function (p) { s += LN('M' + p[0] + ' ' + p[1] + ' q9 -11 17 0 q8 -11 17 0', '#fff', 3.4); });
+  return svg(s);
+}
+function lot(x, y, z) { return G(x, y, z, [-68, 68, -44, 44, -20, 20, 0].map(function (a, n) { return '<path d="M0 8 Q-14 -14 0 -44 Q14 -14 0 8Z" transform="rotate(' + a + ' 0 8)" fill="' + ['#EE7FAA', '#EE7FAA', '#F598BC', '#F598BC', '#FBB9D0', '#FBB9D0', '#FFDCE8'][n] + '"/>'; }).join('') + E(0, 8, 9, 5, '#FFD75E')); }
+function pad(x, y, z) { return G(x, y, z, E(0, 0, 40, 14, '#2F8A50') + E(0, -2, 37, 11.5, '#57B273') + LN('M0 -2 L-28 -6 M0 -2 L-16 7 M0 -2 L10 8 M0 -2 L-4 -12 M0 -2 L18 -10', '#3F9B5B', 1.2)); }
+function summerB() { // 연꽃 연못과 정자
+  var r = R(5), i, j, s = sky('qe', [[0, '#8FD8E8'], [.32, '#D8F3EF'], [.46, '#F7FCE9'], [1, '#CBEBE0']]) + cloud(230, 195, .8, .9) + C(270, 260, 46, '#FFFCE0', ' opacity=".9"') + glow(270, 260, 90, '#FFFCE0');
+  s += P('M0 366 Q60 284 130 336 Q210 262 290 326 Q350 290 400 316 V440 H0Z', '#A9D6BF') + P('M0 386 Q100 340 200 370 T400 356 V440 H0Z', '#74B88A') + mist(388) + '<rect y="400" width="400" height="460" fill="#6CC4C6"/><rect y="400" width="400" height="50" fill="#A8E0DA" opacity=".75"/>';
+  s += G(76, 372, 1.3, '<path d="M-40 36 V74 M40 36 V74 M-14 40 V80 M14 40 V80" stroke="#8D5B3A" stroke-width="5"/><path d="M-36 34 V-8 M36 34 V-8 M-12 34 V-8 M12 34 V-8" stroke="#C04B33" stroke-width="5"/><path d="M-42 20 H42 M-42 28 H42 M-28 20 V34 M28 20 V34 M0 20 V34" stroke="#D86A4C" stroke-width="3"/><rect x="-50" y="33" width="100" height="8" rx="2" fill="#9B6B47"/><rect x="-44" y="-14" width="88" height="8" fill="#3E8E6B"/><path d="M-70 -8 Q-52 -14 -32 -34 Q-10 -48 0 -64 Q10 -48 32 -34 Q52 -14 70 -8 Q0 2 -70 -8Z" fill="#46586A"/><path d="M-32 -34 Q-10 -48 0 -64 Q10 -48 32 -34" stroke="#6C8093" stroke-width="3" fill="none"/>' + C(0, -66, 6, '#E0A93B')) + '<g opacity=".25">' + E(76, 470, 70, 10, '#2A6E6A') + '</g>';
+  for (i = 0; i < 12; i++) s += LN('M' + (r() * 340).toFixed(0) + ' ' + (420 + r() * 380).toFixed(0) + ' q14 -5 28 0 t28 0', '#fff', 2.4, ' opacity=".6"');
+  [[250, 420, .6], [330, 424, .7], [200, 438, .7], [380, 446, .9], [290, 454, .9], [140, 470, .9], [30, 486, 1.1], [352, 490, 1.2], [230, 500, 1.1], [100, 524, 1.2], [300, 540, 1.3], [20, 580, 1.4], [200, 620, 1.4], [370, 640, 1.5], [90, 700, 1.6], [290, 740, 1.6]].forEach(function (p) { s += pad(p[0], p[1], p[2]); });
+  [[326, 410, .8], [286, 440, .95], [372, 436, 1.25], [340, 482, 1.45], [24, 484, 1.2], [70, 520, 1.3], [250, 516, 1.1], [180, 600, 1.4], [330, 640, 1.6]].forEach(function (p) { s += lot(p[0], p[1], p[2]); });
+  s += LN('M410 60 Q360 46 320 66 M410 90 Q384 80 350 92', '#7A6A45', 6);
+  for (i = 0; i < 13; i++) { var x = 296 + i * 9, len = 110 + r() * 130, y0 = 62 + (i % 3) * 8; s += LN('M' + x + ' ' + y0 + ' q' + (6 - r() * 12).toFixed(0) + ' ' + (len / 2).toFixed(0) + ' 0 ' + len.toFixed(0), '#6BAA4C', 1.8); for (j = 1; j < len / 13; j++) s += E(x + (j % 2 ? 4 : -4), (y0 + j * 13).toFixed(0), 5.5, 2.3, ['#8CC965', '#6FB24E', '#A6DB7F'][j % 3], ' transform="rotate(' + (j % 2 ? 58 : -58) + ' ' + (x + (j % 2 ? 4 : -4)) + ' ' + (y0 + j * 13).toFixed(0) + ')"'); }
+  [[130, 300], [214, 330]].forEach(function (p) { s += G(p[0], p[1], 1, '<path d="M-16 0 H14" stroke="#1C7ED6" stroke-width="4" stroke-linecap="round"/><g fill="#fff" stroke="#8FB8CF" stroke-width="1.200"><ellipse cx="6" cy="-9" rx="4" ry="11" transform="rotate(20 6 -9)"/><ellipse cx="6" cy="9" rx="4" ry="11" transform="rotate(-20 6 9)"/></g>' + C(16, 0, 4.5, '#1C7ED6'), -18); });
+  return svg(s);
+}
+function sunf(x, y, z, r) { return LN('M' + x + ' ' + y + ' v' + (150 * z).toFixed(0), '#4E8F3A', 7 * z) + G(x, y + 62 * z, z, '<path d="M2 6 Q26 -26 50 -6 Q32 22 2 6Z M-2 26 Q-26 -6 -50 14 Q-32 42 -2 26Z" fill="#5DA544"/><path d="M4 5 Q26 -6 46 -5 M-4 25 Q-26 14 -46 15" stroke="#3F8431" stroke-width="2" fill="none"/>') + G(x, y, z, petals(16, 6.5, 16, 25, '#FFB915') + petals(16, 5, 13, 22, '#FFD84A') + C(0, 0, 18, '#7A4A22') + C(0, 0, 13, '#5E3615') + C(-4, -4, 5, '#8B5A2B', ' opacity=".6"'), r); }
+function summerC() { // 해바라기와 원두막
+  var r = R(7), i, s = sky('qf', [[0, '#49ABEC'], [.32, '#B5E2FA'], [.46, '#F1FAF6'], [1, '#D7EFA8']]) + big(290, 270, 1.2, .97) + big(80, 210, .8, .95) + C(330, 120, 30, '#FFE066') + glow(330, 120, 60, '#FFE066');
+  s += P('M0 376 Q70 306 150 350 Q230 296 300 346 Q350 320 400 338 V460 H0Z', '#93C9A5') + P('M0 402 Q120 366 230 392 T400 382 V860 H0Z', '#9ED174') + P('M0 440 Q200 408 400 436 V860 H0Z', '#82BE57');
+  s += G(204, 372, .95, '<path d="M-34 62 V-4 M34 62 V-4 M-14 62 V-4 M14 62 V-4" stroke="#8D5B3A" stroke-width="5"/><rect x="-44" y="26" width="88" height="8" fill="#B07A4C"/><path d="M-58 0 Q-40 -44 0 -48 Q40 -44 58 0 Q0 10 -58 0Z" fill="#DDAE57"/><path d="M-48 -8 Q0 2 48 -8 M-36 -26 Q0 -18 36 -26" stroke="#B9862F" stroke-width="2.500" fill="none"/>');
+  for (i = 0; i < 26; i++) s += G((i * 16).toFixed(0), 408 + r() * 14 + Math.abs(i - 13) * .3, .24 + r() * .06, petals(12, 6, 14, 20, '#FFC421') + C(0, 0, 14, '#7A4A22'));
+  [[118, 418, .5], [150, 432, .5], [282, 416, .5], [252, 432, .5], [86, 384, .72], [314, 380, .72]].forEach(function (p, n) { s += sunf(p[0], p[1], p[2], n * 9); });
+  s += sunf(34, 300, 1.25, 8) + sunf(368, 290, 1.3, -6) + sunf(72, 372, 1, -10) + sunf(334, 372, 1.02, 12) + sunf(6, 410, 1.15, 14) + sunf(398, 408, 1.15, -12);
+  function melon(x, y, z) { return G(x, y, z, E(0, 0, 32, 26, '#2F8F4A') + '<path d="M0 -26 Q-9 0 0 26 M-14 -23 Q-26 0 -14 23 M14 -23 Q26 0 14 23" stroke="#1B5E34" stroke-width="4.500" fill="none"/><path d="M0 -26 q3 -9 10 -8" stroke="#6B8E3A" stroke-width="3" fill="none"/>' + E(-10, -11, 7, 4, '#6FBF7F')); }
+  s += melon(112, 500, .85) + melon(300, 504, .9) + G(262, 516, .8, '<path d="M-30 0 A30 30 0 0 0 30 0Z" fill="#2F8F4A"/><path d="M-26 0 A26 26 0 0 0 26 0Z" fill="#fff"/><path d="M-23 0 A23 23 0 0 0 23 0Z" fill="#FF5C5C"/>' + [-12, 0, 12].map(function (x) { return E(x, 8 - Math.abs(x) * .2, 1.8, 3, '#3b2a1c'); }).join(''));
+  for (i = 0; i < 20; i++) s += sunf((i * 83) % 400, 600 + i * 11, .7, i * 7);
+  return svg(s);
+}
+function mapleLeaf(x, y, z, c, a) { return G(x, y, z, '<path d="M0 12 L-2 4 L-11 7 L-8 1 L-14 -4 L-8 -5 L-9 -12 L-3 -8 L0 -16 L3 -8 L9 -12 L8 -5 L14 -4 L8 1 L11 7 L2 4 L0 12Z" fill="' + c + '"/><path d="M0 4 V17" stroke="' + c + '" stroke-width="1.800"/>', a); }
+var MP = ['#E03131', '#F76707', '#FAB005', '#C92A2A', '#FD7E14'];
+function autumnA() { // 단풍 숲길
+  var r = R(15), i, s = sky('qg', [[0, '#8CCBEE'], [.3, '#E2F1F4'], [.46, '#FFF1D8'], [1, '#F6D9A0']]) + glow(200, 320, 150, '#FFF6DC') + cloud(200, 180, .7, .85);
+  s += P('M0 372 Q70 262 140 332 Q210 240 280 322 Q340 276 400 308 V470 H0Z', '#C7B7C9') + P('M0 388 Q90 318 190 364 Q290 308 400 356 V470 H0Z', '#DD9A62');
+  for (i = 0; i < 34; i++) s += can(r, r() * 400, 372 + r() * 32, 13, [['#C9502A', '#E07A35', '#F2A24D'], ['#B93A2A', '#D9573A', '#EE8154'], ['#C98A1E', '#E5AE36', '#F6CF66']][i % 3], 3);
+  s += mist(408, '#FFF4E0') + P('M0 418 Q200 398 400 416 V860 H0Z', '#D9A04E') + P('M190 412 H212 Q236 470 300 560 Q350 660 360 860 H40 Q60 660 110 560 Q168 470 190 412Z', '#F3DDB4');
+  s += G(200, 390, .62, '<path d="M-30 40 V0 M30 40 V0" stroke="#B5452F" stroke-width="7"/><path d="M-60 -2 Q-44 -8 -32 -26 H32 Q44 -8 60 -2 Q0 8 -60 -2Z" fill="#4A5A68"/>');
+  var A = ['#B02A22', '#D9402C', '#F0643A', '#FB8F5A'], B = ['#C9651A', '#E8861F', '#F9A93A', '#FFCB6B'];
+  s += trunk(44, 480, 170, 14, '#6B4638', 24) + can(r, 34, 290, 96, A, 18) + flip(trunk(36, 474, 175, 14, '#6B4638', 22) + can(r, 26, 280, 92, B, 18));
+  for (i = 0; i < 44; i++) { var L = i % 2; s += mapleLeaf(L ? r() * 118 : 288 + r() * 112, 225 + r() * 130, .75 + r() * .4, L ? ['#FFB08A', '#F25C3A', '#C92A2A'][i % 3] : ['#FFE08A', '#F59F00', '#E8740C'][i % 3], r() * 360); }
+  s += branch(r, function (x, y) { return [0, 1, 2, 3].map(function (k) { return mapleLeaf(x + r() * 30 - 15, y + r() * 26 - 10, 1.05, MP[k + (r() > .5 ? 1 : 0)], r() * 360); }).join(''); });
+  for (i = 0; i < 80; i++) s += mapleLeaf(r() * 400, 440 + r() * 400, .55 + r() * .4, MP[i % 5], r() * 360);
+  return svg(s);
+}
+function autumnB() { // 황금 들녘과 감나무
+  var r = R(18), i, k, x, y, z, s = sky('qh', [[0, '#4FA9E6'], [.32, '#BCE3F6'], [.46, '#FFF6DA'], [1, '#F6D27A']]) + cloud(130, 200, .9) + cloud(230, 262, .65, .9);
+  s += P('M0 366 Q80 282 160 336 Q240 270 320 330 Q366 304 400 318 V460 H0Z', '#8FB9A4') + P('M0 392 Q110 350 210 378 T400 368 V460 H0Z', '#C5B65E') + can(r, 150, 384, 15, ['#C9651A', '#E8861F', '#F9A93A'], 6) + can(r, 268, 380, 16, ['#B93A2A', '#D9573A', '#EE8154'], 6) + choga(196, 374, .85) + choga(236, 382, .6);
+  s += P('M0 408 Q200 392 400 406 V860 H0Z', '#F3C443') + P('M0 446 Q200 424 400 446 V860 H0Z', '#EBB535') + P('M0 540 Q200 510 400 542 V860 H0Z', '#DFA32B') + LN('M0 444 Q200 422 400 444 M0 538 Q200 508 400 540', '#93AF4C', 6);
+  for (k = 0; k < 8; k++) for (i = 0; i < 17; i++) { z = .42 + k * .11; x = i * 25 + r() * 12 - 6; y = 420 + k * 34 + k * k * 2.6; s += G(x, y, z, LN('M0 24 Q0 0 10 -14 M0 24 Q-2 4 -10 -8', '#C58A1E', 2.6) + E(13, -15, 3.6, 8.5, '#FFE386', ' transform="rotate(55 13 -15)"') + E(-13, -8, 3.4, 8, '#FFE386', ' transform="rotate(-55 -13 -8)"')); }
+  s += G(58, 384, 1.35, '<path d="M0 84 V-6 M-42 8 H42" stroke="#8A5A33" stroke-width="6" stroke-linecap="round"/><path d="M-38 -2 H38 V17 H17 L21 54 H-21 L-17 17 H-38Z" fill="#4F86C6"/><path d="M-9 -2 L0 12 L9 -2" fill="#fff"/><path d="M0 12 V54" stroke="#3A6CA5" stroke-width="2"/><rect x="-13" y="28" width="12" height="12" fill="#F2B84B"/><rect x="24" y="0" width="10" height="10" fill="#E8590C"/>' + C(0, -17, 16, '#FBE6C3') + C(-6, -18, 2.2, '#3b2a1c') + C(6, -18, 2.2, '#3b2a1c') + C(-10, -12, 3, '#F5A98C') + C(10, -12, 3, '#F5A98C') + '<path d="M-5 -11 Q0 -6 5 -11" stroke="#C0392B" stroke-width="2" fill="none"/><path d="M-29 -24 Q0 -54 29 -24 Q0 -17 -29 -24Z" fill="#D9A84E"/><path d="M-20 -29 Q0 -22 20 -29" stroke="#B9862F" stroke-width="2" fill="none"/>');
+  s += trunk(368, 486, 190, 14, '#6F4A36', -20) + LN('M372 340 Q330 300 288 296 M366 300 Q330 240 300 226 M362 380 Q330 362 304 364 M372 270 Q380 200 340 160', '#6F4A36', 7);
+  for (i = 0; i < 54; i++) { x = 286 + r() * 120; y = 150 + r() * 226; s += E(x.toFixed(0), y.toFixed(0), 12, 7, ['#C9612B', '#E08A35', '#8FA83F', '#D9732E'][i % 4], ' transform="rotate(' + Math.floor(r() * 80 - 40) + ' ' + x.toFixed(0) + ' ' + y.toFixed(0) + ')"'); }
+  [[296, 236], [322, 262], [350, 214], [386, 246], [290, 306], [328, 314], [360, 296], [392, 318], [308, 374], [340, 366], [336, 172], [374, 178], [384, 372]].forEach(function (p) { s += G(p[0], p[1], 1.2, C(0, 0, 14, '#F4661B') + E(-5, -5, 4, 5, '#FF9F5A') + '<path d="M-9 -10 Q0 -18 9 -10 Q0 -5 -9 -10Z" fill="#5E8B3A"/>'); });
+  [[120, 300, '#E03131'], [246, 200, '#E8590C'], [98, 236, '#E03131']].forEach(function (p) { s += G(p[0], p[1], 1, '<path d="M-16 0 H14" stroke="' + p[2] + '" stroke-width="4" stroke-linecap="round"/><g fill="#fff" stroke="#8FB8CF" stroke-width="1.200"><ellipse cx="6" cy="-9" rx="4" ry="11" transform="rotate(20 6 -9)"/><ellipse cx="6" cy="9" rx="4" ry="11" transform="rotate(-20 6 9)"/><ellipse cx="-1" cy="-8" rx="3.400" ry="10" transform="rotate(-14 -1 -8)"/></g>' + C(16, 0, 4.5, p[2]), -16); });
+  return svg(s);
+}
+function autumnC() { // 한가위 보름달과 억새
+  var r = R(20), i, s = sky('qi', [[0, '#3B4A8C'], [.22, '#7D74B8'], [.38, '#E79AA0'], [.48, '#FFCF8F'], [1, '#C98A5A']]);
+  for (i = 0; i < 40; i++) s += C((r() * 400).toFixed(0), (40 + r() * 190).toFixed(0), (.8 + r() * 1.5).toFixed(1), '#FFF6D8');
+  s += C(200, 292, 150, '#FFE9A8', ' opacity=".18"') + C(200, 292, 126, '#FFE9A8', ' opacity=".28"') + C(200, 292, 104, '#FFF0B8') + C(172, 262, 14, '#F9DD90') + C(232, 316, 19, '#F9DD90') + C(222, 246, 9, '#F9DD90') + cloud(70, 250, .8, .45) + cloud(336, 330, .9, .45);
+  s += P('M0 380 Q70 306 150 356 Q230 300 310 350 Q360 324 400 338 V480 H0Z', '#8E6E9E') + P('M0 402 Q120 364 240 390 T400 380 V480 H0Z', '#7A5A78') + hanok(70, 400, 1, '#FFE3A1', '#3E3A52') + hanok(334, 402, 1.05, '#FFE3A1', '#3E3A52') + hanok(136, 406, .6, '#FFDB8A', '#4B4562');
+  s += P('M0 430 Q200 412 400 430 V860 H0Z', '#B5764A') + P('M0 520 Q200 490 400 520 V860 H0Z', '#A0633D');
+  function reed(x, y, z, a) { return G(x, y, z, LN('M0 130 Q4 50 14 0', '#B98A4A', 3) + '<path d="M14 6 Q8 -30 34 -58 Q38 -30 14 6Z" fill="#FFF3DA"/><path d="M14 4 Q18 -28 34 -56 M14 2 Q26 -16 37 -38 M13 0 Q12 -24 26 -46" stroke="#E3C79A" stroke-width="1.600" fill="none"/>', a); }
+  for (i = 0; i < 44; i++) { var L = i % 2, e = r() * 100; s += reed(L ? e - 16 : 400 - e, 330 + e * .75 + r() * 50, .8 + r() * .5, L ? r() * 14 - 4 : -14 + r() * 8); }
+  for (i = 0; i < 40; i++) s += reed(r() * 400 - 10, 500 + r() * 260, 1 + r() * .4, r() * 16 - 8);
+  [[118, 200], [142, 188], [168, 198], [276, 176]].forEach(function (p) { s += LN('M' + p[0] + ' ' + p[1] + ' q9 -11 17 0 q8 -11 17 0', '#2F2B45', 3); });
+  return svg(s);
+}
+function snowpine(x, y, z) { return pine(x, y, z, 1); }
+function lit(x, y, z) { return hanok(x, y, z, '#FFF0CE', '#46546B', 1) + G(x, y, z, '<rect x="-10" y="4" width="20" height="30" fill="#FFC44D" opacity=".85"/><rect x="-40" y="4" width="18" height="16" fill="#FFC44D" opacity=".85"/><rect x="22" y="4" width="18" height="16" fill="#FFC44D" opacity=".85"/><path d="M0 4 V34 M-10 14 H10 M-10 24 H10 M-31 4 V20 M-40 12 H-22 M31 4 V20 M22 12 H40" stroke="#8D5B3A" stroke-width="1.600"/>'); }
+function flakes(r, n, y0, h) { var s = '', i; for (i = 0; i < n; i++) s += C((r() * 400).toFixed(0), (y0 + r() * h).toFixed(0), (1.4 + r() * 2.6).toFixed(1), '#fff', ' opacity="' + (.6 + r() * .4).toFixed(2) + '"'); return s; }
+function winterA() { // 불 켜진 눈 내린 한옥마을
+  var r = R(25), i, s = sky('qj', [[0, '#26366F'], [.24, '#5B6BB0'], [.4, '#C79BC4'], [.49, '#FFD0B0'], [1, '#DCE6F6']]) + C(318, 165, 30, '#FFF6D0') + glow(318, 165, 60, '#FFF6D0');
+  s += P('M0 370 Q70 276 150 340 Q230 258 310 330 Q360 296 400 314 V470 H0Z', '#8E9CCB') + P('M150 340 Q190 296 230 276 Q262 292 290 316 L262 308 L244 322 L226 304 L206 320 L188 316Z', '#fff', ' opacity=".8"') + P('M0 392 Q100 346 200 376 T400 362 V470 H0Z', '#C3CEE8');
+  for (i = 0; i < 12; i++) s += snowpine(10 + i * 34, 376 + r() * 14, .42 + r() * .16);
+  s += lit(200, 392, .62) + lit(136, 398, .6) + lit(268, 398, .64) + P('M0 416 Q200 398 400 416 V860 H0Z', '#EAF0FB') + lit(58, 420, 1.25) + lit(346, 418, 1.25);
+  s += '<g opacity=".5">' + E(58, 470, 62, 9, '#FFD98A') + E(346, 468, 62, 9, '#FFD98A') + '</g>' + P('M0 476 Q100 456 200 472 T400 466 V860 H0Z', '#F7FAFF') + P('M160 860 Q150 640 190 540 Q206 500 196 470 H212 Q226 500 214 540 Q200 640 270 860Z', '#D5DFF2');
+  s += snowpine(8, 338, 1.5) + snowpine(394, 330, 1.6) + LN('M-6 330 Q80 366 134 320 M406 320 Q330 360 270 316', '#5A4A5E', 2);
+  [[28, 340, '#E8453C'], [66, 346, '#F2A93B'], [104, 338, '#2F9E6B'], [372, 334, '#E8453C'], [334, 342, '#2F9E6B'], [298, 332, '#F2A93B']].forEach(function (p) { s += G(p[0], p[1], .9, C(0, 14, 20, '#FFE08A', ' opacity=".35"') + '<path d="M0 0 V6" stroke="#5A4A5E" stroke-width="2"/><rect x="-10" y="5" width="20" height="20" rx="8" fill="' + p[2] + '"/><path d="M-10 15 H10" stroke="#FFF3C4" stroke-width="3"/><path d="M0 25 V34" stroke="' + p[2] + '" stroke-width="3"/>'); });
+  return svg(s + flakes(r, 90, 40, 480));
+}
+function frost(r, x, y, h, z) { return trunk(x, y, h, 9 * z, '#7C8AA6', 16) + can(r, x, y - h * 1.02, 62 * z, ['#B7CDE8', '#D3E3F5', '#EAF3FC', '#FFFFFF'], 15); }
+function winterB() { // 눈꽃 나무와 눈사람
+  var r = R(28), i, s = sky('qk', [[0, '#7FBFEE'], [.3, '#CDE8FA'], [.46, '#F6FBFF'], [1, '#E3EEFA']]) + C(290, 170, 30, '#FFF7D0') + glow(290, 170, 66, '#FFF7D0') + cloud(110, 190, .9, .95);
+  s += P('M0 376 Q60 270 130 336 Q205 240 280 326 Q340 280 400 310 V470 H0Z', '#A9C7E4') + P('M100 312 Q160 296 205 268 Q250 296 280 326 L250 310 L230 324 L208 302 L186 322 L166 306 L140 330Z', '#fff') + P('M0 394 Q110 352 220 380 T400 366 V470 H0Z', '#D3E4F4');
+  for (i = 0; i < 9; i++) s += frost(r, 18 + i * 46, 410, 30, .3); 
+  s += P('M0 414 Q200 398 400 414 V860 H0Z', '#F4F9FF') + P('M150 412 H250 Q290 440 270 470 Q230 510 290 560 Q360 640 300 860 H120 Q160 660 120 570 Q80 500 140 462 Q170 440 150 412Z', '#BFE0F3') + LN('M160 440 h40 M190 470 h34 M130 530 h50 M200 560 h44', '#fff', 3, ' opacity=".8"');
+  s += frost(r, 18, 470, 150, 1.25) + frost(r, 386, 466, 160, 1.3) + frost(r, 334, 440, 90, .62) + snowpine(112, 392, .8);
+  s += G(72, 404, 1.12, E(0, 48, 40, 7, '#C5D8EC') + C(0, 22, 28, '#fff', ' stroke="#C9DAEC" stroke-width="2"') + C(0, -18, 20, '#fff', ' stroke="#C9DAEC" stroke-width="2"') + LN('M-26 14 L-48 -4 M-42 1 l-8 4 M26 14 L48 -6 M42 -1 l9 3', '#7A5546', 4) + C(-7, -21, 2.6, '#33302e') + C(7, -21, 2.6, '#33302e') + '<path d="M0 -17 L16 -13 L0 -11Z" fill="#F4772A"/><path d="M-8 -8 Q0 -3 8 -8" stroke="#33302e" stroke-width="2" fill="none"/><path d="M-20 -4 Q0 8 20 -4 L18 4 Q0 14 -18 4Z" fill="#E03131"/><path d="M10 4 L18 26 L9 28 L4 7Z" fill="#E03131"/><path d="M-19 -28 Q-18 -50 0 -50 Q18 -50 19 -28Z" fill="#1C7ED6"/><rect x="-21" y="-32" width="42" height="8" rx="4" fill="#fff" stroke="#C9DAEC"/>' + C(0, -52, 6, '#fff', ' stroke="#C9DAEC"') + C(0, 16, 3, '#33302e') + C(0, 30, 3, '#33302e'));
+  s += G(322, 486, .95, E(0, 16, 40, 5, '#C5D8EC') + '<path d="M-38 12 H30 Q42 12 42 0 M-28 12 V0 M20 12 V0" stroke="#A8642F" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="-38" y="-6" width="72" height="8" rx="4" fill="#E03131"/>');
+  return svg(s + flakes(r, 70, 40, 500));
+}
+function camel(x, y, z, a) { return G(x, y, z, '<path d="M-20 10 Q-36 0 -38 -14 Q-18 -14 -10 4Z M18 12 Q36 6 40 -8 Q20 -12 8 4Z M-6 16 Q-12 32 -26 34 Q-24 16 -10 10Z" fill="#2B7A45"/>' + petals(5, 11, 12, 11, '#D6293A') + petals(5, 8, 9, 8, '#EF4A58') + C(0, 0, 6.5, '#FFD43B') + [0, 72, 144, 216, 288].map(function (q) { return '<circle cy="-4.500" r="1.500" fill="#E8890C" transform="rotate(' + q + ')"/>'; }).join(''), a); }
+function winterC() { // 눈 속의 동백꽃과 장독대
+  var r = R(30), i, s = sky('ql', [[0, '#A8C8E8'], [.3, '#E2ECF7'], [.46, '#FFF3EE'], [1, '#EEF3FA']]) + glow(200, 300, 150, '#FFFFFF') + cloud(250, 180, .8, .9);
+  s += P('M0 374 Q80 286 160 344 Q240 268 320 334 Q366 304 400 320 V470 H0Z', '#C0D2E6') + P('M0 394 Q110 352 220 380 T400 368 V470 H0Z', '#DCE7F3') + hanok(212, 392, .95, '#FBF1DE', '#54637A', 1) + snowpine(134, 384, .7) + snowpine(292, 382, .8);
+  s += P('M0 418 Q200 402 400 418 V860 H0Z', '#F6FAFF');
+  for (i = 0; i < 18; i++) s += i > 6 && i < 11 ? '' : E(i * 23.5, 438 + (i % 2) * 2, 14, 10, ['#9A938A', '#B1A99E', '#877F76'][i % 3]) + E(i * 23.5 + 10, 452, 14, 9, ['#A79F94', '#8D857B', '#BAB2A7'][i % 3]);
+  s += P('M-10 430 Q0 420 20 426 Q50 418 80 426 Q110 418 146 428 L140 436 Q110 428 80 435 Q50 428 20 435 L-10 440Z M262 428 Q300 418 330 426 Q360 418 410 426 V436 Q360 428 330 435 Q300 428 266 437Z', '#fff');
+  s += P('M0 466 Q110 450 200 464 T400 458 V860 H0Z', '#fff');
+  function sj(x, y, z) { return jar(x, y, z) + G(x, y, z, '<path d="M-13 -20 Q-10 -29 0 -29 Q11 -29 13 -20 Q7 -15 3 -18 Q-3 -14 -7 -18 Q-11 -15 -13 -20Z" fill="#fff"/>'); }
+  s += sj(318, 424, 1.05) + sj(350, 420, 1.35) + sj(386, 418, 1.5) + sj(332, 448, 1.1) + sj(368, 450, 1.3);
+  s += LN('M30 500 Q34 420 26 350 M30 440 Q58 410 74 402 M28 400 Q4 376 -6 372', '#6B4A3A', 8);
+  [[28, 330, 60], [72, 396, 32], [-4, 372, 34], [14, 440, 36]].forEach(function (p) { s += can(r, p[0], p[1], p[2], ['#1D5C36', '#2B7A45', '#3F955A'], 9) + E(p[0] - 4, p[1] - p[2] * .55, p[2] * .62, p[2] * .17, '#fff'); });
+  [[20, 316, 1, 0], [58, 346, .95, 40], [-2, 356, .9, 10], [74, 400, .9, 80], [26, 376, 1, 60], [6, 434, 1, 20], [40, 446, .85, 50], [50, 300, .8, 100]].forEach(function (p) { s += camel(p[0], p[1], p[2], p[3]); });
+  function br() { return LN('M-10 50 Q60 60 104 92 T150 130 M40 62 Q58 96 60 124', '#6B4A3A', 6) + [[4, 64, .95, 0], [44, 60, 1.05, 40], [88, 86, 1.1, 70], [62, 124, 1, 20], [142, 126, 1, 10], [112, 100, .75, 100]].map(function (p) { return camel(p[0], p[1], p[2], p[3]); }).join('') + P('M10 44 Q34 40 58 52 Q40 54 10 50Z M96 72 Q116 74 130 94 Q112 88 96 78Z', '#fff'); }
+  s += flip(br()) + G(268, 172, 1, '<path d="M-16 4 Q-12 -12 4 -12 Q18 -12 20 0 Q18 14 2 14 Q-10 14 -16 4Z" fill="#7FA05A"/><path d="M-14 4 L-32 12 L-14 10Z" fill="#5E7E42"/><path d="M-4 4 Q6 0 12 6 Q4 14 -4 4Z" fill="#5E7E42"/>' + C(10, -4, 5, '#fff') + C(11, -4, 2.4, '#222') + '<path d="M20 -2 L28 1 L20 4Z" fill="#4A4038"/><path d="M0 14 V22 M6 14 V22" stroke="#8A6A4A" stroke-width="2"/>');
+  for (i = 0; i < 9; i++) s += G(60 + r() * 60, 490 + i * 34, .5, petals(5, 11, 12, 11, '#D6293A') + C(0, 0, 6, '#FFD43B'));
+  return svg(s + flakes(r, 70, 40, 500));
+}
+ART.THEMES = ART.THEMES.concat([
+  { id: 'sunfl', name: '해바라기 언덕', ic: '🌻', fx: '', draw: sunflower }, { id: 'lotus', name: '연꽃 연못', ic: '💮', fx: '', draw: lotus },
+  { id: 'hydra', name: '수국 정원', ic: '💠', fx: '', draw: hydrangea }, { id: 'tea', name: '초록 차밭', ic: '🍵', fx: '', draw: tea },
+  { id: 'bamboo', name: '대나무 숲', ic: '🎋', fx: '', draw: bamboo }, { id: 'rice', name: '황금 들녘', ic: '🌾', fx: '', draw: rice },
+  { id: 'cosmos', name: '코스모스 길', ic: '🚲', fx: '', draw: cosmos }, { id: 'persim', name: '감나무 마당', ic: '🍊', fx: 'leaf', draw: persimmon },
+  { id: 'sunrise', name: '해돋이 바다', ic: '🌅', fx: '', draw: sunrise }, { id: 'kite', name: '연 날리는 언덕', ic: '🎏', fx: '', draw: kites }
+]);
+ART.STAGES = ART.THEMES.length; // 열 단계마다 돌아가며 나오는 배경 수
+// 첫 화면 배경: 1월부터 12월까지 차례대로 (순서를 바꾸면 그 달의 배경이 바뀌어요)
+ART.MONTH0 = ART.THEMES.length;
+ART.THEMES = ART.THEMES.concat([
+  { id: 'm1', name: '눈꽃 나무와 눈사람', ic: '⛄', fx: 'snow', draw: winterB },
+  { id: 'm2', name: '동백꽃과 장독대', ic: '🌺', fx: 'snow', draw: winterC },
+  { id: 'm3', name: '고향 꽃동산', ic: '🌷', fx: 'petal', draw: springC },
+  { id: 'm4', name: '벚꽃 시냇가', ic: '🌸', fx: 'petal', draw: springA },
+  { id: 'm5', name: '제주 유채꽃', ic: '🌼', fx: 'petal2', draw: springB },
+  { id: 'm6', name: '해바라기 들판', ic: '🌻', fx: '', draw: summerC },
+  { id: 'm7', name: '연꽃 정자', ic: '🌿', fx: '', draw: summerB },
+  { id: 'm8', name: '푸른 바닷가', ic: '🏖️', fx: '', draw: summerA },
+  { id: 'm9', name: '한가위 보름달', ic: '🌕', fx: '', draw: autumnC },
+  { id: 'm10', name: '황금 들녘과 감나무', ic: '🌾', fx: 'leaf', draw: autumnB },
+  { id: 'm11', name: '단풍 숲길', ic: '🍁', fx: 'leaf', draw: autumnA },
+  { id: 'm12', name: '불 켜진 한옥마을', ic: '🏮', fx: 'snow', draw: winterA }
+]);
+})();
 var cache = {};
 ART.scene = function (i) { if (!cache[i]) cache[i] = ART.THEMES[i].draw(); return cache[i]; };
 
@@ -227,12 +542,111 @@ ART.ACC = [
   { id: 'wreath', name: '꽃 화관', ic: '💐', need: 80, slot: 'head' },
   { id: 'glasses', name: '동그란 안경', ic: '👓', need: 120, slot: 'face' },
   { id: 'crown', name: '금빛 왕관', ic: '👑', need: 200, slot: 'head' },
+  // 단계가 500까지 늘어나서 더한 소품
+  { id: 'bell', name: '방울 목걸이', ic: '🔔', need: 65, slot: 'neck' },
+  { id: 'balloon', name: '빨간 풍선', ic: '🎈', need: 100, slot: 'side' },
+  { id: 'sunglass', name: '선글라스', ic: '😎', need: 140, slot: 'face' },
+  { id: 'gat', name: '멋진 갓', ic: '🎩', need: 170, slot: 'head' },
+  { id: 'bouquet', name: '꽃다발', ic: '💐', need: 230, slot: 'side' },
+  { id: 'beret', name: '베레모', ic: '🎨', need: 260, slot: 'head' },
+  { id: 'hanbok', name: '색동저고리', ic: '👘', need: 300, slot: 'neck' },
+  { id: 'pinwheel', name: '바람개비', ic: '🌀', need: 350, slot: 'side' },
+  { id: 'bunny', name: '토끼 머리띠', ic: '🐰', need: 400, slot: 'head' },
+  { id: 'heartg', name: '하트 안경', ic: '💗', need: 460, slot: 'face' },
+  { id: 'fan', name: '태극 부채', ic: '🎐', need: 520, slot: 'side' },
+  { id: 'chef', name: '요리사 모자', ic: '👨‍🍳', need: 600, slot: 'head' },
+  { id: 'lei', name: '꽃목걸이', ic: '🌺', need: 700, slot: 'neck' },
+  { id: 'melon', name: '수박 한 쪽', ic: '🍉', need: 800, slot: 'side' },
+  { id: 'cap', name: '야구 모자', ic: '🧢', need: 900, slot: 'head' },
+  { id: 'medal', name: '금메달', ic: '🥇', need: 1000, slot: 'neck' },
+  { id: 'mustache', name: '멋쟁이 콧수염', ic: '🧔', need: 1150, slot: 'face' },
+  { id: 'jokduri', name: '꽃 족두리', ic: '👸', need: 1300, slot: 'head' },
+  { id: 'wand', name: '별 요술봉', ic: '⭐', need: 1450, slot: 'side' },
+  { id: 'pearl', name: '진주 목걸이', ic: '📿', need: 1600, slot: 'neck' },
+  { id: 'maple', name: '단풍 머리핀', ic: '🍁', need: 1800, slot: 'head' },
+  { id: 'drum', name: '작은 북', ic: '🥁', need: 2000, slot: 'side' },
+  { id: 'starg', name: '별 안경', ic: '🤩', need: 2250, slot: 'face' },
+  { id: 'grad', name: '학사모', ic: '🎓', need: 2500, slot: 'head' },
+  { id: 'cape', name: '영웅 망토', ic: '🦸', need: 2800, slot: 'neck' },
+  { id: 'rainbow', name: '무지개 머리띠', ic: '🌈', need: 3100, slot: 'head' },
+  { id: 'trophy', name: '금빛 우승컵', ic: '🏆', need: 3500, slot: 'side' },
   { id: 'santa', name: '산타 모자', ic: '🎅', need: 1, slot: 'head', month: 12 }
 ];
-ART.SLOTS = [{ id: 'head', name: '머리', ic: '🎩' }, { id: 'face', name: '얼굴', ic: '👓' }, { id: 'neck', name: '목', ic: '🧣' }];
+ART.SLOTS = [{ id: 'head', name: '머리', ic: '🎩' }, { id: 'face', name: '얼굴', ic: '👓' }, { id: 'neck', name: '목', ic: '🧣' }, { id: 'side', name: '손', ic: '🎈' }];
+ART.ACC.sort(function (a, b) { return a.need - b.need; });
+/* 소품은 3500단계까지 8~11단계마다 하나씩 나와요: 먼저 모양 35가지, 그다음은 색깔 300가지 */
+ART.COL = { red: ['빨간', '#FF5A5A', '#B02525'], pink: ['분홍', '#F9A2C1', '#C2255C'], orange: ['주황', '#FF922B', '#C2560A'], yellow: ['노란', '#FFE066', '#C77700'], green: ['초록', '#51CF66', '#237032'], mint: ['민트', '#8CEBCF', '#087F5B'],
+  sky: ['하늘색', '#A5D8FF', '#1971C2'], blue: ['파란', '#1C7ED6', '#0B3D73'], purple: ['보라', '#A78BFA', '#5F3DC4'], white: ['하얀', '#FFFFFF', '#9AA3AB'], black: ['까만', '#495057', '#1b1f23'], brown: ['갈색', '#B07D5B', '#6B4230'] };
+// 이름, 칠할 색, 테두리 색, 안 만드는 색(원래 색과 비슷하거나 안 어울리는 색)
+var TINT = {
+  ribbon: ['리본', ['#F03E3E'], ['#B02525', '#C92A2A'], 'red brown'], flower: ['꽃핀', ['#FFD43B'], ['#F59F00'], 'yellow black'], bowtie: ['나비넥타이', ['#1864AB'], ['#0B3D73'], 'blue brown'], hat: ['밀짚모자', ['#E9C46A', '#F1D17E'], ['#B8902E'], 'yellow black'],
+  bell: ['방울 목걸이', ['#E03131'], [], 'red brown'], scarf: ['목도리', ['#E03131'], ['#A61E1E'], 'red white'], balloon: ['풍선', ['#FF6B6B'], ['#C92A2A'], 'red black'], wreath: ['꽃 화관', ['#FF8FAB', '#FFD43B'], ['#E599B0'], 'pink black'],
+  sunglass: ['선글라스', ['#212529'], [], 'black white'], glasses: ['동그란 안경', ['#3B2A22'], [], 'white brown'], bouquet: ['꽃다발', ['#FFF0F6'], ['#E64980'], 'pink black'], crown: ['왕관', ['#FCC419'], ['#E67700'], 'yellow brown'],
+  beret: ['베레모', ['#C2255C'], ['#8A1740'], 'pink mint'], hanbok: ['저고리', ['#FFE066'], [], 'yellow black'], bunny: ['토끼 머리띠', ['#fff'], ['#E599B0'], 'white green'], heartg: ['하트 안경', ['rgba(255,107,129,.45)'], ['#E03163'], 'pink white'],
+  fan: ['태극 부채', ['#FFF9DB'], [], 'white black'], chef: ['요리사 모자', ['#fff', '#F1F3F5'], ['#ADB5BD'], 'white black'], lei: ['꽃목걸이', ['#F06595', '#DA77F2'], [], 'pink black'], cap: ['야구 모자', ['#1C7ED6', '#1864AB'], ['#0B4F8A'], 'blue brown'],
+  medal: ['끈 금메달', ['#1C7ED6'], [], 'blue brown'], mustache: ['콧수염', ['#3B2A22'], [], 'brown white'], jokduri: ['족두리', ['#212529'], [], 'black white'], wand: ['별 요술봉', ['#FFD43B'], ['#E67700'], 'yellow black'], pearl: ['진주 목걸이', ['#FFFDF5'], ['#C9BFA8'], 'white brown'],
+  maple: ['단풍 머리핀', ['#E8590C'], ['#A63C06'], 'orange black'], drum: ['작은 북', ['#E03131'], ['#8A1B1B'], 'red white'], starg: ['별 안경', ['rgba(255,212,59,.45)'], ['#E67700'], 'yellow white'], grad: ['학사모', ['#212529', '#343A40'], [], 'black white'], cape: ['망토', ['#E03131'], ['#8A1B1B'], 'red white']
+};
+(function () {
+  var base = ART.ACC.filter(function (a) { return !a.month; }), i, c, list = Object.keys(TINT), cs = Object.keys(ART.COL), n = 0;
+  var order = 'ribbon flower bowtie hat bell scarf balloon wreath sunglass gat glasses bouquet crown beret hanbok pinwheel bunny heartg fan chef lei melon cap medal mustache jokduri wand pearl maple drum starg grad cape rainbow'.split(' ');
+  base.forEach(function (a) { i = order.indexOf(a.id); a.kind = a.id; a.need = a.id === 'trophy' ? 3500 : i < 1 ? 3 : 2 + i * 8; });
+  for (c = 0; c < 10; c++) list.forEach(function (id, d) { // 모양을 돌아가며 한 색씩
+    var own = cs.filter(function (k) { return TINT[id][3].indexOf(k) < 0; }), k = own[(d * 3 + c) % 10], b = base.filter(function (a) { return a.id === id; })[0]; n++;
+    ART.ACC.push({ id: id + '~' + k, kind: id, col: k, name: ART.COL[k][0] + ' ' + TINT[id][0], ic: b.ic, need: 266 + Math.round(n * 10.75), slot: b.slot });
+  });
+  ART.ACC.forEach(function (a) { if (!a.kind) a.kind = a.id; });
+  ART.ACC.sort(function (a, b) { return a.need - b.need; });
+})();
+var ACCMAP = {}; ART.ACC.forEach(function (a) { ACCMAP[a.id] = a; });
 ART.accOpen = function (a, n) { return n >= a.need && (!a.month || new Date().getMonth() + 1 === a.month); };
-ART.accById = function (id) { for (var i = 0; i < ART.ACC.length; i++) if (ART.ACC[i].id === id) return ART.ACC[i]; return null; };
+ART.accById = function (id) { return ACCMAP.hasOwnProperty(id) ? ACCMAP[id] : null; };
+ART.accNext = function (n) { for (var i = 0; i < ART.ACC.length; i++) if (!ART.ACC[i].month && ART.ACC[i].need > n) return ART.ACC[i]; return null; }; // 다음에 받을 소품
+var BOX = { head: '6 -24 108 74', face: '28 34 64 44', neck: '16 78 88 52', side: '-10 0 56 116',
+  ribbon: '64 6 48 36', flower: '14 10 38 34', crown: '32 -10 56 38', beret: '18 -10 88 46', maple: '50 -6 62 48', jokduri: '34 -12 52 52', hat: '8 -4 104 44', wreath: '16 10 88 48', santa: '20 -6 90 50', mustache: '28 60 64 28', bell: '26 80 68 32', bowtie: '36 82 48 28', lei: '24 76 72 38', pearl: '24 78 72 40', fan: '-4 54 48 60', melon: '-6 68 52 46', drum: '-2 58 46 54', bouquet: '-4 60 48 56' };
+ART.accPic = function (id) { var a = ART.accById(id); return a ? '<svg viewBox="' + (BOX[a.kind] || BOX[a.slot]) + '" aria-hidden="true">' + acc(id) + '</svg>' : ''; }; // 소품만 그린 그림
+function star5(x, y, R, f, st) { var d = '', i; for (i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? R * .46 : R; d += (i ? 'L' : 'M') + (x + q * Math.cos(a)).toFixed(1) + ' ' + (y + q * Math.sin(a)).toFixed(1); } return '<path d="' + d + 'Z" fill="' + f + '" stroke="' + st + '" stroke-width="1.6" stroke-linejoin="round"/>'; }
+function bloom(x, y, z, c) { var g = '', i; for (i = 0; i < 5; i++) { var t = i * 72 * Math.PI / 180; g += '<circle cx="' + (x + 4 * z * Math.cos(t)).toFixed(1) + '" cy="' + (y + 4 * z * Math.sin(t)).toFixed(1) + '" r="' + (3.3 * z).toFixed(1) + '" fill="' + c + '"/>'; } return g + '<circle cx="' + x + '" cy="' + y + '" r="' + (2 * z).toFixed(1) + '" fill="#F59F00"/>'; }
+var PAW = '<ellipse cx="20" cy="104" rx="8" ry="7" fill="#FFF4E0" stroke="#5C3D2E" stroke-width="2.2"/><path d="M27 102 Q34 99 38 100" stroke="#5C3D2E" stroke-width="2.2" fill="none"/>';
+function acc2(id) {
+  switch (id) {
+    case 'bell': return '<path d="M32 86 Q60 102 88 86" stroke="#E03131" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="60" cy="99" r="7.5" fill="#FFD43B" stroke="#E67700" stroke-width="1.6"/><path d="M54 99 H66 M60 101 V106" stroke="#A35200" stroke-width="1.8"/><circle cx="60" cy="101" r="1.8" fill="#A35200"/>';
+    case 'balloon': return '<path d="M20 100 Q10 70 15 42" stroke="#8A8A8A" stroke-width="1.6" fill="none"/><path d="M15 44 L11 49 H19Z" fill="#C92A2A"/><ellipse cx="15" cy="25" rx="15" ry="18.500" fill="#FF6B6B" stroke="#C92A2A" stroke-width="1.8"/><ellipse cx="10" cy="17" rx="3.500" ry="6" fill="#fff" opacity=".65" transform="rotate(20 10 17)"/>' + PAW;
+    case 'sunglass': return '<path d="M33 48 H87" stroke="#212529" stroke-width="4" stroke-linecap="round"/><path d="M34 48 H57 Q57 65 45 65 Q35 64 34 48Z M63 48 H86 Q85 64 75 65 Q63 65 63 48Z" fill="#212529"/><path d="M39 52 L45 52 M68 52 L74 52" stroke="#fff" stroke-width="2.500" stroke-linecap="round" opacity=".7"/>';
+    case 'gat': return '<path d="M30 30 Q26 62 44 88 M90 30 Q94 62 76 88" stroke="#212529" stroke-width="1.800" fill="none"/><path d="M44 88 q8 5 16 3 q8 2 16 -3" stroke="#212529" stroke-width="1.800" fill="none"/><ellipse cx="60" cy="27" rx="51" ry="9.500" fill="#343A40" stroke="#161a1d" stroke-width="2"/><path d="M40 26 L43 -3 Q60 -7 77 -3 L80 26 Q60 31 40 26Z" fill="#212529" stroke="#161a1d" stroke-width="2"/><path d="M40.500 21 Q60 26 79.500 21" stroke="#868E96" stroke-width="2" fill="none"/>';
+    case 'bouquet': return '<path d="M8 82 L20 112 L33 84Z" fill="#FFF0F6" stroke="#E64980" stroke-width="1.600" stroke-linejoin="round"/>' + '<ellipse cx="6" cy="80" rx="7" ry="3.500" fill="#51CF66" transform="rotate(-30 6 80)"/><ellipse cx="35" cy="81" rx="7" ry="3.500" fill="#51CF66" transform="rotate(30 35 81)"/>' + bloom(11, 79, 1.35, '#FF8787') + bloom(29, 80, 1.35, '#B197FC') + bloom(20, 73, 1.5, '#FFD43B') + bloom(20, 85, 1.2, '#F783AC') + '<path d="M14 98 H27" stroke="#E64980" stroke-width="4" stroke-linecap="round"/>' + PAW;
+    case 'beret': return '<path d="M27 32 Q24 6 58 4 Q100 4 97 27 Q80 21 60 23 Q42 25 27 32Z" fill="#C2255C" stroke="#8A1740" stroke-width="2" stroke-linejoin="round"/><path d="M27 32 Q42 25 60 23 Q80 21 97 27" stroke="#8A1740" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M62 5 L65 -4" stroke="#8A1740" stroke-width="4" stroke-linecap="round"/>';
+    case 'hanbok': return '<path d="M33 96 Q40 86 60 88 Q80 86 87 96 L89 116 Q60 126 31 116Z" fill="#FFE066" stroke="#5C3D2E" stroke-width="2"/><path d="M33 96 Q24 100 23 112 L31 116Z M87 96 Q96 100 97 112 L89 116Z" fill="#FF8787" stroke="#5C3D2E" stroke-width="1.800"/><path d="M29 99 L28 115 M91 99 L92 115" stroke="#4DABF7" stroke-width="3"/><path d="M46 87 L60 103 L74 87" stroke="#fff" stroke-width="5" fill="none" stroke-linejoin="round"/><path d="M60 103 L52 101 L55 107Z" fill="#E03131"/><path d="M60 103 q-9 9 -6 20 M60 103 q3 9 1 17" stroke="#E03131" stroke-width="4" fill="none" stroke-linecap="round"/>';
+    case 'pinwheel': return '<path d="M20 110 V74" stroke="#8D5B3A" stroke-width="3" stroke-linecap="round"/><g transform="translate(20 66)">' + ['#FF6B6B', '#FFD43B', '#51CF66', '#4DABF7'].map(function (c, i) { return '<path d="M0 0 L0 -19 Q15 -17 12 -5Z" fill="' + c + '" stroke="#fff" stroke-width="1" transform="rotate(' + i * 90 + ')"/>'; }).join('') + '<circle r="3.500" fill="#fff" stroke="#8D5B3A" stroke-width="1.500"/></g>' + PAW;
+    case 'bunny': return '<path d="M30 30 Q60 6 90 30" stroke="#F783AC" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M40 20 Q26 -16 40 -20 Q54 -16 51 15Z" fill="#fff" stroke="#E599B0" stroke-width="2"/><path d="M42 12 Q35 -9 41 -12 Q48 -9 47 10Z" fill="#FFC2D4"/><path d="M80 20 Q94 -16 80 -20 Q66 -16 69 15Z" fill="#fff" stroke="#E599B0" stroke-width="2"/><path d="M78 12 Q85 -9 79 -12 Q72 -9 73 10Z" fill="#FFC2D4"/>';
+    case 'heartg': return '<path d="M45 66 Q31 57 33 49 Q35 42 41 44 Q45 46 45 49 Q46 46 50 44 Q57 42 58 49 Q59 57 45 66Z M75 66 Q61 57 62 49 Q64 42 70 44 Q74 46 75 49 Q75 46 79 44 Q86 42 88 49 Q89 57 75 66Z" fill="rgba(255,107,129,.45)" stroke="#E03163" stroke-width="2.800" stroke-linejoin="round"/><path d="M57 50 Q60 48 63 50" stroke="#E03163" stroke-width="2.800" fill="none"/>';
+    case 'fan': return '<path d="M20 108 V94" stroke="#8D5B3A" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="76" r="19" fill="#FFF9DB" stroke="#C98A1E" stroke-width="2"/><path d="M8 76 a12 12 0 0 1 24 0 a6 6 0 0 1 -12 0 a6 6 0 0 0 -12 0Z" fill="#E03131"/><path d="M8 76 a12 12 0 0 0 24 0 a6 6 0 0 1 -12 0 a6 6 0 0 0 -12 0Z" fill="#1C7ED6"/>' + PAW;
+    case 'chef': return '<path d="M36 27 L34 10 Q20 6 26 -6 Q34 -14 44 -9 Q50 -20 62 -18 Q74 -18 78 -9 Q92 -13 96 -2 Q98 8 86 11 L84 27 Q60 20 36 27Z" fill="#fff" stroke="#ADB5BD" stroke-width="2" stroke-linejoin="round"/><path d="M36 27 Q60 20 84 27 L84.500 18 Q60 11 35 18Z" fill="#F1F3F5" stroke="#ADB5BD" stroke-width="1.600"/><path d="M48 10 V0 M61 8 V-4 M73 10 V0" stroke="#CED4DA" stroke-width="2"/>';
+    case 'lei': return [[33, 85], [38, 93], [46, 99], [55, 103], [65, 103], [74, 99], [82, 93], [87, 85]].map(function (p, i) { return bloom(p[0], p[1], 1.25, ['#F06595', '#FFFFFF', '#FFA94D', '#DA77F2'][i % 4]); }).join('');
+    case 'melon': return '<path d="M-1 82 L41 74 Q40 104 20 106 Q2 106 -1 82Z" fill="#2F9E44" stroke="#1E7A33" stroke-width="1.600" stroke-linejoin="round"/><path d="M4 82 L37 76 Q35 99 20 101 Q7 101 4 82Z" fill="#fff"/><path d="M7 82 L35 77 Q32 96 20 98 Q10 97 7 82Z" fill="#FF6B6B"/><path d="M15 85 v4 M22 84 v4 M28 83 v4 M19 92 v3 M25 91 v3" stroke="#3B2A22" stroke-width="2" stroke-linecap="round"/>' + PAW;
+    case 'cap': return '<path d="M26 32 Q24 4 60 2 Q94 4 92 31 Q60 22 26 32Z" fill="#1C7ED6" stroke="#0B4F8A" stroke-width="2" stroke-linejoin="round"/><path d="M60 26 Q100 20 112 32 Q92 40 62 33Z" fill="#1864AB" stroke="#0B4F8A" stroke-width="2" stroke-linejoin="round"/><circle cx="60" cy="3" r="3" fill="#0B4F8A"/>' + star5(54, 17, 7, '#FFD43B', '#E67700');
+    case 'medal': return '<path d="M36 86 L58 106 M84 86 L62 106" stroke="#1C7ED6" stroke-width="6"/><path d="M40 86 L60 104 M80 86 L60 104" stroke="#E03131" stroke-width="3"/><circle cx="60" cy="110" r="11" fill="#FFD43B" stroke="#E67700" stroke-width="2.200"/>' + star5(60, 110, 6.5, '#FFF3BF', '#E67700');
+    case 'mustache': return '<path d="M60 71 Q52 66 44 72 Q38 76 33 72 Q36 82 47 80 Q56 79 60 74 Q64 79 73 80 Q84 82 87 72 Q82 76 76 72 Q68 66 60 71Z" fill="#3B2A22"/>';
+    case 'jokduri': return '<path d="M42 22 Q42 0 60 -2 Q78 0 78 22 Q60 28 42 22Z" fill="#212529" stroke="#C98A1E" stroke-width="2"/><path d="M42 21 Q60 27 78 21" stroke="#FFD43B" stroke-width="4" fill="none"/>' + bloom(60, 11, 1.7, '#FF8787') + '<circle cx="48" cy="14" r="2.600" fill="#51CF66"/><circle cx="72" cy="14" r="2.600" fill="#4DABF7"/><circle cx="60" cy="-4" r="4" fill="#E03131" stroke="#FFD43B" stroke-width="1.500"/><path d="M40 23 v10 M80 23 v10" stroke="#C98A1E" stroke-width="1.500"/><circle cx="40" cy="35" r="2.800" fill="#E03131"/><circle cx="80" cy="35" r="2.800" fill="#E03131"/>';
+    case 'wand': return '<path d="M22 110 L16 74" stroke="#9775FA" stroke-width="4" stroke-linecap="round"/><path d="M18 78 q-12 4 -14 14 M20 78 q12 2 14 12" stroke="#F783AC" stroke-width="2.400" fill="none" stroke-linecap="round"/>' + star5(15, 62, 15, '#FFD43B', '#E67700') + '<circle cx="34" cy="54" r="2" fill="#FFD43B"/><circle cx="1" cy="80" r="1.800" fill="#F783AC"/>' + PAW;
+    case 'pearl': return [[31, 84], [35, 91], [41, 96], [48, 100], [56, 102], [64, 102], [72, 100], [79, 96], [85, 91], [89, 84]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4.300" fill="#FFFDF5" stroke="#C9BFA8" stroke-width="1.200"/><circle cx="' + (p[0] - 1.3) + '" cy="' + (p[1] - 1.4) + '" r="1.200" fill="#fff"/>'; }).join('') + '<circle cx="60" cy="109" r="5.500" fill="#74C0FC" stroke="#1C7ED6" stroke-width="1.500"/>';
+    case 'maple': return '<g transform="translate(84 24) rotate(24) scale(1.25)"><path d="M0 14 L-2 5 L-12 8 L-9 1 L-16 -4 L-9 -6 L-10 -13 L-4 -9 L0 -18 L4 -9 L10 -13 L9 -6 L16 -4 L9 1 L12 8 L2 5Z" fill="#E8590C" stroke="#A63C06" stroke-width="1.300" stroke-linejoin="round"/><path d="M0 14 V-8 M0 2 L-8 -3 M0 2 L8 -3" stroke="#FFC078" stroke-width="1.200"/></g><g transform="translate(66 17) rotate(-14) scale(.8)"><path d="M0 14 L-2 5 L-12 8 L-9 1 L-16 -4 L-9 -6 L-10 -13 L-4 -9 L0 -18 L4 -9 L10 -13 L9 -6 L16 -4 L9 1 L12 8 L2 5Z" fill="#FAB005" stroke="#B87A00" stroke-width="1.300" stroke-linejoin="round"/></g>';
+    case 'drum': return '<path d="M4 84 V102 Q20 112 36 102 V84Z" fill="#E03131" stroke="#8A1B1B" stroke-width="1.800"/><path d="M4 86 L12 106 L20 90 L28 106 L36 86" stroke="#FFD43B" stroke-width="2" fill="none"/><ellipse cx="20" cy="84" rx="16" ry="6.500" fill="#FFF3D6" stroke="#8A1B1B" stroke-width="1.800"/><path d="M8 66 L20 82 M36 68 L25 82" stroke="#8D5B3A" stroke-width="3" stroke-linecap="round"/><circle cx="8" cy="65" r="3.500" fill="#FFD43B"/><circle cx="36" cy="67" r="3.500" fill="#FFD43B"/>';
+    case 'starg': return star5(45, 55, 15, 'rgba(255,212,59,.45)', '#E67700') + star5(75, 55, 15, 'rgba(255,212,59,.45)', '#E67700') + '<path d="M56 52 Q60 50 64 52" stroke="#E67700" stroke-width="2.800" fill="none"/>';
+    case 'grad': return '<path d="M36 28 L38 12 H82 L84 28 Q60 20 36 28Z" fill="#212529" stroke="#0f1113" stroke-width="2"/><path d="M60 -10 L108 8 L60 24 L12 8Z" fill="#343A40" stroke="#0f1113" stroke-width="2" stroke-linejoin="round"/><path d="M60 7 L96 13 V30" stroke="#FFD43B" stroke-width="2.600" fill="none"/><path d="M92 29 h8 l2 11 h-12Z" fill="#FFD43B" stroke="#E67700" stroke-width="1.200"/>';
+    case 'cape': return '<path d="M36 88 Q18 100 12 126 Q26 122 32 128 Q31 106 40 92Z M84 88 Q102 100 108 126 Q94 122 88 128 Q89 106 80 92Z" fill="#E03131" stroke="#8A1B1B" stroke-width="1.800" stroke-linejoin="round"/><path d="M34 88 Q60 100 86 88" stroke="#E03131" stroke-width="7" fill="none" stroke-linecap="round"/>' + '<circle cx="60" cy="97" r="8" fill="#FFD43B" stroke="#E67700" stroke-width="1.800"/>' + star5(60, 97, 5, '#fff', '#E67700');
+    case 'rainbow': return ['#FF6B6B', '#FFA94D', '#FFD43B', '#51CF66', '#4DABF7', '#9775FA'].map(function (c, i) { return '<path d="M' + (28 + i * 3.2) + ' 26 A' + (32 - i * 3.2) + ' ' + (34 - i * 3.2) + ' 0 0 1 ' + (92 - i * 3.2) + ' 26" stroke="' + c + '" stroke-width="3.500" fill="none"/>'; }).join('') + '<g fill="#fff" stroke="#CED4DA" stroke-width="1"><circle cx="27" cy="27" r="7"/><circle cx="35" cy="24" r="8"/><circle cx="43" cy="27" r="6"/><circle cx="93" cy="27" r="7"/><circle cx="85" cy="24" r="8"/><circle cx="77" cy="27" r="6"/></g>';
+    case 'trophy': return '<path d="M6 66 Q-6 68 -1 80 Q3 87 10 84 M34 66 Q46 68 41 80 Q37 87 30 84" stroke="#E67700" stroke-width="3" fill="none"/><path d="M5 60 H35 Q36 86 23 91 V98 H30 V105 H10 V98 H17 V91 Q4 86 5 60Z" fill="#FFD43B" stroke="#E67700" stroke-width="2" stroke-linejoin="round"/>' + star5(20, 74, 7, '#FFF9DB', '#E67700') + PAW;
+  }
+  return '';
+}
 function acc(id) {
+  var cut = id.indexOf('~'); if (cut > 0) { // 색깔만 바꾼 소품
+    var kd = id.slice(0, cut), T = TINT[kd], C = ART.COL[id.slice(cut + 1)]; if (!T || !C) return '';
+    var g0 = acc(kd); T[1].forEach(function (h) { g0 = g0.split(h).join(h.charAt(0) === 'r' ? '@F@99' : '@F@'); }); T[2].forEach(function (h) { g0 = g0.split(h).join('@D@'); });
+    return g0.split('@F@').join(C[1]).split('@D@').join(C[2]);
+  }
+  var q = acc2(id); if (q) return q;
   if (id === 'ribbon') return '<g transform="translate(88 24) rotate(18)"><path d="M0 0 L-16 -10 L-16 10Z" fill="#F03E3E" stroke="#B02525" stroke-width="1.5"/><path d="M0 0 L16 -10 L16 10Z" fill="#F03E3E" stroke="#B02525" stroke-width="1.5"/><circle r="4.5" fill="#C92A2A"/></g>';
   if (id === 'flower') return '<g transform="translate(33 27)">' + [0, 72, 144, 216, 288].map(function (a) { return '<ellipse cx="0" cy="-7" rx="5" ry="7.5" transform="rotate(' + a + ')" fill="#FFD43B" stroke="#F59F00" stroke-width="1"/>'; }).join('') + '<circle r="4.5" fill="#F76707"/></g>';
   if (id === 'hat') return '<g><ellipse cx="60" cy="27" rx="48" ry="10" fill="#E9C46A" stroke="#B8902E" stroke-width="2"/><path d="M36 27 Q38 2 60 1 Q82 2 84 27Z" fill="#F1D17E" stroke="#B8902E" stroke-width="2"/><path d="M37 21 Q60 26 83 21 L84 27 Q60 31 36 27Z" fill="#E03131"/></g>';
@@ -257,8 +671,8 @@ ART.pet = function (kind, accIn) {
   var ids = [];
   if (typeof accIn === 'string') { if (accIn) ids = [accIn]; }
   else if (accIn && typeof accIn.length === 'number') ids = accIn.slice();
-  else if (accIn) ids = [accIn.neck, accIn.face, accIn.head].filter(Boolean);
-  var rank = { neck: 0, face: 1, head: 2 };
+  else if (accIn) ids = [accIn.neck, accIn.side, accIn.face, accIn.head].filter(Boolean);
+  var rank = { neck: 0, side: 1, face: 2, head: 3 };
   ids.sort(function (x, y) { var A = ART.accById(x), B = ART.accById(y); return (A ? rank[A.slot] : 0) - (B ? rank[B.slot] : 0); });
   var dog = kind !== 'cat', line = '#5C3D2E';
   var head = dog ? '#FFF4E0' : '#F7B267', body = dog ? '#FFF4E0' : '#F7B267', ear = dog ? '#B07A50' : '#F7B267';
@@ -298,7 +712,7 @@ ART.pet = function (kind, accIn) {
   s += '<ellipse class="m-o" cx="60" cy="76" rx="3.6" ry="4.2" fill="#8C2F39"/>';
   s += '<path class="sweat" d="M95 30 Q101 40 95 45 Q89 40 95 30Z" fill="#74C0FC" stroke="#339AF0" stroke-width="1"/>';
   s += '<g class="hearts" fill="#FF6B8A"><path d="M14 30 c-4 -6 -12 -2 -8 4 l8 8 l8 -8 c4 -6 -4 -10 -8 -4z"/><path d="M106 18 c-3 -4.5 -9 -1.5 -6 3 l6 6 l6 -6 c3 -4.5 -3 -7.5 -6 -3z"/></g>';
-  ids.forEach(function (id) { s += acc(id); });
+  ids.forEach(function (id) { s += dog ? acc(id) : acc(id).replace('rx="8" ry="7" fill="#FFF4E0"', 'rx="8" ry="7" fill="#F7B267"'); });
   s += '</svg>';
   return s;
 };
