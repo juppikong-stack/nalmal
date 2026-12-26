@@ -135,6 +135,7 @@ b{font-weight:900}
 .len{color:var(--sub);font-size:.85rem;font-weight:800;white-space:nowrap}
 .sp{flex:1}
 .say{background:#FFF0E0;border:2px solid #FFD8A8;border-radius:14px;min-width:2.6rem;min-height:2.6rem;font-size:1.15rem;flex:none}
+.clue .mid{display:flex;flex-direction:column;align-items:flex-start;gap:1px;line-height:1.2}.clue .cat{font-size:min(.76rem,3.7vw);font-weight:900;padding:1px 7px;margin-left:-3px;border-radius:99px;white-space:nowrap;background:#E5DBFF;color:#4527A0}.clue .cat.c3{background:#FFD8D8;color:#A61E1E}
 .clue .txt{font-size:1.12rem;font-weight:800;line-height:1.4;margin:6px 0 8px;min-height:2.8em}
 .nav2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .nav2 button{background:#F8F1E5;border:2px solid var(--line);border-radius:14px;min-height:2.6rem;font-weight:900;font-size:.88rem}
@@ -222,7 +223,7 @@ b{font-weight:900}
 
 /* 겹창 */
 .overlay{position:fixed;inset:0;background:rgba(40,30,20,.5);display:grid;place-items:center;z-index:40;padding:14px}
-.panel{background:#fff;border-radius:26px;padding:18px 16px 20px;width:100%;max-width:440px;text-align:center;animation:popc .35s both;max-height:94vh;overflow:auto}
+.panel{background:#fff;border-radius:26px;padding:18px 16px 20px;width:100%;max-width:440px;text-align:center;animation:popc .35s both;max-height:94vh;max-height:min(94vh,100%);overflow:auto}
 .panel h3{font-size:1.4rem;margin:4px 0}
 .panel p{font-size:1rem;margin:6px 0;color:var(--sub);font-weight:700}
 .panel .em{font-size:3rem;line-height:1.2}
@@ -365,7 +366,7 @@ body.playing .tray.n5{grid-template-columns:repeat(5,minmax(0,1fr))}
 body.playing #app{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
 .c2{padding:8px 12px;margin:6px 0}
 .c2 .top{gap:6px}
-.c2 .tag{padding:1px 9px;font-size:.82rem}
+.c2 .tag{padding:1px 9px;font-size:.82rem}@media(max-width:345px){.c2 .nv{min-width:2.1rem}.c2 .top{gap:4px}.c2 .tag{padding:1px 6px;font-size:.74rem}}
 .c2 .txt{font-size:1.06rem;line-height:1.3;margin:4px 0 0;min-height:2.6em}
 .nv{background:#F8F1E5;border:2px solid var(--line);border-radius:12px;min-width:2.6rem;min-height:2.3rem;font-weight:900;font-size:.9rem;flex:none}
 .c2 .say{min-width:2.6rem;min-height:2.3rem;font-size:1.05rem}
@@ -375,6 +376,7 @@ body.playing #app{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
 .acts{margin-top:6px}
 .acts.a3{grid-template-columns:1fr 1fr 1fr}
 .act{min-height:2.8rem;font-size:.9rem;padding:0 4px}
+.act.skip{font-size:min(.9rem,4.7vw);background:linear-gradient(#EBFBEE,#B2F2BB);border-color:#51CF66;color:#1B5E20}.act.skip span{white-space:nowrap;display:inline-block}.acts.a3 .act.skip{line-height:1.2;font-size:min(.85rem,4.4vw)}body.cwt .acts.a3 .act.skip{line-height:1.08;font-size:min(.74rem,4.1vw)}
 .act.hint{background:linear-gradient(#E7F5FF,#C5E4FF);border-color:#74C0FC}
 .act:disabled{opacity:.45}
 /* 깨알 상식 */
@@ -412,15 +414,15 @@ window.addEventListener('error', function (e) {
   if (e && e.filename && e.filename.indexOf('words.js') >= 0) window.__wordsErrLine = e.lineno;
 }, true);
 </script>
-<script src="words.js?v=2026.12.26-14"></script>
-<script src="art.js?v=2026.12.26-14"></script>
-<script src="tips.js?v=2026.12.26-14"></script>
-<script src="brain.js?v=2026.12.26-14"></script>
-<script src="music.js?v=2026.12.26-14"></script>
+<script src="words.js?v=2026.12.26-20"></script>
+<script src="art.js?v=2026.12.26-20"></script>
+<script src="tips.js?v=2026.12.26-20"></script>
+<script src="brain.js?v=2026.12.26-20"></script>
+<script src="music.js?v=2026.12.26-20"></script>
 <script>
 (function () {
 'use strict';
-var VERSION = '2026.12.26-14';
+var VERSION = '2026.12.26-20';
 var PREVIEW = !!window.NN_PREVIEW;
 var app = document.getElementById('app');
 var ART = window.ART;
@@ -453,7 +455,8 @@ var store = {
 };
 
 /* ================= 설정과 저장 ================= */
-var settings = Object.assign({ name: '', size: 1, sound: true, pop: 1, bgm: 1, song: 'mix', bvol: 1 }, store.get('settings', {}));
+var settings = Object.assign({ name: '', size: 1, sound: true, pop: 1, bgm: 1, song: 'mix', bvol: 0 }, store.get('settings', {}));
+if (!settings.bvv) { settings.bvv = 1; if (settings.bvol === 1) settings.bvol = 0; store.set('settings', settings); } // 음악 크기 기본을 「작게」로 (예전 기본 「보통」이던 폰도 한 번만 바꿔요)
 var SIZES = [19, 22, 25];
 function applySize() { document.documentElement.style.fontSize = SIZES[settings.size] + 'px'; }
 function saveSettings() { store.set('settings', settings); applySize(); }
@@ -513,6 +516,18 @@ if (window.__wordsErrLine) dataWarn += ' (관리자 확인: words.js ' + window.
 // 뒤 단계에 더해지는 낱말과 속담 (앞 단계의 문제는 예전 그대로예요)
 var OLDCW = 300, OLDW = 250;
 var WORDSX = (function () { var has = {}; WORDS.forEach(function (w) { has[w.w] = 1; }); return WORDS.concat(parseWords(window.NALMAL2).filter(function (w) { return !has[w.w]; })); })();
+// 가로세로 문제의 세 등급: 1 쉬운 문제, 2 수수께끼처럼 돌려 묻기, 3 도전 낱말
+var CWBANK = (function () {
+  var has = {}, cat = '', hard = [];
+  WORDSX.forEach(function (w) { has[w.w] = 1; });
+  String(window.NALMAL3 || '').split(/\r?\n/).forEach(function (ln) {
+    ln = ln.trim(); if (ln[0] === '#') { cat = ln.replace(/[#\-]+/g, ' ').trim(); return; }
+    var x = parseWords(ln)[0]; if (x && !has[x.w]) { has[x.w] = 1; hard.push({ w: x.w, s: x.s, clue: x.clue, lv: 3, cat: cat }); }
+  });
+  var old = {}; WORDSX.forEach(function (w) { old[w.w] = 1; });
+  return [null, WORDSX.map(function (w) { return { w: w.w, s: w.s, clue: w.clue, lv: 1, cat: '' }; }),
+    parseWords(window.NALMAL4).filter(function (w) { return old[w.w]; }).map(function (w) { return { w: w.w, s: w.s, clue: w.clue, lv: 2, cat: '수수께끼' }; }), hard];
+})();
 var SOKX = (function () { // 새 속담 + 예전 속담은 다른 자리를 빈칸으로
   var extra = parseSok(window.SOKDAM2), alt = [];
   SOK.forEach(function (q) {
@@ -618,7 +633,7 @@ var Snd = {
 
 /* ================= 배경음악 ================= */
 var BVOL = [0.2, 0.4, 0.75], duckT = 0;
-function bgmLevel() { return BVOL[settings.bvol] == null ? 0.4 : BVOL[settings.bvol]; }
+function bgmLevel() { return BVOL[settings.bvol] == null ? 0.2 : BVOL[settings.bvol]; }
 function bgmGo(force) { // 화면을 한 번 누른 뒤부터 나와요 (폰이 그 전에는 소리를 막아요)
   if (!window.MUSIC || !settings.bgm || document.hidden) return; var c = Snd.ensure(true); if (!c || c.state !== 'running') return;
   if (MUSIC.playing() && !force) return; store.set('bgmwho', BGMID); MUSIC.level = bgmLevel(); MUSIC.play(c, settings.song);
@@ -851,7 +866,7 @@ function renderHome() {
   petFit(); strokes(document.getElementById('hpet'));
 }
 function fresh(a, v) { var k = { goBrain: 'brain', goCwLv: 'cw', goMap: v }[a]; return !!k && !save.tut[k] && totalClears() >= 5; } // 다른 게임은 해 봤는데 이 게임은 처음일 때
-var PETK = 1.2; // 첫 화면 친구 크기 (1 = 제목이 있던 때의 크기)
+var PETK = 1.15; // 첫 화면 친구 크기 (1 = 제목이 있던 때의 크기)
 function petFit() { // 어떤 모자를 써도 몸집은 그대로. 모자는 위쪽 빈자리로 올라가고, 남는 자리는 아래 단추를 키우는 데 써요
   var ar = app.querySelector('.hv-pet'), bx = document.getElementById('hpet'), sv = bx && bx.querySelector('svg'), ts = app.querySelectorAll('.hv .t'); if (!ar || !sv || !ts.length) return;
   var pad = function (d) { [].forEach.call(ts, function (t) { t.style.paddingTop = d ? (pt + d) + 'px' : ''; t.style.paddingBottom = d ? (pb + d) + 'px' : ''; }); }, pt, pb; pad(0);
@@ -931,13 +946,16 @@ ACT.pickPet = function (k) {
 };
 
 /* ================= 가로세로: 단계 고르기와 단계 지도 ================= */
+// 예전 버전에서 하던 판을 되살릴 때만 쓰는 옛 크기
+var CWLOLD = [{ N: 5, t: 5, lmin: 2, lmax: 3, W: 42 }, { N: 6, t: 7, lmin: 2, lmax: 4, W: 46 }, { N: 7, t: 9, lmin: 2, lmax: 5, W: 52 }];
+// N: 판 크기, t: 낱말 수 (세 난이도 모두 7~8개), 문제의 어려움은 아래 CWMIX가 정해요
 var CWL = [
-  { N: 5, t: 5, lmin: 2, lmax: 3, W: 42, dis: 2, name: '쉬움', ic: '🌱', col: '#2B8A3E',
-    lines: ['작은 판에 낱말 4~5개', '낱말마다 한 글자씩 미리 보여 드려요', '아래 글자 조각이 적어서 고르기 쉬워요'] },
-  { N: 6, t: 7, lmin: 2, lmax: 4, W: 46, dis: 4, name: '보통', ic: '🌿', col: '#D9480F',
-    lines: ['중간 판에 낱말 6~7개', '떨어진 칸 몇 군데만 미리 보여 드려요', '헷갈리는 글자가 조금 더 섞여요'] },
-  { N: 7, t: 9, lmin: 2, lmax: 5, W: 52, dis: 5, name: '어려움', ic: '🌳', col: '#5F3DC4',
-    lines: ['큰 판에 낱말 8~9개', '미리 보이는 글자는 두세 개뿐', '첫소리가 같은 헷갈리는 글자가 섞여요'] }
+  { N: 7, t: 8, lmin: 2, lmax: 3, dis: 2, name: '쉬움', ic: '🌱', col: '#2B8A3E',
+    lines: ['낱말 7~8개, 아는 낱말이 많아요', '여러 글자를 미리 보여 드려요', '갈수록 수수께끼가 섞여요'] },
+  { N: 7, t: 8, lmin: 2, lmax: 4, dis: 4, name: '보통', ic: '🌿', col: '#D9480F',
+    lines: ['낱말 7~8개, 수수께끼가 많아요', '몇 글자만 미리 보여 드려요', '갈수록 사자성어와 상식이 늘어요'] },
+  { N: 7, t: 8, lmin: 2, lmax: 5, dis: 5, name: '어려움', ic: '🌳', col: '#5F3DC4',
+    lines: ['낱말 7~8개, 도전 문제가 많아요', '미리 보이는 글자가 거의 없어요', '사자성어, 역사, 상식이 가득해요'] }
 ];
 ACT.goCwLv = function () { go('cwlv', renderCwLv); };
 function renderCwLv() {
@@ -1008,14 +1026,14 @@ ACT.playStage = function (v) {
    한 줄 = [짚을 곳, 하는 말]. 말만 고쳐도 돼요. 게임마다 처음 한 번만 나오고, 목록의 「❓ 하는 방법」으로 다시 봐요 */
 var TIT = ['[data-a=itemMenu]', '막힐 때는 <b>아이템</b>을 쓸 수 있어요'];
 var TUT = { // 첫 줄은 어떤 게임인지 소개
-  cw: [['', '<b>가로세로 낱말</b>이에요. 뜻을 읽고 낱말을 떠올리면서 어휘력을 써요'], ['#clue', '위쪽 <b>문제</b>를 읽어요. <span style="white-space:nowrap">◀ ▶를</span> 누르면 다른 문제로 바뀌어요'], ['.cell.sel', '답은 <b>파란 줄</b>에 넣어요. 노란 칸부터예요'], ['#trayc', '아래 <b>글자</b>를 차례로 누르면 답이 들어가요'], TIT],
+  cw: [['', '<b>가로세로 낱말</b>이에요. 뜻을 읽고 낱말을 떠올리면서 어휘력을 써요'], ['#clue', '위쪽 <b>문제</b>를 읽어요. <span style="white-space:nowrap">◀ ▶를</span> 누르면 다른 문제로 바뀌어요'], ['.cell.sel', '답은 <b>파란 줄</b>에 넣어요. 노란 칸부터예요'], ['#trayc', '아래 <b>글자</b>를 차례로 누르면 답이 들어가요. 잘못 넣으면 그 칸을 눌러 빼요'], ['[data-a=cwSkip]', '모르는 문제는 두고 <b>다른 문제 먼저</b> 풀어도 돼요'], TIT],
   cho: [['', '<b>초성 퀴즈</b>예요. 첫소리만 보고 낱말을 떠올리는 힘을 써요'], ['.clue', '위쪽에 있는 <b>설명</b>을 먼저 읽어요'], ['.slots', '칸에는 답의 <b>첫소리</b>가 있어요. ㄱ은 “가, 고, 김” 같은 글자예요'], ['.tray', '아래 <b>글자</b>를 차례로 누르면 칸에 들어가요'], TIT],
   sok: [['', '<b>속담 완성</b>이에요. 익숙한 속담의 빈칸을 채우면서 말과 기억을 떠올려요'], ['.clue', '속담에서 <b>? 자리</b>가 비어 있어요. 소리 내어 읽어 보세요'], ['.ch2', '빈칸에 들어갈 <b>말</b>을 골라 눌러요'], TIT],
   mem: [['', '<b>낱말 기억</b>이에요. 잠깐 본 낱말을 외웠다가 찾으면서 기억력을 써요'], ['.mgrid', '이 <b>낱말</b>들을 잘 기억해 두세요. 천천히 보셔도 돼요'], ['[data-a=memReady]', '다 외웠으면 이 <b>단추</b>를 눌러요'], ['', '그러면 낱말이 섞여 나와요. <b>아까 본 것</b>만 골라 눌러요']],
   brain: [['', '<b>두뇌 운동</b>이에요. 37가지 문제로 기억, 계산, 집중력을 골고루 써요'], ['.bt-q', '위쪽에 있는 <b>문제</b>를 먼저 읽어요'], ['#bpl > :last-child', '여기에서 <b>답</b>을 찾아 눌러요. 문제마다 하는 방법이 달라요'], ['[data-a=brainHelp]', '모르겠으면 <b>도와주세요</b>! 푸는 방법을 쉽게 알려 드려요'], ['[data-a=brainItem]', '<b>아이템</b>을 쓰면 손가락이 앞부분을 풀어 드려요']]
 };
 /* 업데이트한 뒤 첫 화면에서 한 번만: 새 소식을 바꿀 때는 id도 바꿔 주세요 */
-var NEWS = { id: '2612', steps: [['#hpet', '게임이 새로워졌어요! 이제 저를 <b>쓰다듬을</b> 수 있어요'], ['[data-a=goBrain]', '두뇌 운동이 어려우면 <b>도와주세요</b>를 눌러요. 푸는 방법을 알려 드려요'], ['[data-a=goNotes]', '지나간 <b>상식</b>을 여기서 다시 봐요. 복지와 전화번호도 있어요'], ['[data-a=goDress]', '꾸미기 소품이 <b>120개</b>로 늘었어요']] };
+var NEWS = { id: '2612b', old: '2612', steps: [['#hpet', '게임이 새로워졌어요! 이제 저를 <b>쓰다듬을</b> 수 있어요'], ['[data-a=goBrain]', '두뇌 운동이 어려우면 <b>도와주세요</b>를 눌러요. 푸는 방법을 알려 드려요'], ['[data-a=goNotes]', '지나간 <b>상식</b>을 여기서 다시 봐요. 복지와 전화번호도 있어요'], ['[data-a=goDress]', '꾸미기 소품이 <b>120개</b>로 늘었어요'], ['[data-a=goCwLv]', '<b>가로세로 퀴즈</b>에 수수께끼와 사자성어가 생겼어요. 단계가 오를수록 더 많이 나와요']] };
 var tutForce = '';
 if (!save.tut) { // 하던 게임은 다시 설명하지 않아요
   save.tut = {}; if (P('cw0').max || P('cw1').max || P('cw2').max) save.tut.cw = 1; ['cho', 'sok', 'mem'].forEach(function (k) { if (P(k).max) save.tut[k] = 1; });
@@ -1028,7 +1046,7 @@ function tutStart(kind) {
 }
 function newsPop() {
   if (!save.pet || save.news === NEWS.id || screen !== 'home' || stack.length || document.getElementById('ov')) return;
-  tutRun(NEWS.steps, '알겠어요', function () { save.news = NEWS.id; persist(); });
+  tutRun(save.news === NEWS.old ? NEWS.steps.slice(-1) : NEWS.steps, '알겠어요', function () { save.news = NEWS.id; persist(); });
 }
 function tutRun(steps, end, done) {
   closeOverlay(); var o = document.createElement('div'), i = 0; o.id = 'ov'; o.className = 'tut wait'; o.setAttribute('role', 'dialog');
@@ -1057,12 +1075,12 @@ function goRow(btn, v) { return '<div class="gor">' + btn + '<button class="howb
 
 /* ================= 가로세로: 판 만들기 ================= */
 function cwPool(level, stage) {
-  var L = CWL[level];
+  var L = CWLOLD[level];
   return (stage > OLDCW ? WORDSX : WORDS).filter(function (w) { return w.s.length >= L.lmin && w.s.length <= Math.min(L.lmax, L.N); });
 }
-function cwAttempt(prim, sec, N, target, rng) {
+function cwAttempt(prim, sec, N, target, rng, quota) { // quota: 등급마다 몇 개까지 넣을지
   var g = [], r, c; for (r = 0; r < N; r++) { g.push([]); for (c = 0; c < N; c++) g[r].push(null); }
-  var words = [], used = {}, cross = 0, fromPrim = 0;
+  var words = [], used = {}, cross = 0, fromPrim = 0, cnt = [0, 0, 0, 0];
   function inb(r, c) { return r >= 0 && c >= 0 && r < N && c < N; }
   function check(s, r, c, dir) {
     var dr = dir === 'D' ? 1 : 0, dc = dir === 'A' ? 1 : 0, L = s.length, er = r + dr * (L - 1), ec = c + dc * (L - 1);
@@ -1079,7 +1097,7 @@ function cwAttempt(prim, sec, N, target, rng) {
   }
   function put(w, r, c, dir, isPrim) {
     var dr = dir === 'D' ? 1 : 0, dc = dir === 'A' ? 1 : 0, idx = words.length;
-    words.push({ w: w.w, s: w.s, clue: w.clue, r: r, c: c, dir: dir }); used[w.w] = 1; if (isPrim) fromPrim++;
+    words.push(w.lv ? { w: w.w, s: w.s, clue: w.clue, r: r, c: c, dir: dir, lv: w.lv, cat: w.cat } : { w: w.w, s: w.s, clue: w.clue, r: r, c: c, dir: dir }); used[w.w] = 1; if (isPrim) fromPrim++; if (w.lv) cnt[w.lv]++;
     for (var i = 0; i < w.s.length; i++) { var rr = r + dr * i, cc = c + dc * i; if (!g[rr][cc]) g[rr][cc] = { ch: w.s[i] }; g[rr][cc][dir] = idx; }
   }
   function related(w) { // 된장/된장찌개처럼 겹치거나, 설명에 다른 답이 들어 있으면 같은 판에 넣지 않아요
@@ -1089,7 +1107,7 @@ function cwAttempt(prim, sec, N, target, rng) {
   function tryList(list, maxPlace, isPrim) {
     var placed = 0;
     for (var oi = 0; oi < list.length && words.length < target && placed < maxPlace; oi++) {
-      var w = list[oi]; if (used[w.w]) continue;
+      var w = list[oi]; if (used[w.w] || (quota && cnt[w.lv] >= quota[w.lv])) continue;
       var opts = [];
       for (r = 0; r < N; r++) for (c = 0; c < N; c++) {
         var cell = g[r][c]; if (!cell) continue;
@@ -1114,50 +1132,50 @@ function cwAttempt(prim, sec, N, target, rng) {
   while (words.length < target) {
     while (tryList(prim, 99, true) > 0 && words.length < target) {}
     if (words.length >= target) break;
-    if (tryList(sec, 1, false) === 0) break;
+    if (tryList(sec, 1, false) === 0) { if (!quota || quota[1] > 90) break; quota = [0, 99, 99, quota[3]]; } // 개수를 못 채우면 더 쉬운 문제로 채워요
   }
-  return { words: words, cross: cross, fromPrim: fromPrim };
+  return { words: words, cross: cross, fromPrim: fromPrim, cnt: cnt };
 }
-var cwCache = {}, seqMem = {}, RECENT_K = 15, GEN_VER = 'g1';
+var cwCache = {}, seqMem = {}, RECENT_K = 15, GEN_VER = 'g1'; // 아래 …Old 함수는 예전 방식으로 만든 「하던 판」을 그대로 이어 드리려고 남겨 둬요
 // 나온 낱말 기억하기: 1~300단계와 301단계부터를 따로 적어요 (b0: 그 묶음이 시작되기 바로 앞 단계)
-function seqSig(late) { return GEN_VER + (late ? 'b' : '') + ':' + hashStr((late ? WORDSX : WORDS).map(function (w) { return w.w; }).join(',')); }
-function getSeq(level, stage) {
+function seqSigOld(late) { return GEN_VER + (late ? 'b' : '') + ':' + hashStr((late ? WORDSX : WORDS).map(function (w) { return w.w; }).join(',')); }
+function getSeqOld(level, stage) {
   var late = stage > OLDCW, k = level + (late ? 'b' : ''); if (seqMem[k]) return seqMem[k];
-  var sv = store.get('cwseq' + k, null), sig = seqSig(late);
+  var sv = store.get('cwseq' + k, null), sig = seqSigOld(late);
   seqMem[k] = (sv && sv.sig === sig && sv.list) ? sv : { sig: sig, list: [] };
   return seqMem[k];
 }
-function seqBase(stage) { return stage > OLDCW ? OLDCW : 0; }
-function seqKey(level, stage) { return 'cwseq' + level + (stage > OLDCW ? 'b' : ''); }
-function recentExcl(seq, n) { var ex = {}; for (var s = Math.max(1, n - RECENT_K); s < n; s++) { var l = seq.list[s - 1]; if (l) l.split(',').forEach(function (w) { ex[w] = 1; }); } return ex; }
-function seqStep(level, stage, budgetMs) { // 이 단계 바로 앞까지 나온 낱말을 차례로 기억해 둡니다
-  var seq = getSeq(level, stage), b0 = seqBase(stage), upto = stage - 1 - b0, t0 = Date.now(), grew = false;
+function seqBaseOld(stage) { return stage > OLDCW ? OLDCW : 0; }
+function seqKeyOld(level, stage) { return 'cwseq' + level + (stage > OLDCW ? 'b' : ''); }
+function recentExclOld(seq, n) { var ex = {}; for (var s = Math.max(1, n - RECENT_K); s < n; s++) { var l = seq.list[s - 1]; if (l) l.split(',').forEach(function (w) { ex[w] = 1; }); } return ex; }
+function seqStepOld(level, stage, budgetMs) { // 이 단계 바로 앞까지 나온 낱말을 차례로 기억해 둡니다
+  var seq = getSeqOld(level, stage), b0 = seqBaseOld(stage), upto = stage - 1 - b0, t0 = Date.now(), grew = false;
   while (seq.list.length < upto && (budgetMs == null || Date.now() - t0 < budgetMs)) {
-    var n = seq.list.length + 1, p = genCwRaw(level, b0 + n, recentExcl(seq, n));
+    var n = seq.list.length + 1, p = genCwRawOld(level, b0 + n, recentExclOld(seq, n));
     seq.list.push(p.words.map(function (w) { return w.w; }).join(',')); grew = true;
   }
-  if (seq.list.length >= upto && grew) store.set(seqKey(level, stage), seq);
+  if (seq.list.length >= upto && grew) store.set(seqKeyOld(level, stage), seq);
   return seq.list.length >= upto;
 }
-function ensureSeq(level, stage, done) {
-  if (seqStep(level, stage, 60)) return done();
+function ensureSeqOld(level, stage, done) {
+  if (seqStepOld(level, stage, 60)) return done();
   overlay(petHTML('bigpet', 'happy') + '<h3>판을 준비하고 있어요</h3><p id="prepP">잠깐만 기다려 주세요…</p>');
   (function loop() {
-    var ok = seqStep(level, stage, 50), pp = document.getElementById('prepP');
-    if (pp) pp.textContent = '잠깐만 기다려 주세요… ' + Math.floor(100 * getSeq(level, stage).list.length / Math.max(1, stage - 1 - seqBase(stage))) + '%';
+    var ok = seqStepOld(level, stage, 50), pp = document.getElementById('prepP');
+    if (pp) pp.textContent = '잠깐만 기다려 주세요… ' + Math.floor(100 * getSeqOld(level, stage).list.length / Math.max(1, stage - 1 - seqBaseOld(stage))) + '%';
     if (ok) { closeOverlay(); done(); } else setTimeout(loop, 0);
   })();
 }
-function genCw(level, stage) { // 앞 단계가 준비된 뒤에 불러요
-  var ck = level + ':' + stage; if (cwCache[ck]) return JSON.parse(cwCache[ck]);
-  var seq = getSeq(level, stage), n = stage - seqBase(stage); seqStep(level, stage);
-  var p = genCwRaw(level, stage, recentExcl(seq, n));
-  if (seq.list.length === n - 1) { seq.list.push(p.words.map(function (w) { return w.w; }).join(',')); store.set(seqKey(level, stage), seq); }
+function genCwOld(level, stage) { // 앞 단계가 준비된 뒤에 불러요
+  var ck = 'old' + level + ':' + stage; if (cwCache[ck]) return JSON.parse(cwCache[ck]);
+  var seq = getSeqOld(level, stage), n = stage - seqBaseOld(stage); seqStepOld(level, stage);
+  var p = genCwRawOld(level, stage, recentExclOld(seq, n));
+  if (seq.list.length === n - 1) { seq.list.push(p.words.map(function (w) { return w.w; }).join(',')); store.set(seqKeyOld(level, stage), seq); }
   cwCache[ck] = JSON.stringify(p);
   return p;
 }
-function genCwRaw(level, stage, excl) {
-  var L = CWL[level], pool = cwPool(level, stage), b0 = seqBase(stage), bl = stageBlock(pool, 'cw' + level + (b0 ? 'b' : ''), stage - b0, L.W);
+function genCwRawOld(level, stage, excl) {
+  var L = CWLOLD[level], pool = cwPool(level, stage), b0 = seqBaseOld(stage), bl = stageBlock(pool, 'cw' + level + (b0 ? 'b' : ''), stage - b0, L.W);
   var rng = mkRng(hashStr('cw' + level + '#' + stage));
   var keep = function (w) { return !excl[w.w]; };
   var block = bl.block.filter(keep);
@@ -1171,7 +1189,10 @@ function genCwRaw(level, stage, excl) {
     if (res.words.length >= L.t) good++;
     if (sc > bestSc) { best = res; bestSc = sc; }
   }
-  var words = best.words, minR = 99, minC = 99, maxR = 0, maxC = 0;
+  return cwNumber(best.words, level, rng);
+}
+function cwNumber(words, level, rng, limit) {
+  var minR = 99, minC = 99, maxR = 0, maxC = 0;
   words.forEach(function (w) {
     var er = w.r + (w.dir === 'D' ? w.s.length - 1 : 0), ec = w.c + (w.dir === 'A' ? w.s.length - 1 : 0);
     minR = Math.min(minR, w.r); minC = Math.min(minC, w.c); maxR = Math.max(maxR, er); maxC = Math.max(maxC, ec);
@@ -1181,12 +1202,57 @@ function genCwRaw(level, stage, excl) {
   words.forEach(function (w, i) { var k = w.r * 100 + w.c; (starts[k] = starts[k] || []).push(i); });
   Object.keys(starts).map(Number).sort(function (a, b) { return a - b; }).forEach(function (k, n) { starts[k].forEach(function (i) { words[i].num = n + 1; }); });
   var p = { R: maxR - minR + 1, C: maxC - minC + 1, words: words };
-  p.reveals = cwReveals(p, level, rng);
+  p.reveals = cwReveals(p, level, rng, limit);
   return p;
+}
+/* ---------- 단계가 오를수록 어려운 문제가 더 섞이게 ----------
+   난이도마다 [수수께끼 처음 개수, 끝까지 늘어나는 개수, 도전 낱말 처음 개수, 늘어나는 개수]. 나머지는 쉬운 문제예요.
+   처음 100단계쯤에 빨리 늘고 그 뒤로는 천천히 늘어요. */
+var CWMIX = [[1.5, 2.5, 0, 1.5], [3, 0.5, 2, 2], [3, -1.5, 4, 2.5]];
+function cwQuota(level, stage) {
+  var m = CWMIX[level], g = (1 - Math.exp(-(stage - 1) / 120)) / (1 - Math.exp(-499 / 120)), t = CWL[level].t;
+  var a = Math.min(t, Math.floor(m[2] + m[3] * g + (stage * 0.618) % 1)), b = Math.min(t - a, Math.floor(m[0] + m[1] * g + (stage * 0.382 + 0.5) % 1));
+  if (stage % 10 === 0 && a < t && level) { a++; if (a + b > t) b--; } // 열 단계마다는 조금 더 도전
+  return [0, t - a - b, b, a];
+}
+function cwRevMax(level, stage, words) { // 미리 보여 줄 글자 수. 쉬움·보통은 아래 글자 조각이 12개를 넘지 않게 해요
+  if (level === 2) return stage <= 100 ? 2 : stage <= 250 ? 1 : 0;
+  var c = {}, n = 0; words.forEach(function (w) { for (var k = 0; k < w.s.length; k++) { var q = cellOf(w, k).join(); if (!c[q]) { c[q] = 1; n++; } } });
+  return Math.max(n - 12, level ? Math.max(2, Math.round(4 - stage / 200)) : stage <= 250 ? 5 : 4);
+}
+var SEQ_N = 25, cwSeq = {}; // 25단계씩 묶어, 바로 앞 15단계에 나온 낱말은 되풀이하지 않아요
+function genCw(level, stage) {
+  var ck = level + ':' + stage; if (cwCache[ck]) return JSON.parse(cwCache[ck]);
+  var base = Math.floor((stage - 1) / SEQ_N) * SEQ_N, sk = level + '/' + base, li = cwSeq[sk] || (cwSeq[sk] = []), p;
+  for (var s = base + 1 + li.length; s < stage; s++) li.push(genCwRaw(level, s, cwRecent(li)).words.map(function (w) { return w.w; }));
+  p = genCwRaw(level, stage, cwRecent(li.slice(0, stage - base - 1))); if (li.length === stage - base - 1) li.push(p.words.map(function (w) { return w.w; }));
+  cwCache[ck] = JSON.stringify(p); return p;
+}
+function cwRecent(li) { var ex = {}; li.slice(-RECENT_K).forEach(function (l) { l.forEach(function (w) { ex[w] = 1; }); }); return ex; }
+function genCwRaw(level, stage, excl) {
+  var L = CWL[level], q = cwQuota(level, stage), rng = mkRng(hashStr('cwn' + level + '#' + stage)), prim = [null], sec = [];
+  [1, 2, 3].forEach(function (lv) {
+    var pool = CWBANK[lv].filter(function (w) { return w.s.length >= L.lmin && w.s.length <= Math.min(L.lmax, L.N); });
+    if (!pool.length || !q[lv]) { prim.push([]); return; }
+    var bl = stageBlock(pool, 'cwn' + level + lv, stage, 26), ok = function (w) { return !excl[w.w]; };
+    prim.push(bl.block.filter(ok)); sec = sec.concat(sshuffle(bl.rest.filter(ok), rng).slice(0, lv === 3 ? 150 : 90));
+  });
+  var best = null, bestSc = -1e9, good = 0;
+  for (var t = 0; t < 26 && good < 5 || t < 90 && best.words.length < 7; t++) { // 어느 난이도든 7~8개
+    var res = cwAttempt(sshuffle(prim[3].slice(), rng).concat(sshuffle(prim[2].slice(), rng), sshuffle(prim[1].slice(), rng)), sec, L.N, L.t, rng, q);
+    var off = Math.abs(res.cnt[3] - q[3]) + Math.abs(res.cnt[2] - q[2]), sc = Math.min(res.words.length, L.t) * 1000 - off * 300 + res.cross * 6 + res.fromPrim * 15;
+    if (res.words.length >= L.t && !off) good++;
+    if (sc > bestSc) { best = res; bestSc = sc; }
+  }
+  if (best.words.length < 7) { // 그래도 모자라면 쉬운 낱말과 수수께끼를 모두 펼쳐 놓고 다시 맞춰요
+    var all = CWBANK[1].concat(CWBANK[2]).filter(function (w) { return !excl[w.w] && w.s.length >= L.lmin && w.s.length <= L.lmax; }), top = prim[3].concat(prim[2], prim[1]);
+    for (var u = 0; u < 60 && best.words.length < 7; u++) { var r2 = cwAttempt(sshuffle(top.slice(), rng), sshuffle(all.slice(), rng).slice(0, 700), L.N, L.t, rng, [0, 99, 99, q[3]]); if (r2.words.length > best.words.length) best = r2; }
+  }
+  return cwNumber(best.words, level, rng, cwRevMax(level, stage, best.words));
 }
 function cellOf(w, k) { return w.dir === 'A' ? [w.r, w.c + k] : [w.r + k, w.c]; }
 function idxIn(w, r, c) { if (w.dir === 'A') return r === w.r && c >= w.c && c < w.c + w.s.length ? c - w.c : -1; return c === w.c && r >= w.r && r < w.r + w.s.length ? r - w.r : -1; }
-function cwReveals(p, level, rng) { // 미리 보여 줄 글자 고르기 (서로 붙지 않게)
+function cwReveals(p, level, rng, limit) { // 미리 보여 줄 글자 고르기 (서로 붙지 않게)
   var rev = {}, cnt = {}, out = [];
   p.words.forEach(function (w) { for (var k = 0; k < w.s.length; k++) { var q = cellOf(w, k), key = q[0] + ',' + q[1]; cnt[key] = (cnt[key] || 0) + 1; } });
   function wordRev(w) { var n = 0; for (var k = 0; k < w.s.length; k++) { var q = cellOf(w, k); if (rev[q[0] + ',' + q[1]]) n++; } return n; }
@@ -1198,8 +1264,8 @@ function cwReveals(p, level, rng) { // 미리 보여 줄 글자 고르기 (서�
   }
   var order = p.words.map(function (w, i) { return i; });
   sshuffle(order, rng);
-  order.sort(function (a, b) { return p.words[b].s.length - p.words[a].s.length; });
-  var limit = level === 0 ? 99 : level === 1 ? Math.ceil(p.words.length * 0.5) : (p.words.length >= 9 ? 3 : 2);
+  order.sort(function (a, b) { return (p.words[b].lv || 0) - (p.words[a].lv || 0) || p.words[b].s.length - p.words[a].s.length; }); // 어려운 낱말부터 도와 드려요
+  if (limit == null) limit = level === 0 ? 99 : level === 1 ? Math.ceil(p.words.length * 0.5) : (p.words.length >= 9 ? 3 : 2);
   for (var pass = 0; pass < 2; pass++) {
     order.forEach(function (i) {
       if (out.length >= limit) return;
@@ -1211,7 +1277,7 @@ function cwReveals(p, level, rng) { // 미리 보여 줄 글자 고르기 (서�
         if (ok(cand[j].r, cand[j].c, pass === 0)) { rev[cand[j].r + ',' + cand[j].c] = 1; out.push([cand[j].r, cand[j].c]); break; }
       }
     });
-    if (level !== 0) break;
+    if (level !== 0 && !(limit > 4)) break;
   }
   return out;
 }
@@ -1221,17 +1287,27 @@ var G = null;
 function newGrid(R, C, v) { var g = []; for (var r = 0; r < R; r++) { g.push([]); for (var c = 0; c < C; c++) g[r].push(v); } return g; }
 function startCw(level, stage) {
   setTheme(themeOf(stage));
-  ensureSeq(level, stage, function () { startCw2(level, stage); });
+  var key = 'play_cw' + level, sv = store.get(key, null);
+  if (sv && !sv.p && sv.stage === stage) return ensureSeqOld(level, stage, function () { // 예전 버전에서 하던 판: 그 판을 그대로 되살려요
+    var p = genCwOld(level, stage); if (p.words.length === sv.n) { sv.p = cwPack(p); store.set(key, sv); } else store.del(key);
+    startCw2(level, stage);
+  });
+  if (!sv || sv.p) { store.del('cwseq' + level); store.del('cwseq' + level + 'b'); }
+  var base = Math.floor((stage - 1) / SEQ_N) * SEQ_N, left = stage - base - 1 - (cwSeq[level + '/' + base] || []).length;
+  if (left < 5 || (sv && sv.p && sv.stage === stage)) return startCw2(level, stage);
+  overlay(petHTML('bigpet', 'happy') + '<h3>판을 준비하고 있어요</h3><p>잠깐만 기다려 주세요…</p>'); // 오래된 폰에서는 처음 한 번 1~2초 걸려요
+  setTimeout(function () { genCw(level, stage); closeOverlay(); startCw2(level, stage); }, 60);
 }
+function cwPack(p) { return { R: p.R, C: p.C, v: p.reveals, w: p.words.map(function (w) { return [w.w, w.clue, w.r, w.c, w.dir, w.num, w.lv || 1, w.cat || '']; }) }; } // 하던 판은 문제까지 통째로 적어 둬요
+function cwUnpack(q) { return { R: q.R, C: q.C, reveals: q.v, words: q.w.map(function (a) { return { w: a[0], s: a[0].split(''), clue: a[1], r: a[2], c: a[3], dir: a[4], num: a[5], lv: a[6], cat: a[7] }; }) }; }
 function startCw2(level, stage) {
-  var p = genCw(level, stage), L = CWL[level];
-  G = { kind: 'cw', key: 'cw' + level, level: level, stage: stage, L: L, R: p.R, C: p.C, words: p.words,
+  var sv = store.get('play_cw' + level, null), p = sv && sv.stage === stage && sv.p ? cwUnpack(sv.p) : genCw(level, stage), L = CWL[level];
+  G = { p: p, dis: L.dis + (level === 2 ? Math.min(3, Math.floor((stage - 1) / 100)) : 0), kind: 'cw', key: 'cw' + level, level: level, stage: stage, L: L, R: p.R, C: p.C, words: p.words,
     fill: newGrid(p.R, p.C, ''), lock: newGrid(p.R, p.C, 0), map: newGrid(p.R, p.C, null), sol: newGrid(p.R, p.C, ''),
     solved: p.words.map(function () { return false; }), tray: [], placed: {}, bad: [], inc: {}, mistakes: 0, itemsUsed: 0, combo: 0, busy: false, hints: 3, trayReady: false, trayN: 8 };
   p.words.forEach(function (w, i) { for (var k = 0; k < w.s.length; k++) { var q = cellOf(w, k), m = G.map[q[0]][q[1]] || (G.map[q[0]][q[1]] = {}); m[w.dir] = i; G.sol[q[0]][q[1]] = w.s[k]; } });
   G.order = p.words.map(function (w, i) { return i; }).sort(function (a, b) { var A = p.words[a], B = p.words[b]; if (A.dir !== B.dir) return A.dir === 'A' ? -1 : 1; return A.num - B.num; });
   p.reveals.forEach(function (q) { G.fill[q[0]][q[1]] = G.sol[q[0]][q[1]]; G.lock[q[0]][q[1]] = 1; });
-  var sv = store.get('play_' + G.key, null);
   if (sv && sv.stage === stage && sv.n === p.words.length) {
     (sv.items || []).forEach(function (q) { if (G.map[q[0]] && G.map[q[0]][q[1]]) { G.fill[q[0]][q[1]] = G.sol[q[0]][q[1]]; G.lock[q[0]][q[1]] = 3; } });
     (sv.solved || []).forEach(function (v, i) { if (v && G.words[i]) markSolved(i); });
@@ -1239,7 +1315,7 @@ function startCw2(level, stage) {
   }
   autoSolve();
   if (level < 2) { var oc = 0; for (var rr = 0; rr < G.R; rr++) for (var cc = 0; cc < G.C; cc++) if (G.map[rr][cc] && !fixedCell(rr, cc)) oc++; G.trayN = Math.max(4, oc); }
-  else { var mx = 0; G.words.forEach(function (w, i) { if (!G.solved[i]) mx = Math.max(mx, openCells(i).length); }); G.trayN = Math.min(12, Math.max(4, mx + L.dis)); }
+  else { var mx = 0; G.words.forEach(function (w, i) { if (!G.solved[i]) mx = Math.max(mx, openCells(i).length); }); G.trayN = Math.min(12, Math.max(4, mx + G.dis)); }
   var first = G.order.filter(function (i) { return !G.solved[i]; })[0];
   cwSelect(first === undefined ? 0 : first, null, true);
   setTheme(themeOf(stage));
@@ -1265,7 +1341,7 @@ function autoSolve() { // 칸이 모두 채워진 낱말은 저절로 맞힌 것
 function cwSave() {
   var items = [];
   for (var r = 0; r < G.R; r++) for (var c = 0; c < G.C; c++) if (G.lock[r][c] === 3) items.push([r, c]);
-  store.set('play_' + G.key, { stage: G.stage, n: G.words.length, solved: G.solved, items: items, mistakes: G.mistakes, itemsUsed: G.itemsUsed, hints: G.hints });
+  store.set('play_' + G.key, { stage: G.stage, p: cwPack(G.p), n: G.words.length, solved: G.solved, items: items, mistakes: G.mistakes, itemsUsed: G.itemsUsed, hints: G.hints });
 }
 function openCells(i) { var w = G.words[i], out = []; for (var k = 0; k < w.s.length; k++) { var q = cellOf(w, k); if (!fixedCell(q[0], q[1])) out.push(q); } return out; }
 function firstEmpty(i, after) {
@@ -1303,7 +1379,7 @@ function cwSelect(i, cell, quiet) {
   else if (G.solved[i]) G.tray = [];
   else if (changed || !G.tray.length) {
     var need = openCells(i).map(function (q) { return G.sol[q[0]][q[1]]; });
-    G.tray = makeTray(need, G.L.dis); G.placed = {};
+    G.tray = makeTray(need, G.dis); G.placed = {};
   }
 }
 function renderCw() {
@@ -1318,7 +1394,7 @@ function renderCw() {
 }
 function cwActs() {
   var a = document.getElementById('acts'); if (!a) return;
-  var h = '<button class="act" data-a="cwUndo">⌫ 지우기</button>';
+  var h = '<button class="act skip" data-a="cwSkip"><span>다른 문제</span> <span>먼저 ▶</span></button>';
   if (G.level < 2) h += '<button class="act hint" data-a="cwHint"' + (G.hints <= 0 ? ' disabled' : '') + '>💡 힌트 <b>' + G.hints + '</b></button>';
   h += '<button class="act gold" data-a="itemMenu">🎁 아이템<u class="cntb" id="itemN">' + save.items + '</u></button>';
   a.className = 'acts' + (G.level < 2 ? ' a3' : ''); a.innerHTML = h;
@@ -1361,7 +1437,7 @@ function paintCw(adj) {
   var sub = document.querySelector('.htt small'); if (sub) { sub.textContent = G.L.name + ' · ' + done + '/' + G.words.length; hdrFit(); }
   var it = document.getElementById('itemN'); if (it) it.textContent = save.items;
   document.getElementById('clue').innerHTML =
-    '<div class="top"><span class="tag ' + w.dir + '">' + (w.dir === 'A' ? '가로 ' + w.num + ' →' : '세로 ' + w.num + ' ↓') + '</span><span class="len">' + w.s.length + '글자</span><span class="sp"></span>' +
+    '<div class="top"><span class="tag ' + w.dir + '">' + (w.dir === 'A' ? '가로 ' + w.num + ' →' : '세로 ' + w.num + ' ↓') + '</span><span class="mid"><span class="len">' + w.s.length + '글자</span>' + (w.cat ? '<span class="cat c' + w.lv + '">' + esc(w.cat) + '</span>' : '') + '</span><span class="sp"></span>' +
     '<button class="nv" data-a="cwPrev" aria-label="앞 문제">◀</button><button class="nv" data-a="cwNext" aria-label="다음 문제">▶</button></div>' +
     '<div class="txt' + ((w.clue.length + (G.solved[G.sel] ? w.w.length + 3 : 0)) > 30 ? ' lg' : '') + '">' + (G.solved[G.sel] ? '✅ ' + esc(w.clue) + ' → <b>' + esc(w.w) + '</b>' : esc(w.clue)) + '</div>';
   cwActs();
@@ -1437,6 +1513,7 @@ ACT.cwTile = function (v) {
   var full = !firstEmpty(G.sel);
   if (full) G.busy = true;
   Snd.play('pick');
+  if (!full && !(save.tut.cwx >= 2)) { save.tut.cwx = (save.tut.cwx || 0) + 1; persist(); petSay('잘못 넣은 글자는 누르면 빠져요', 'happy', true); } // 처음 두 번만
   drawCw();
   fly(t.ch, document.getElementById('t' + i) || fromEl, document.getElementById('c' + q[0] + '_' + q[1]), function () {
     delete G.inc[key]; var el = document.getElementById('c' + q[0] + '_' + q[1]); if (el) el.classList.remove('inc');
@@ -1452,15 +1529,14 @@ ACT.cwHint = function () {
   Snd.play('magic'); cwSave();
   setTimeout(function () { petSay(pickOne(LINES.item), 'happy'); }, 60);
 };
-ACT.cwUndo = function () {
-  if (G.busy || G.solved[G.sel]) return;
-  var w = G.words[G.sel], keys = Object.keys(G.placed);
-  if (!keys.length) { petSay('지울 글자가 없어요', 'oops', true); return; }
-  // 커서 바로 앞 글자부터 지워요
-  var cur = G.cur ? idxIn(w, G.cur[0], G.cur[1]) : w.s.length, best = null, bk = -1;
-  keys.forEach(function (key) { var q = key.split(',').map(Number), k = idxIn(w, q[0], q[1]); if (k < cur && k > bk) { bk = k; best = key; } });
-  if (!best) keys.forEach(function (key) { var q = key.split(',').map(Number), k = idxIn(w, q[0], q[1]); if (k > bk) { bk = k; best = key; } });
-  ACT.cwCell(best);
+ACT.cwSkip = function () { // 막힌 문제는 잠시 두고, 안 푼 문제 가운데 쉬운 것부터 보여 드려요
+  if (G.busy) return;
+  var sk = G.skip || (G.skip = {}), left = G.order.filter(function (i) { return i !== G.sel && !G.solved[i]; });
+  if (!left.length) { Snd.play('back'); petSay(G.solved[G.sel] ? '모두 다 푸셨어요!' : '이제 이 문제만 남았어요!', 'happy', true); return; }
+  if (!G.solved[G.sel]) sk[G.sel] = (sk[G.sel] || 0) + 1;
+  var val = function (i) { return (sk[i] || 0) * 100 + (G.words[i].lv || 1) * 10 + 9 * openCells(i).length / G.words[i].s.length; }; // 덜 건너뛴 것, 쉬운 것, 글자가 많이 보이는 것 차례
+  left.sort(function (a, b) { return val(a) - val(b); });
+  Snd.play('tap'); cwSelect(left[0], null); drawCw(); petSay('이 문제부터 풀어 봐요', 'happy', true);
 };
 function cwCheck() {
   var i = G.sel, w = G.words[i], wrong = [];
@@ -1589,10 +1665,10 @@ function okPop(text, next, ans, cheer) { // cheer: 연달아 맞혔을 때 나�
   o.addEventListener('click', function () { if (Date.now() - at > 450) fn(); });
   if (settings.pop !== 2) setTimeout(fn, (POPMS[settings.pop] || 2400) * (ans ? 2 : 1) + (cheer && cheer.big ? 700 : 0));
 }
-function autoGo(ms, fn) { // 축하 창에서 저절로 다음 단계로 (다른 단추를 누르면 멈춰요)
+function autoGo(ms, fn) { // 축하 창에서 저절로 단계 목록으로 (다른 단추를 누르면 멈춰요)
   if (settings.pop === 2) return; if (settings.pop === 0) ms *= 1.6;
   var o = document.getElementById('ov'), b = document.getElementById('abar'); if (!o) return;
-  if (b) b.innerHTML = '<div class="autobar"><i style="animation-duration:' + ms + 'ms"></i></div><div class="small" style="margin-top:4px">잠시 뒤 저절로 넘어가요</div>';
+  if (b) b.innerHTML = '<div class="autobar"><i style="animation-duration:' + ms + 'ms"></i></div><div class="small" style="margin-top:4px">잠시 뒤 단계 목록으로 가요</div>';
   setTimeout(function () { if (document.body.contains(o)) fn(); }, ms);
 }
 
@@ -1616,15 +1692,15 @@ function stageClear(key, stage, stars, line) {
     '<p>' + line + '</p><div class="gain">🎁 아이템 +' + gain + ' (지금 ' + save.items + '개)</div>' + news + (key === 'brain' && !G.re ? tripLine(stage) : '') +
     (stage < g.total ? '<button class="btn go" style="background:' + g.col + '" data-a="nextStage" data-v="' + key + ':' + (stage + 1) + '">다음 단계 ▶</button><div id="abar"></div>' : '<p><b>모든 단계를 다 깨셨어요! 🏆</b></p>') +
     ('<div class="row2"><button class="btn alt" data-a="clrBack" data-v="' + stage + '">단계 목록</button><button class="btn alt" data-a="clrHome" data-v="' + stage + '">처음으로</button></div>'));
+  if (stage < g.total) autoGo(news ? 9000 : 6000, function () { ACT.clrBack(String(stage)); });
   var pn = document.querySelector('#ov .panel'), lv = ['w1', 'w2', 'w3'], q; // 한 화면에 버튼까지 다 보이게 조금씩 줄여요
   if (pn) for (q = 0; q < 3 && pn.scrollHeight > pn.clientHeight + 1; q++) pn.classList.add(lv[q]);
-  if (stage < g.total) autoGo(news ? 9000 : 6000, function () { ACT.nextStage(key + ':' + (stage + 1)); });
 }
 ACT.nextStage = function (v) {
   var a = v.split(':'), key = a[0], s = +a[1];
   after(key, s - 1, function () { if (UPD.ready) return updGo(v); replaceTop('play', function () { playStage(key, s); }); });
 };
-ACT.clrBack = function (v) { if (G && G.key === 'brain') after('brain', +v, toBrainMap); else withTip(+v, ACT.back); };
+ACT.clrBack = function (v) { if (G && +v >= P(G.key).max) mapPage[G.key] = null; if (G && G.key === 'brain') after('brain', +v, toBrainMap); else withTip(+v, ACT.back); };
 ACT.clrHome = function (v) { after(G && G.key, +v, ACT.toHome); };
 // 두뇌 운동은 열 단계마다 새 고장에 도착해요 (그때는 깨알 상식 대신 엽서)
 function after(key, stage, fn) { if (key === 'brain' && stage % 10 === 0 && !(G && G.re)) arrive(stage / 10 - 1, fn); else withTip(stage, fn); }
@@ -2213,7 +2289,7 @@ function renderSet() {
     '<div class="card set"><span class="lb">정답 창이 넘어가는 속도</span>' + seg('setPop', [[1, '보통'], [0, '천천히'], [2, '눌러서']], settings.pop) + '<div class="small" style="margin-top:6px">「눌러서」는 화면을 눌러야 다음 문제로 가요</div></div>' +
     '<div class="card set"><span class="lb">💾 기록 지키기</span><div class="small" style="margin-bottom:8px">앱을 지우거나 폰을 바꾸면 기록이 사라져요.<br>미리 「기록 코드」를 만들어 카톡 등에 보관해 두세요.</div>' +
     '<div class="row2"><button class="act" data-a="bkMake">📤 코드 만들기</button><button class="act" data-a="bkLoad">📥 코드 넣기</button></div>' + (bkInfo() ? '<div class="small" style="margin-top:8px">' + bkInfo() + '</div>' : '') + '</div>' +
-    '<div class="card small">낱말 ' + WORDSX.length + '개 · 속담 ' + (SOK.length + parseSok(window.SOKDAM2).length) + '개 · 버전 ' + VERSION + '</div>' +
+    '<div class="card small">낱말 ' + (WORDSX.length + CWBANK[3].length) + '개 · 속담 ' + (SOK.length + parseSok(window.SOKDAM2).length) + '개 · 버전 ' + VERSION + '</div>' +
     '<button class="btn" data-a="back">저장하고 처음으로</button>';
   document.getElementById('nm').addEventListener('input', function (e) { settings.name = e.target.value.trim().slice(0, 10); saveSettings(); });
   document.getElementById('pn').addEventListener('input', function (e) { save.petName = e.target.value.trim().slice(0, 8); persist(); });
@@ -2282,7 +2358,7 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
 if (store.get('updtry', '') === VERSION) store.del('updtry');
 try { history.replaceState({ d: 0 }, ''); } catch (e) {} // 새로 열린 뒤 '뒤로'가 헷갈리지 않게
 renderHome(); giftPop(); updBack(); newsPop(); setTimeout(updCheck, 6000);
-if (/[?&]test\b/.test(location.search)) window.__nn = { hdrs: 1, genCw: genCw, WORDS: WORDS, SOK: SOK, cwPool: cwPool, stageBlock: stageBlock, CWL: CWL, choCfg: choCfg, save: save, G: function () { return G; }, TIPORDER: TIPORDER, OLDTIP: OLDTIP, tipNext: nextTip, TIPLIST: TIPLIST, showTip: showTip, Snd: Snd, loadBrain: loadBrain, WORDSX: WORDSX, SOKX: SOKX, memCfg: memCfg, startCw: startCw, startCho: startCho, startSok: startSok, startMem: startMem, settings: settings };
+if (/[?&]test\b/.test(location.search)) window.__nn = { stageClear: stageClear, genCw: genCw, genCwOld: genCwOld, cwQuota: cwQuota, BANK: CWBANK, WORDS: WORDS, SOK: SOK, cwPool: cwPool, stageBlock: stageBlock, CWL: CWL, choCfg: choCfg, save: save, G: function () { return G; }, TIPORDER: TIPORDER, OLDTIP: OLDTIP, tipNext: nextTip, TIPLIST: TIPLIST, showTip: showTip, Snd: Snd, loadBrain: loadBrain, WORDSX: WORDSX, SOKX: SOKX, memCfg: memCfg, startCw: startCw, startCho: startCho, startSok: startSok, startMem: startMem, settings: settings };
 
 var hiddenAt = 0;
 document.addEventListener('visibilitychange', function () {
