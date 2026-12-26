@@ -6,11 +6,11 @@
 var B = window.BRAIN = {}, L = B.TYPES = [];
 B.css = `
 .bt{--u:1rem;display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}
-.bt-q{background:rgba(255,255,255,.96);border:3px solid #D9480F;border-radius:18px;padding:10px 14px;font-size:calc(var(--u)*1.12);font-weight:800;line-height:1.38;text-align:center;text-wrap:balance}
-.bt-q.big{font-size:calc(var(--u)*1.3);padding:14px}
-.bt-q b{color:#C2410C}.bt b.bt-b{color:#D9480F;letter-spacing:.05em}.bt b.bt-a,.bt-a{color:#20692F}
+.bt-q{flex:none;background:#FFF3AE;border:4px solid #D9480F;border-radius:20px;padding:11px 12px;font-size:calc(var(--u)*var(--q,1.12));font-weight:900;box-shadow:0 5px 16px rgba(120,80,0,.24);word-break:keep-all;line-height:1.38;text-align:center;text-wrap:balance}
+.bt-q.big{font-size:calc(var(--u)*var(--q,1.3));padding:14px}
+.bt-q b{color:#B02A00}.bt b.bt-b{color:#D9480F;letter-spacing:.05em}.bt b.bt-a,.bt-a{color:#20692F}
 .bt-fig{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:rgba(255,255,255,.96);border-radius:18px;padding:10px}
-.bt-opts{display:grid;gap:9px}
+.bt-opts{display:grid;gap:9px}.bt-opts.tri .bt-o:last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 4.5px)}
 .bt-o{background:#fff;border:3px solid #CDB99A;border-bottom-width:6px;border-radius:16px;min-height:calc(var(--u)*3.1);padding:6px 4px;font-size:calc(var(--u)*1.22);font-weight:900;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;color:#1f1a14;word-break:keep-all}
 .bt-o:active{transform:translateY(2px)}
 .bt-opts.lg .bt-o{font-size:calc(var(--u)*1.55);min-height:calc(var(--u)*3.4)}
@@ -29,7 +29,7 @@ B.css = `
 .bt-l{font-size:calc(var(--u)*.95)}.flip{transform:scaleX(-1)}.bt-sh{filter:brightness(0)}
 .bt-big{font-size:calc(var(--u)*2.7);font-weight:900;line-height:1.2}
 .bt-words{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}.bt-words span{background:#FFF3D6;border-radius:14px;padding:12px 4px;text-align:center;font-size:calc(var(--u)*1.25);font-weight:900}
-.bt-svg{display:block;width:56px}.bt-svg.wide{width:min(100%,320px)}.bt-svg.clock{width:min(62vw,240px,34vh)}.bt-opts.pic .bt-svg{width:auto;height:60px;max-width:100%}.bt-opts.pic .bt-svg.rope{height:76px}
+.bt-svg{display:block;width:min(56px,calc(var(--u)*2.9))}.bt-svg.wide{width:min(100%,320px)}.bt-svg.clock{width:min(62vw,240px,34vh,calc(var(--u)*12))}.bt-opts.pic .bt-svg{width:auto;height:min(60px,calc(var(--u)*3.1));max-width:100%}.bt-opts.pic .bt-svg.rope{height:min(76px,calc(var(--u)*3.9))}
 .bt-cal{border-collapse:collapse;width:100%;font-weight:800;font-size:calc(var(--u)*.98);text-align:center;table-layout:fixed}.bt-cal caption{font-size:calc(var(--u)*1.15);font-weight:900}.bt-cal td,.bt-cal th{padding:3px 0;border-bottom:1px solid #EFE3CD}.bt-cal .w0{color:#C92A2A}.bt-cal .w6{color:#1864AB}
 .bt-side{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}
 .bt-tiles{display:flex;gap:6px;justify-content:center}.bt-tiles i{font-style:normal;font-weight:900;font-size:calc(var(--u)*1.6);width:calc(var(--u)*2.5);height:calc(var(--u)*2.7);display:grid;place-items:center;background:#fff;border:3px solid #4a3d31;border-radius:10px}.bt-tiles i.q{background:#FFD43B;border-color:#C2410C}.bt-tiles.xl i{font-size:calc(var(--u)*2.1);width:calc(var(--u)*3.3);height:calc(var(--u)*3.5)}
@@ -41,7 +41,7 @@ B.css = `
 .bt-money{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.bt-bill{border:2px solid;border-radius:7px;font-weight:900;font-size:calc(var(--u)*.98);padding:5px 9px}.bt-coin{width:calc(var(--u)*2.2);height:calc(var(--u)*2.2);border-radius:50%;background:#E4E4E0;border:2px solid #77776F;color:#3d3d38;font-weight:900;font-size:calc(var(--u)*.85);display:grid;place-items:center}
 .bt-bill2{width:100%;font-size:calc(var(--u)*1.25);font-weight:800}.bt-bill2 div{display:flex;justify-content:space-between;padding:8px 6px;border-bottom:2px solid #F0E4CF}.bt-bill2 .t{border:0;color:#1864AB;font-weight:900}
 .bt-nw{white-space:nowrap}.bt-run{display:flex;align-items:center;justify-content:center;gap:3px}.bt-run span{flex:none;width:calc(var(--u)*2.25);height:calc(var(--u)*2.25);border-radius:50%;background:#FFF3D6;border:3px solid #CDB99A;display:grid;place-items:center;font-size:calc(var(--u)*1.2);font-weight:900}.bt-run em{font-style:normal;font-weight:900;font-size:calc(var(--u)*1.05);white-space:nowrap;color:#C2410C}
-.bt-seq{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:330px}.bt-seq>span{display:grid;place-items:center;background:#FFF8EA;border-radius:12px;padding:6px;font-weight:900;font-size:calc(var(--u)*1.6);min-height:calc(var(--u)*3.2)}.bt-ar{display:inline-block}.bt-opts .bt-ar .bt-svg{height:56px}
+.bt-seq{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:330px}.bt-seq>span{display:grid;place-items:center;background:#FFF8EA;border-radius:12px;padding:6px;font-weight:900;font-size:calc(var(--u)*1.6);min-height:calc(var(--u)*3.2)}.bt-ar{display:inline-block}.bt-opts .bt-ar .bt-svg{height:min(56px,calc(var(--u)*2.9))}
 .bt-dot{display:block;width:calc(var(--u)*2);height:calc(var(--u)*1.1);border-radius:6px;border:2px solid #3b2f25}
 .bt-count{display:grid;grid-template-columns:repeat(5,1fr);gap:4px 6px;width:100%;max-width:330px;text-align:center;font-size:calc(var(--u)*1.75);line-height:1.3;font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
 .bt-ans{background:#fff;border:3px solid #CDB99A;border-radius:14px;min-height:calc(var(--u)*3);font-size:calc(var(--u)*1.9);font-weight:900;display:grid;place-items:center;letter-spacing:.12em}.bt-ans.yes{background:#E3F7E6;border-color:#2B8A3E}
@@ -50,13 +50,20 @@ B.css = `
 .bt-pairs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:1;max-height:calc(var(--u)*26)}.bt-cardb{background:#D9480F;border:3px solid #A83508;border-radius:16px;min-height:calc(var(--u)*3.7);display:grid;place-items:center;font-size:calc(var(--u)*2.4);font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}.bt-cardb span{visibility:hidden}.bt-cardb.open{background:#fff;border-color:#CDB99A}.bt-cardb.open span{visibility:visible}.bt-cardb.yes{background:#E3F7E6;border-color:#2B8A3E}
 .bt-lights{background:#fff;border-radius:24px;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;max-height:calc(var(--u)*20);min-height:calc(var(--u)*12)}.bt-lt{border-radius:22px;border:4px solid rgba(0,0,0,.25);opacity:.42}.bt-lt.on{opacity:1;box-shadow:0 0 0 7px #fff,0 0 0 10px #1f1a14}.bt-lt.c0{background:#E03131}.bt-lt.c1{background:#1971C2}.bt-lt.c2{background:#2F9E44}.bt-lt.c3{background:#FCC419}
 .bt-again,.bt-go{background:#fff;border:3px solid #CDB99A;border-radius:16px;min-height:calc(var(--u)*2.8);font-weight:900;font-size:calc(var(--u)*1.05)}.bt-go{background:#D9480F;border-color:#A83508;color:#fff;min-height:calc(var(--u)*3.3);font-size:calc(var(--u)*1.25)}
-.bt-maze{flex:1;min-height:0;display:grid;place-items:center;touch-action:none}.bt-maze svg{display:block;width:min(100%,46vh,330px)}.bt-arrows{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.bt-arrows .bt-o{min-height:calc(var(--u)*3.3)}
+.bt-maze{flex:1;min-height:calc(var(--u)*8);position:relative;touch-action:none}.bt-maze svg{position:absolute;inset:0;margin:auto;width:min(100%,380px);height:min(100%,380px)}.bt-arrows{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.bt-arrows .bt-o{min-height:calc(var(--u)*3.3)}
 .bt-story{display:grid;gap:12px}.bt-story p{margin:0;font-size:calc(var(--u)*1.28);font-weight:700;line-height:1.5;text-align:center;text-wrap:balance}.bt-story b{color:#C2410C}
 .bt-big.sm{font-size:calc(var(--u)*1.6);white-space:nowrap}.bt-big .q{font-style:normal;display:inline-block;background:#FFD43B;border:3px dashed #C2410C;border-radius:10px;padding:0 .3em}
 .bt-seq.four .bt-svg{width:100%;max-width:70px}.bt-pairs.two{grid-template-columns:1fr 1fr}
 .bt.bt-in{display:flex;flex-direction:row;justify-content:center;margin:4px 0 8px}.bt-in .bt-svg{width:auto;height:70px}
 .bt-q small{display:block;font-size:.72em;color:#5c5045;margin-top:4px}
 .bt-opts.txt .bt-o{font-size:calc(var(--u)*1.05);padding:8px 10px;min-height:calc(var(--u)*2.9)}
+.bt-o.out{background:#E9E2D5;border-color:#C9BFAE;border-style:dashed;color:#A2988A}.bt-o.out>*{opacity:.35}.bt-o.out::after{content:'✕';position:absolute;inset:0;display:grid;place-items:center;color:#C92A2A;font-size:calc(var(--u)*2.4);line-height:1}
+.bt-opts.tight .bt-o.out::after{font-size:calc(var(--u)*1.4)}
+.bt-mk{background:#FFE066!important;border-radius:9px;box-shadow:0 0 0 2px #E8590C}.bt-seq>span.g1{box-shadow:0 0 0 3px #1971C2;background:#E7F1FB}.bt-seq>span.g2{box-shadow:0 0 0 3px #2B8A3E;background:#E6F6E8}.bt-n.cn{background:#1864AB;left:-5px;top:-8px;margin:0;border:2px solid #fff}
+.bt-shield{position:fixed;inset:0;z-index:60;touch-action:none}.bt-hand{position:fixed;left:0;top:0;z-index:62;pointer-events:none;font-size:min(3.6rem,19vw);line-height:1;transition:transform .5s cubic-bezier(.4,.1,.3,1),opacity .3s;font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}.bt-hand span{display:block;filter:drop-shadow(0 4px 5px rgba(60,30,0,.45))}
+.bt-hand i{position:absolute;left:42%;top:6%;width:.9em;height:.9em;margin:-.45em 0 0 -.45em;border-radius:50%;border:5px solid #E8590C;opacity:0}.bt-hand.tap span{animation:bthand .34s}.bt-hand.tap i{animation:btring .55s}
+@keyframes bthand{40%{transform:translateY(5px) scale(.84)}}@keyframes btring{0%{opacity:.95;transform:scale(.25)}100%{opacity:0;transform:scale(1.25)}}
+.bt-say{position:fixed;z-index:61;box-sizing:border-box;display:grid;place-items:center;text-align:center;background:#E7F1FB;border:3px solid #1864AB;border-radius:16px;padding:3px 10px;font-weight:900;font-size:min(1.16rem,5.8vw);line-height:1.2;color:#12395f;word-break:keep-all;text-wrap:balance;box-shadow:0 3px 12px rgba(0,40,90,.25)}.bt-say.ask{background:#FFF9DB;border-color:#E8590C;color:#7A2E00}
 .bt-tiles.four i{width:calc(var(--u)*2.75);height:calc(var(--u)*3.1);font-size:calc(var(--u)*1.8)}.bt-side.four{flex-direction:column;gap:8px}.bt-side.four .bt-tiles i,.bt-side.five .bt-tiles i{width:calc(var(--u)*2.3)}
 `;
 B.AREAS = [['지남력', '날짜와 상황 알기', '#1864AB'], ['언어', '말과 글', '#5F3DC4'], ['계산', '돈과 숫자', '#A61E4D'], ['사고력', '생각하고 묶기', '#B35300'],
@@ -158,7 +165,7 @@ T('cal', '달력 보기', '지남력', 1, function () {
   return one((m + 1) + '월의 ' + nth[n] + ' 번째 ' + W[w] + '요일은 며칠일까요?', h + '</tr></table>', ans + '일', wr.map(function (v) { return v + '일'; }), nth[n] + ' 번째 ' + W[w] + '요일은 ' + ans + '일이에요', { small: 1 });
 });
 T('clock', '시계 보기', '지남력', 1, function () {
-  var h = between(1, 12), m = pick([0, 10, 15, 20, 30, 40, 45, 50]), b = '<circle cx="100" cy="100" r="94" fill="#fff" stroke="#5C3D2E" stroke-width="7"/>';
+  var h = between(1, 12), m = pick([[0, 30], [0, 10, 15, 20, 30, 40, 45, 50], [5, 10, 20, 25, 35, 40, 50, 55]][LV]), b = '<circle cx="100" cy="100" r="94" fill="#fff" stroke="#5C3D2E" stroke-width="7"/>';
   for (var i = 1; i <= 12; i++) { var a = i * Math.PI / 6; b += '<text x="' + (100 + 74 * Math.sin(a)).toFixed(1) + '" y="' + (108 - 74 * Math.cos(a)).toFixed(1) + '" text-anchor="middle" font-size="23" font-weight="900" fill="#1f1a14">' + i + '</text>'; }
   var hand = function (ang, len, w, c) { var r = ang * Math.PI / 180; return '<line x1="100" y1="100" x2="' + (100 + len * Math.sin(r)).toFixed(1) + '" y2="' + (100 - len * Math.cos(r)).toFixed(1) + '" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round"/>'; };
   b += hand(h * 30 + m / 2, 38, 11, '#1f1a14') + hand(m * 6, 60, 7, '#D9480F') + '<circle cx="100" cy="100" r="8" fill="#1f1a14"/>';
@@ -188,14 +195,14 @@ function lookalikes(w, n, at) { // 비슷하게 생긴 다른 글자 만들기 (
 var FILLS = []; PIC.forEach(function (p) { for (var i = 0; i < p.w.length; i++) FILLS.push([p, i]); });
 T('fill', '빈 글자 채우기', '언어', 0, function () {
   var f = nth(FILLS, 'fill2'), p = f[0], i = f[1], w = p.w.split('');
-  return one('그림을 보고 빈칸에 들어갈 글자를 고르세요', '<div class="bt-side' + (w.length > 3 ? ' four' : '') + '">' + emo(p.e, 'xl') + '<span class="bt-tiles">' + w.map(function (c, k) { return k === i ? '<i class="q">?</i>' : '<i>' + c + '</i>'; }).join('') + '</span></div>', w[i], lookalikes(p.w, 3, i).map(function (v) { return v[i]; }), ie(p.w), { lg: 1 });
+  return one('그림을 보고 빈칸에 들어갈 글자를 고르세요', '<div class="bt-side' + (w.length > 3 ? ' four' : '') + '">' + emo(p.e, 'xl') + '<span class="bt-tiles">' + w.map(function (c, k) { return k === i ? '<i class="q">?</i>' : '<i>' + c + '</i>'; }).join('') + '</span></div>', w[i], lookalikes(p.w, LV > 1 ? 5 : 3, i).map(function (v) { return v[i]; }), ie(p.w), { lg: 1 });
 });
 var FOOD = '비빔밥 볶음밥 오곡밥 주먹밥 김치전 갈비탕 설렁탕 삼계탕 추어탕 해물탕 감자탕 매운탕 동태탕 칼국수 콩국수 막국수 물냉면 수제비 만둣국 미역국 북엇국 청국장 육개장 빈대떡 떡볶이 불고기 갈비찜 계란찜 아귀찜 장조림 호박죽 순두부 깍두기 동치미 파김치 수정과 인절미 시루떡 찹쌀떡 가래떡 붕어빵 팥빙수 부침개 된장찌개 콩나물국 시금치국 잔치국수 비빔국수 메밀국수 비빔냉면 해물파전 도토리묵 열무김치 배추김치 총각김치 나박김치 감자조림 두부조림 멸치볶음 제육볶음 꼬리곰탕'.split(' '), FOODK = [];
 FOOD.forEach(function (w) { for (var i = 0; i < w.length; i++) FOODK.push([w, i]); });
 T('cho', '초성 보고 음식 이름', '언어', 0, function () {
   var f = nth(FOODK, 'food2'), w = f[0], keep = f[1], hint = w.split('').map(function (c, i) { return '<i' + (i === keep ? '' : ' class="q"') + '>' + (i === keep ? c : cho(c)) + '</i>'; }).join('');
   var same = function (x) { return x.split('').every(function (c, i) { return i === keep ? c === w[i] : cho(c) === cho(w[i]); }); };
-  return one('무슨 음식일까요?', '<div class="bt-tiles xl' + (w.length > 3 ? ' four' : '') + '">' + hint + '</div>', w, take(FOOD.filter(function (x) { return x.length === w.length && !same(x); }), 3), ie(w));
+  return one('무슨 음식일까요?', '<div class="bt-tiles xl' + (w.length > 3 ? ' four' : '') + '">' + hint + '</div>', w, take(FOOD.filter(function (x) { return x.length === w.length && !same(x); }), LV > 1 ? 5 : 3), ie(w));
 });
 T('len', '이름 글자 수', '언어', 0, function () {
   var n = mode(2) ? 3 : 2, by = function (k) { return PIC.filter(function (p) { return p.w.length === k && !p.alt; }); }, r = take(by(n), 3), w = take(by(5 - n), 3), f = function (x) { return emo(x.e); };
@@ -346,7 +353,7 @@ T('common', '두 속담에 같은 말', '언어', 0, function () {
   var c = nth(COMMON, 'common2'); return one('두 속담에 <b>똑같이</b> 들어가는 말은?', '<div class="bt-two">' + mix(c[0]).map(function (s) { return '<p>' + blank(s, c[1]) + '</p>'; }).join('') + '</div>', c[1], c[2], c[0].map(function (s) { return blank(s, c[1], 1); }).join('<br>'));
 });
 var HALF = '돌다리도/두들겨 보고 건너라|천 리 길도/한 걸음부터|티끌 모아/태산|백지장도/맞들면 낫다|시작이/반이다|누워서/떡 먹기|꿩 대신/닭|쇠뿔도/단김에 빼라|아니 땐 굴뚝에/연기 날까|가재는/게 편|하룻강아지/범 무서운 줄 모른다|세 살 버릇/여든까지 간다|빈 수레가/요란하다|공든 탑이/무너지랴|원숭이도/나무에서 떨어진다|등잔 밑이/어둡다|우물 안/개구리|소 잃고/외양간 고친다|병 주고/약 준다|땅 짚고/헤엄치기|수박/겉 핥기|도둑이/제 발 저리다|작은 고추가/맵다|고생 끝에/낙이 온다|가는 말이 고와야/오는 말이 곱다|낮말은 새가 듣고/밤말은 쥐가 듣는다|사공이 많으면/배가 산으로 간다|콩 심은 데/콩 난다|비 온 뒤에/땅이 굳어진다|바늘 가는 데/실 간다|까마귀 날자/배 떨어진다|제 눈에/안경|지성이면/감천|시장이/반찬이다|웃는 얼굴에/침 못 뱉는다|개구리 올챙이 적/생각 못 한다|모르는 게/약|믿는 도끼에/발등 찍힌다|하늘의/별 따기|그림의/떡|급할수록/돌아가라|첫술에/배부르랴|독 안에/든 쥐|번갯불에/콩 볶아 먹는다|달면 삼키고/쓰면 뱉는다|선무당이/사람 잡는다|새 발의/피|빛 좋은/개살구|쥐구멍에도/볕 들 날 있다|목마른 사람이/우물 판다|구슬이 서 말이라도/꿰어야 보배|말 한마디에/천 냥 빚도 갚는다'.split('|').map(function (x) { return x.split('/'); });
-T('link', '속담 짝 잇기', '언어', 0, function () { var p = take(HALF, 4); return { kind: 'link', q: '왼쪽을 누르고, 이어지는 말을 누르세요', left: p.map(function (x) { return x[0]; }), right: p.map(function (x) { return x[1]; }), perm: mix(range(4)), say: '속담 4개를 모두 이었어요' }; });
+T('link', '속담 짝 잇기', '언어', 0, function () { var N = LV ? 4 : 3, p = take(HALF, N); return { kind: 'link', q: '왼쪽을 누르고, 이어지는 말을 누르세요', left: p.map(function (x) { return x[0]; }), right: p.map(function (x) { return x[1]; }), perm: mix(range(N)), say: '속담 ' + N + '개를 모두 이었어요' }; });
 // 끝말잇기: 게임 낱말 목록(words.js)에서 저절로 만들어요. 목록이 없으면 아래 몇 개만 써요
 var CHAINS = null;
 function sounds(ch) { var a = split(ch), o = [ch], y = [2, 6, 12, 17, 20, 7].indexOf(a[1]) >= 0; if (a[0] === 5) o.push(join([y ? 11 : 2, a[1], a[2]])); if (a[0] === 2 && y) o.push(join([11, a[1], a[2]])); return o; } // 두음법칙(리→이)으로도 이어질 수 있는 소리
@@ -359,7 +366,7 @@ function chains() {
 }
 T('chain', '끝말잇기', '언어', 1, function () {
   var C = chains(), c = nth(C.list, 'chain2'), no = sounds(c[1].slice(-1)), bad = C.ws.filter(function (w) { return no.indexOf(w[0]) < 0 && c.indexOf(w) < 0; }), trap = bad.filter(function (w) { return w[0] === c[1][0]; }), t = trap.length ? [pick(trap)] : [];
-  return one('끝말잇기를 이어 보세요', '<div class="bt-chain"><span>' + c[0] + '</span><em>▶</em><span>' + c[1].slice(0, -1) + '<b>' + c[1].slice(-1) + '</b></span><em>▶</em><span class="q">?</span></div>', c[2], t.concat(take(bad.filter(function (w) { return t.indexOf(w) < 0; }), 3 - t.length)), c[0] + ' → ' + c[1] + ' → ' + c[2]);
+  return one('끝말잇기를 이어 보세요', '<div class="bt-chain"><span>' + c[0] + '</span><em>▶</em><span>' + c[1].slice(0, -1) + '<b>' + c[1].slice(-1) + '</b></span><em>▶</em><span class="q">?</span></div>', c[2], t.concat(take(bad.filter(function (w) { return t.indexOf(w) < 0; }), (LV > 1 ? 5 : 3) - t.length)), c[0] + ' → ' + c[1] + ' → ' + c[2]);
 });
 
 /* ================= 계산 ================= */
@@ -370,28 +377,30 @@ function money(b10, b5, b1, c5) {
   for (i = 0; i < b1; i++) h += bill('1,000', '#DCEAF8', '#1B4F86'); for (i = 0; i < c5; i++) h += '<span class="bt-coin">500</span>'; return '<div class="bt-money">' + h + '</div>';
 }
 T('short', '모자란 돈', '계산', 0, function () {
-  var a = between(1, 2), b = rnd(2), c = between(1, 4), k = pick([0, 0, 2]), have = a * 10000 + b * 5000 + c * 1000 + k * 500, need = between(2, 9) * 1000, g = pick(GOODS);
-  return one(josa(g[1], '을', '를') + ' 사려면 얼마가 더 필요할까요?', '<div class="bt-shop">' + emo(g[0], 'md') + '<b>' + won(have + need) + '</b></div><div class="bt-cap">가진 돈</div>' + money(a, b, c, k), won(need), near(need, [-2000, -1000, 1000, 2000, 3000], 1000).map(won), won(have + need) + ' − ' + won(have) + ' = ' + won(need), { small: 1 });
+  var a = between(1, 2), b = LV ? rnd(2) : 0, c = LV ? between(1, 4) : rnd(3), k = LV ? pick(LV > 1 ? [1, 2, 3] : [0, 0, 2]) : 0, have = a * 10000 + b * 5000 + c * 1000 + k * 500, need = LV > 1 ? between(5, 18) * 500 : between(2, LV ? 9 : 5) * 1000, g = pick(GOODS);
+  return one(josa(g[1], '을', '를') + ' 사려면 얼마가 더 필요할까요?', '<div class="bt-shop">' + emo(g[0], 'md') + '<b>' + won(have + need) + '</b></div><div class="bt-cap">가진 돈</div>' + money(a, b, c, k), won(need), near(need, LV > 1 ? [-1000, -500, 500, 1000, 1500] : [-2000, -1000, 1000, 2000, 3000], LV > 1 ? 500 : 1000).map(won), won(have + need) + ' − ' + won(have) + ' = ' + won(need), { small: 1 });
 });
 T('addsub', '더하기 빼기', '계산', 0, function () {
   var plus = rnd(2), a, b; if (plus) { a = between(11, [29, 58, 78][LV]); b = between(3, [15, 38, 58][LV]); } else { a = between([15, 31, 45][LV], [35, 80, 99][LV]); b = between(3, Math.min(a - 5, [9, 45, 80][LV])); }
   var v = plus ? a + b : a - b; return { kind: 'pad', q: '숫자를 눌러 답을 쓰세요', fig: big(a + ' ' + (plus ? '+' : '−') + ' ' + b), a: String(v), say: a + (plus ? ' + ' : ' − ') + b + ' = ' + v };
 });
 T('run', '이어서 계산하기', '계산', 0, function () {
-  var v = between(8, 15), s = v, steps = [], i, d, K = LV ? 3 : 2; for (i = 0; i < K; i++) { d = between(2, 9); if (s - d > 0 && (i === 1 || rnd(3) === 0)) d = -d; steps.push(d); s += d; }
+  var v = LV > 1 ? between(12, 28) : between(8, 15), s = v, steps = [], i, d, K = LV ? 3 : 2; for (i = 0; i < K; i++) { d = LV > 1 ? between(4, 14) : between(2, 9); if (s - d > 0 && (i === 1 || rnd(3) === 0)) d = -d; steps.push(d); s += d; }
   return one('차례대로 계산하면 마지막은 얼마일까요?', '<div class="bt-run"><span>' + v + '</span>' + steps.map(function (x, j) { return '<em>' + (x > 0 ? '+' : '−') + Math.abs(x) + '</em><span class="q">' + (j === K - 1 ? '?' : '') + '</span>'; }).join('') + '</div>', String(s), near(s, [-3, -2, -1, 1, 2, 3, 4], 0).map(String), v + steps.map(function (x) { return (x > 0 ? ' + ' : ' − ') + Math.abs(x); }).join('') + ' = ' + s);
 });
 T('sum', '두 수 모아 만들기', '계산', 0, function () {
-  var t = pick([30, 40, 50, 60]), a, ns, ok;
+  var t = pick([[20, 30], [30, 40, 50, 60], [60, 70, 80, 90, 100]][LV]), a, ns, ok;
   if (mode(2)) { var g1 = between(1, 3) * 5, g2 = between(1, t / 5 - g1 / 5 - 1) * 5, g3 = t - g1 - g2; return one('빈칸을 채워 <b>' + t + '</b>을 만드세요', '<div class="bt-big sm">' + g1 + ' + ' + g2 + ' + <i class="q">?</i> = ' + t + '</div>', String(g3), near(g3, [-10, -5, 5, 10, 15], 5).map(String), g1 + ' + ' + g2 + ' + ' + g3 + ' = ' + t); }
-  do {
-    a = pick([5, 10, 15, 20]); ns = [a, t - a]; while (ns.length < 6) { var x = between(1, t / 5 - 1) * 5; if (ns.indexOf(x) < 0) ns.push(x); else ns.push(between(2, t - 3)); }
+  if (LV > 1) do { // 5로 끊어지지 않는 수로
+    a = between(11, t / 2 - 2); ns = [a, t - a]; while (ns.length < 6) ns.push(between(8, t - 8)); ok = 0; for (var i2 = 0; i2 < 6; i2++) for (var j2 = i2 + 1; j2 < 6; j2++) { if (ns[i2] + ns[j2] === t) ok++; if (ns[i2] === ns[j2]) ok = 9; }
+  } while (ok !== 1); else do {
+    a = pick(t < 30 ? [5] : [5, 10, 15, 20]); ns = [a, t - a]; while (ns.length < 6) { var x = between(1, t / 5 - 1) * 5; if (ns.indexOf(x) < 0) ns.push(x); else ns.push(between(2, t - 3)); }
     ok = 0; for (var i = 0; i < 6; i++) for (var j = i + 1; j < 6; j++) if (ns[i] + ns[j] === t) ok++; for (i = 0; i < 6; i++) if (ns.indexOf(ns[i]) !== i) ok = 9;
   } while (ok !== 1 || a * 2 === t);
-  return many('더해서 <b>' + t + '</b>' + (t === 30 || t === 40 || t === 50 || t === 60 ? '이' : '가') + ' 되는 두 수를 고르세요', '', [String(a), String(t - a)], ns.slice(2).map(String), a + ' + ' + (t - a) + ' = ' + t, { cols: 3, lg: 1 });
+  return many('더해서 <b>' + t + '</b>' + '이' + ' 되는 두 수를 고르세요', '', [String(a), String(t - a)], ns.slice(2).map(String), a + ' + ' + (t - a) + ' = ' + t, { cols: 3, lg: 1 });
 });
 T('change', '거스름돈 받기', '계산', 1, function () {
-  var s = take([['두부', 2500], ['콩나물', 1500], ['애호박', 2000], ['달걀', 6500], ['고등어', 5500], ['시금치', 3000], ['사과', 4000], ['오이', 1500], ['당근', 2500], ['갈치', 7500], ['참기름', 6000], ['미역', 3500], ['국수', 2000], ['김', 4500], ['감자', 3500]], 2), t = s[0][1] + s[1][1], g = t < 5000 ? 5000 : t < 10000 ? 10000 : 20000, c = g - t;
+  var all = [['두부', 2500], ['콩나물', 1500], ['애호박', 2000], ['달걀', 6500], ['고등어', 5500], ['시금치', 3000], ['사과', 4000], ['오이', 1500], ['당근', 2500], ['갈치', 7500], ['참기름', 6000], ['미역', 3500], ['국수', 2000], ['김', 4500], ['감자', 3500]], s = take(LV ? all : all.filter(function (x) { return x[1] % 1000 === 0; }), LV > 1 ? 3 : 2), t = s.reduce(function (a, x) { return a + x[1]; }, 0), g = t < 5000 ? 5000 : t < 10000 ? 10000 : 20000, c = g - t;
   return one('거스름돈은 얼마일까요?', '<div class="bt-bill2">' + s.map(function (x) { return '<div><span>' + x[0] + '</span><span>' + won(x[1]) + '</span></div>'; }).join('') + '<div class="t"><span>낸 돈</span><span>' + won(g) + '</span></div></div>', won(c), near(c, [500, -500, 1000, -1000, 1500, 2000], 500).map(won), won(g) + ' − ' + won(t) + ' = ' + won(c));
 });
 
@@ -465,7 +474,7 @@ var SORT = `채소|먹|배추 시금치 오이 상추 가지 미나리 부추 �
 마실 것|먹|보리차 수정과 우유 커피 녹차 콩국 유자차 매실차`.split('\n').map(function (l) { var p = l.split('|'); return [p[0], p[1], p[2].split(' ')]; });
 T('sort', '종류별 낱말', '사고력', 0, function () {
   var s = nth(SORT, 'sort2'), r = take(s[2], 4), w = [], tags = {}; tags[s[1]] = 1;
-  mix(SORT).forEach(function (x) { if (tags[x[1]] || w.length >= 5) return; tags[x[1]] = 1; w = w.concat(take(x[2], w.length ? 1 : 2)); });
+  mix(SORT).forEach(function (x) { if (tags[x[1]] || w.length >= 5) return; tags[x[1]] = 1; w = w.concat(take(x[2], w.length ? 1 : 2)); }); if (!LV) w = w.slice(0, 2);
   return many('<b>' + s[0] + '</b>' + (hasEnd(s[0]) ? '을' : '를') + ' 4개 고르세요', '', r, w, r.join(', '), { cols: 3 });
 });
 function shape(k, c, x, y, r) {
@@ -485,7 +494,7 @@ T('rule', '규칙 찾기', '사고력', 0, function () {
     return one('점들이 돌고 있어요. <span class="bt-nw"><b>?</b>에</span> 올 그림은?', '<div class="bt-seq four">' + [pts, g1, g2].map(function (g) { return '<span>' + bd(g, pc) + '</span>'; }).join('') + '<span class="q">?</span></div>', bd(g3, pc), [bd(g3, sw), bd(g1, pc), bd(pts, sw)], '점들이 시계 방향으로 한 번씩 돌아요', { pic: 1 });
   }
   if (md === 0) {
-    var ks = take(['o', 's', 't', 'd', 'x'], 3), cs = take(COL, 3), pat = pick([[0, 1, 2], [0, 0, 1], [0, 1, 1], [0, 1, 2, 1]]), n = 8, draw = function (i) { return svg(60, 60, shape(ks[i], cs[i][1], 30, 31, 22)); }, h = '', i;
+    var ks = take(['o', 's', 't', 'd', 'x'], 3), cs = take(COL, 3), pat = pick([[[0, 1, 2]], [[0, 1, 2], [0, 0, 1], [0, 1, 1], [0, 1, 2, 1]], [[0, 1, 2, 1], [0, 0, 1, 2], [0, 1, 1, 2]]][LV]), n = 8, draw = function (i) { return svg(60, 60, shape(ks[i], cs[i][1], 30, 31, 22)); }, h = '', i;
     for (i = 0; i < n - 1; i++) h += '<span>' + draw(pat[i % pat.length]) + '</span>'; h += '<span class="q">?</span>';
     var a = pat[(n - 1) % pat.length], alt = svg(60, 60, shape(ks[a], cs[(a + 1) % 3][1], 30, 31, 22));
     return one('규칙을 보고 <span class="bt-nw"><b>?</b>에</span> 올 것을 고르세요', '<div class="bt-seq">' + h + '</div>', draw(a), range(3).filter(function (x) { return x !== a; }).map(draw).concat(alt), '모양이 차례대로 되풀이돼요', { pic: 1 });
@@ -494,7 +503,7 @@ T('rule', '규칙 찾기', '사고력', 0, function () {
     var st = pick([45, 90, -90]), s0 = rnd(8) * 45, ar = function (d) { return '<span class="bt-ar" style="transform:rotate(' + d + 'deg)">' + svg(60, 60, '<path d="M30 6 L52 32 H38 V54 H22 V32 H8Z" fill="#1971C2" stroke="#3b2f25" stroke-width="2.5" stroke-linejoin="round"/>') + '</span>'; };
     return one('화살표가 돌고 있어요. 다음은 어느 쪽일까요?', '<div class="bt-seq four">' + [0, 1, 2].map(function (i) { return '<span>' + ar(s0 + st * i) + '</span>'; }).join('') + '<span class="q">?</span></div>', ar(s0 + st * 3), [1, 2, 3].map(function (i) { return ar(s0 + st * 3 + i * 90 + (st % 90 ? 0 : 0)); }), '같은 쪽으로 똑같이 돌아요', { pic: 1 });
   }
-  var b = between(1, 9), d = pick([2, 3, 5, 10]), q = range(4).map(function (i) { return b + d * i; }), v = b + d * 4;
+  var b = between(1, LV > 1 ? 20 : 9), d = pick([[2, 5, 10], [2, 3, 5, 10], [4, 6, 7, 8, 9]][LV]), q = range(4).map(function (i) { return b + d * i; }), v = b + d * 4;
   return one('규칙을 보고 <span class="bt-nw"><b>?</b>에</span> 올 수를 고르세요', '<div class="bt-run">' + q.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '<span class="q">?</span></div>', String(v), near(v, [-2, -1, 1, 2, 4], 1).map(String), d + '씩 커지는 규칙이에요');
 });
 // 순서 맞추기: 물음 | 차례대로 넷
@@ -553,7 +562,7 @@ var STEPS = `라면을 끓이는 순서대로|물을 끓인다,면과 수프를 
 이른 달부터|이월,오월,팔월,십이월
 작은 수부터|일곱,열둘,스물,쉰
 나이가 많은 순서대로|증조할머니,할머니,어머니,딸`.split('\n').map(function (l) { var p = l.split('|'); return [p[0] + ' 누르세요', p[1].split(',')]; });
-T('steps', '일의 순서 맞추기', '사고력', 1, function () { var s = nth(STEPS, 'steps2'), o = mix(range(4)); return { kind: 'order', q: s[0], opts: o.map(function (i) { return s[1][i]; }), order: range(4).map(function (i) { return o.indexOf(i); }), num: 1, cols: 1, say: s[1].join(' → ') }; });
+T('steps', '일의 순서 맞추기', '사고력', 1, function () { var s = nth(STEPS, 'steps2'), o = mix(range(4)); if (!LV) { var dr = 1 + rnd(3), s1 = s[1].filter(function (x, i) { return i !== dr; }); s = [s[0], s1]; o = mix(range(3)); } return { kind: 'order', q: s[0], opts: o.map(function (i) { return s[1][i]; }), order: range(o.length).map(function (i) { return o.indexOf(i); }), num: 1, cols: 1, say: s[1].join(' → ') }; });
 
 /* ================= 시지각 ================= */
 // 옆을 보는 동물만 문제로 써요 (앞을 보는 그림은 뒤집어도 똑같아서 답이 둘이 돼요)
@@ -563,14 +572,14 @@ T('shadow', '그림자 찾기', '시지각', 0, function () {
   return one('방향까지 <b>똑같은</b> 그림자를 고르세요', emo(a, 'xl'), sh(a), [sh(a, 1), sh(s[0]), sh(s[1])], '모양과 방향이 똑같아요', { pic: 1 });
 });
 T('rope', '가장 긴 끈', '시지각', 0, function () {
-  var k = mix([2, 3, 4, 6]), hs = mix([64, 67, 62, 66]), best = 0, len = [], cs = ['#C05621', '#2B6CB0', '#2F855A', '#97266D'];
+  var k = mix([[1, 2, 3, 6], [2, 3, 4, 6], [3, 4, 5, 6]][LV]), hs = mix([64, 67, 62, 66]), best = 0, len = [], cs = ['#C05621', '#2B6CB0', '#2F855A', '#97266D'];
   var o = k.map(function (n, i) { var h = hs[i], w = 104 / n, y0 = 40 - h / 2 + 4, y1 = 40 + h / 2 - 4, d = 'M10 ' + y1, j, x = 10; len[i] = 0;
     for (j = 0; j < n; j++) { d += ' V' + (j % 2 ? y1 : y0) + ' H' + (x + w).toFixed(1); x += w; len[i] += y1 - y0 + w; } if (len[i] > len[best]) best = i;
     return svg(124, 80, '<path d="' + d + '" fill="none" stroke="' + cs[i] + '" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>', 'rope'); });
   return { kind: 'one', q: '끈을 쫙 폈을 때 <b>가장 긴</b> 끈은?', fig: '', opts: o, a: [best], pic: 1, say: '많이 꺾인 끈일수록 길어요' };
 });
 T('area', '가장 넓은 조각보', '시지각', 0, function () {
-  var ns = mix([5, 7, 9, 12]), best = ns.indexOf(12), o = ns.map(function (n, idx) {
+  var ns = mix([[3, 5, 7, 12], [5, 7, 9, 12], [8, 9, 10, 12]][LV]), best = ns.indexOf(12), o = ns.map(function (n, idx) {
     var cells = [[1, 1]], key = { '1,1': 1 }; while (cells.length < n) { var c = pick(cells), d = pick([[1, 0], [-1, 0], [0, 1], [0, -1]]), x = c[0] + d[0], y = c[1] + d[1]; if (x < 0 || y < 0 || x > 4 || y > 3 || key[x + ',' + y]) continue; key[x + ',' + y] = 1; cells.push([x, y]); }
     var ext = function (k, full) { var v = cells.map(function (c) { return c[k]; }); return (full - (Math.max.apply(null, v) + Math.min.apply(null, v) + 1)) * 11 + 2; }, ox = ext(0, 5), oy = ext(1, 4);
     return svg(114, 92, cells.map(function (c) { return '<rect x="' + (ox + c[0] * 22) + '" y="' + (oy + c[1] * 22) + '" width="22" height="22" fill="' + ['#74C0FC', '#FFB3C6', '#B2F2BB', '#FFE066'][idx] + '" stroke="#3b2f25" stroke-width="2"/>'; }).join(''));
@@ -578,7 +587,7 @@ T('area', '가장 넓은 조각보', '시지각', 0, function () {
   return { kind: 'one', q: '크기가 같은 천을 이었어요. <b>가장 넓은</b> 것은?', fig: '', opts: o, a: [best], pic: 1, say: '천 12조각으로 가장 넓어요' };
 });
 T('path', '가장 긴 길', '시지각', 0, function () {
-  var cs = take(COL.filter(function (c) { return c[0] !== '노랑'; }), 3), S = 26, len = mix(pick([[4, 6, 8], [5, 7, 9], [4, 6, 9]])), g = '', i, j;
+  var cs = take(COL.filter(function (c) { return c[0] !== '노랑'; }), 3), S = 26, len = mix(pick([[[3, 5, 8], [4, 6, 9]], [[4, 6, 8], [5, 7, 9], [4, 6, 9]], [[6, 7, 8], [7, 8, 9]]][LV])), g = '', i, j;
   for (i = 0; i <= 8; i++) g += '<line x1="' + (6 + i * S) + '" y1="6" x2="' + (6 + i * S) + '" y2="' + (6 + 6 * S) + '" stroke="#C9B896" stroke-width="1.5"/>'; for (j = 0; j <= 6; j++) g += '<line x1="6" y1="' + (6 + j * S) + '" x2="' + (6 + 8 * S) + '" y2="' + (6 + j * S) + '" stroke="#C9B896" stroke-width="1.5"/>';
   len.forEach(function (n, r) { // 길마다 두 줄을 써요: 옆으로 가다가 한 칸 꺾어서 더 가요
     var y = r * 2.5, y0 = Math.floor(y), y1 = y0 + 1, tot = n - 1, a = between(1, Math.min(tot - 1, 6)), b = tot - a, x0, dir = 1;
@@ -609,24 +618,24 @@ T('maze', '길 찾기', '공간지각', 1, function () {
 
 /* ================= 집중력 ================= */
 T('ox', '색깔과 글자 O X', '집중력', 0, function () {
-  var cs = mix([1, 1, 1, 0, 0, 0]).map(function (ok) { var a = pick(INK), b = ok ? a : pick(INK.filter(function (x) { return x !== a; })); return { h: '<span style="color:' + b[1] + '">' + a[0] + '</span>', a: !!ok }; });
-  return { kind: 'ox', q: '글자의 뜻과 글자 색이 <b>같으면 O</b>, 다르면 X', cards: cs, say: '6장을 모두 살펴봤어요' };
+  var cs = mix([[1, 1, 0, 0], [1, 1, 1, 0, 0, 0], [1, 1, 1, 1, 0, 0, 0, 0]][LV]).map(function (ok) { var a = pick(INK), b = ok ? a : pick(INK.filter(function (x) { return x !== a; })); return { h: '<span style="color:' + b[1] + '">' + a[0] + '</span>', a: !!ok }; });
+  return { kind: 'ox', q: '글자의 뜻과 글자 색이 <b>같으면 O</b>, 다르면 X', cards: cs, say: cs.length + '장을 모두 살펴봤어요' };
 });
 var LOOK = '바람 나무 구름 고향 시장 사랑 친구 마음 노래 하늘 바다 가을 호박 자두 버선 수저 마당 구두 보리 거울 저녁 소금 기차 그네 단추 매미 부채 장독 두부 안개 이슬 사진 달력 감자 우산 솜사탕'.split(' ').filter(function (w) { return w.length === 2; });
 T('same', '같은 글자 찾기', '집중력', 0, function () {
-  var w = nth(LOOK, 'look'), v = lookalikes(w, 3), n = between(4, 6), o = [];
-  for (var i = 0; i < 16; i++) o.push(i < n ? w : v[rnd(3)]); o = mix(o);
-  return { kind: 'many', q: '<b class="bt-b">' + w + '</b>' + (hasEnd(w) ? '을' : '를') + ' 모두 찾으세요', fig: '', opts: o, a: range(16).filter(function (i) { return o[i] === w; }), cols: 4, tight: 1, say: w + ' ' + n + '개를 모두 찾았어요' };
+  var w = nth(LOOK, 'look'), v = lookalikes(w, 3), M = [12, 16, 20][LV], n = [between(3, 4), between(4, 6), between(5, 7)][LV], o = [];
+  for (var i = 0; i < M; i++) o.push(i < n ? w : v[rnd(3)]); o = mix(o);
+  return { kind: 'many', q: '<b class="bt-b">' + w + '</b>' + (hasEnd(w) ? '을' : '를') + ' 모두 찾으세요', fig: '', opts: o, a: range(M).filter(function (i) { return o[i] === w; }), cols: 4, tight: 1, say: w + ' ' + n + '개를 모두 찾았어요' };
 });
 T('count', '몇 개일까', '집중력', 0, function () {
-  var e = take([['🍎', '사과'], ['🍇', '포도'], ['🍓', '딸기'], ['🍌', '바나나'], ['🍊', '귤'], ['🍐', '배'], ['🥕', '당근'], ['🌽', '옥수수'], ['🌹', '장미'], ['🐟', '물고기'], ['🦋', '나비'], ['⭐', '별'], ['🎈', '풍선'], ['🔔', '종']], 3), n = between(5, 8), m = between(4, 6), o = []; for (var i = 0; i < 20; i++) o.push(i < n ? e[0][0] : i < n + m ? e[1][0] : e[2][0]);
-  return one(josa(e[0][1], '은', '는') + ' 모두 몇 개일까요?', '<div class="bt-count">' + mix(o).map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div>', n + '개', near(n, [-2, -1, 1, 2], 1).map(function (v) { return v + '개'; }), josa(e[0][1], '은', '는') + ' ' + n + '개예요', { small: 1 });
+  var e = take([['🍎', '사과'], ['🍇', '포도'], ['🍓', '딸기'], ['🍌', '바나나'], ['🍊', '귤'], ['🍐', '배'], ['🥕', '당근'], ['🌽', '옥수수'], ['🌹', '장미'], ['🐟', '물고기'], ['🦋', '나비'], ['⭐', '별'], ['🎈', '풍선'], ['🔔', '종']], 3), n = [between(3, 5), between(5, 8), between(7, 10)][LV], m = LV > 1 ? between(6, 8) : between(4, 6), o = []; for (var i = 0; i < [15, 20, 25][LV]; i++) o.push(i < n ? e[0][0] : i < n + m ? e[1][0] : e[2][0]);
+  return one(josa(e[0][1], '은', '는') + ' 모두 몇 개일까요?', '<div class="bt-count">' + mix(o).map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div>', n + '개', near(n, [-2, -1, 1, 2], 1).map(function (v) { return v + '개'; }), josa(e[0][1], '은', '는') + ' ' + n + '개예요', { small: 1, e: e[0][0] });
 });
 T('odd', '다른 하나 찾기', '집중력', 1, function () {
-  var e = pick(['🐇', '🐎', '🐘', '🐖', '🦆', '🐟', '🐄', '🐓', '🐌', '🐊', '🐑', '🐪']), k = rnd(16); return { kind: 'one', q: '<b>혼자 다른 쪽</b>을 보는 그림을 찾으세요', fig: '', opts: range(16).map(function (i) { return '<span class="bt-e' + (i === k ? ' flip' : '') + '">' + e + '</span>'; }), a: [k], cols: 4, tight: 1, say: '혼자 반대쪽을 보고 있었어요' };
+  var e = pick(['🐇', '🐎', '🐘', '🐖', '🦆', '🐟', '🐄', '🐓', '🐌', '🐊', '🐑', '🐪']), M = [12, 16, 20][LV], k = rnd(M); return { kind: 'one', q: '<b>혼자 다른 쪽</b>을 보는 그림을 찾으세요', fig: '', opts: range(M).map(function (i) { return '<span class="bt-e' + (i === k ? ' flip' : '') + '">' + e + '</span>'; }), a: [k], cols: 4, tight: 1, say: '혼자 반대쪽을 보고 있었어요' };
 });
 T('trail', '차례대로 누르기', '집중력', 1, function () {
-  var ab = LV ? mode(2) : 0, mx = LV ? 12 : 9, s = ab ? ['1', '가', '2', '나', '3', '다', '4', '라', '5', '마'] : range(mx).map(function (i) { return String(i + 1); }), o = mix(range(s.length));
+  var ab = LV ? mode(2) : 0, mx = [9, 12, 15][LV], s = ab ? ['1', '가', '2', '나', '3', '다', '4', '라', '5', '마', '6', '바'].slice(0, LV > 1 ? 12 : 10) : range(mx).map(function (i) { return String(i + 1); }), o = mix(range(s.length));
   return { kind: 'order', q: ab ? '숫자와 글자를 번갈아 누르세요<br><b>1 → 가 → 2 → 나 …</b>' : '<b>1부터 ' + mx + '까지</b> 차례대로 누르세요', opts: o.map(function (i) { return s[i]; }), order: range(s.length).map(function (i) { return o.indexOf(i); }), cols: ab ? 2 : 3, cls: 'trail', lg: 1, say: '끝까지 차례대로 눌렀어요' };
 });
 
@@ -662,7 +671,7 @@ T('story', '이야기 기억하기', '기억력', 1, function () {
   var s = nth(TALE, 'tale'), v = {}, t = s[0].map(function (line) {
     var ps = line.split(/\{([가-힣]+)\}/), h = ps[0]; for (var i = 1; i < ps.length; i += 2) { var k = ps[i], w = v[k] || (v[k] = pick(SLOT[k])); h += (k === '이름' ? w : '<b>' + w + '</b>') + fillJosa(ps[i + 1], w); } return h; });
   return { kind: 'memo', q: '이야기를 잘 읽고 기억하세요', show: '<div class="bt-story">' + t.map(function (x) { return '<p>' + x + '</p>'; }).join('') + '</div>', read: t.join(' ').replace(/<[^>]+>/g, ''), btn: '다 읽었어요',
-    next: take(s[1], 2).map(function (q) { var u = q[2] || ''; return one(q[0], '', v[q[1]] + u, take(SLOT[q[1]].filter(function (x) { return x !== v[q[1]]; }), 3).map(function (x) { return x + u; }), ''); }), say: '이야기를 잘 기억하셨어요' };
+    next: take(s[1], LV + 1).map(function (q) { var u = q[2] || ''; return one(q[0], '', v[q[1]] + u, take(SLOT[q[1]].filter(function (x) { return x !== v[q[1]]; }), 3).map(function (x) { return x + u; }), ''); }), say: '이야기를 잘 기억하셨어요' };
 });
 T('back', '숫자 거꾸로', '기억력', 1, function () { var d = take([1, 2, 3, 4, 5, 6, 7, 8, 9], LV > 1 ? 4 : 3); return { kind: 'memo', q: '숫자 ' + (LV > 1 ? '네' : '세') + ' 개를 기억하세요', show: big(d.join('&nbsp;&nbsp;')), read: d.join(', '), btn: '다 외웠어요', next: [{ kind: 'pad', q: '방금 본 숫자를 <b>거꾸로</b> 누르세요', fig: '', a: d.slice().reverse().join(''), say: '' }], say: d.join(' ') + ' → ' + d.slice().reverse().join(' ') }; });
 
@@ -682,7 +691,10 @@ B.plan = function (round) {
   return (PLAN[round] = out);
 };
 function rndAt(c, n) { return n > 0 ? hash('ex' + c) % n : 0; }
-B.make = function (q) { var t = L.filter(function (x) { return x.id === q.id; })[0]; R = q.seed == null ? Math.random : dice(q.seed); NTH = q.n == null ? -1 : q.n; LV = q.lv == null ? 1 : q.lv; var p = t.make(); R = Math.random; NTH = -1; LV = 1; p.type = t; return p; };
+function easy(p) { // 쉬움 단계는 틀린 보기를 하나 덜어 셋 중에 골라요
+  if (p.kind !== 'one' || p.opts.length !== 4) return; var d = pick(range(4).filter(function (i) { return p.a.indexOf(i) < 0; })); p.opts = p.opts.filter(function (o, i) { return i !== d; }); p.a = p.a.map(function (i) { return i > d ? i - 1 : i; });
+}
+B.make = function (q) { var t = L.filter(function (x) { return x.id === q.id; })[0]; R = q.seed == null ? Math.random : dice(q.seed); NTH = q.n == null ? -1 : q.n; LV = q.lv == null ? 1 : q.lv; var p = t.make(); if (!LV) [p].concat(p.next || []).forEach(easy); R = Math.random; NTH = -1; LV = 1; p.type = t; return p; };
 
 /* ================= 팔도 유람 =================
    열 단계마다 한 고장. [고장, 이름난 곳, 그림, 하늘, 동경, 북위, 한 줄 소개] */
@@ -795,29 +807,37 @@ var styled = 0;
 B.play = function (host, id, h) {
   if (!styled) { styled = 1; var st = document.createElement('style'); st.textContent = B.css; document.head.appendChild(st); }
   host.classList.add('bt');
-  var p = B.make(typeof id === 'string' ? { id: id } : id), my = ++gen; B.cur = p; B.host = host; B.open = null; host.style.removeProperty('--u'); draw(host, p, h, function () { return my === gen; }, function () { h.right(p.say); });
+  var p = B.make(typeof id === 'string' ? { id: id } : id), my = ++gen; B.cur = p; B.host = host; B.busy = 0; host.style.removeProperty('--u'); draw(host, p, h, function () { return my === gen; }, function () { h.right(p.say); });
 };
-B.fit = function () { // 화면을 넘치면 글자를 조금씩 줄여서 한 화면에 맞춰요
-  var e = B.host; if (!e || !e.isConnected) return; e.style.removeProperty('--u'); var u = parseFloat(getComputedStyle(document.documentElement).fontSize), lo = 14;
-  while (e.scrollHeight > e.clientHeight + 1 && u > lo) { u -= .5; e.style.setProperty('--u', u + 'px'); }
-};
-B.answer = function (p) { // 답 보기 창에 넣을 글
-  var g = ['빨강', '파랑', '초록', '노랑'];
-  if (p.kind === 'order') return p.num ? p.say : p.order.map(function (i) { return p.opts[i]; }).join(' → ');
-  if (p.kind === 'link') return p.left.map(function (l, i) { return l + ' ' + p.right[i]; }).join('<br>');
-  if (p.kind === 'memo') return p.next.length > 1 ? p.next.map(function (q) { return q.opts[q.a[0]]; }).join(', ') : p.say;
-  if (p.kind === 'light') return p.seq.map(function (i) { return g[i]; }).join(' → ');
-  return p.pic ? '<span class="bt bt-in">' + p.a.map(function (i) { return p.opts[i]; }).join('') + '</span>' + p.say : p.say;
+B.fit = function () { // 화면을 넘치면 글자를 줄이고, 자리가 남으면 문제 글자를 들어가는 만큼 키워요
+  var e = B.host; if (!e || !e.isConnected) return; e.style.removeProperty('--u'); e.style.removeProperty('--q'); var u = parseFloat(getComputedStyle(document.documentElement).fontSize), lo = 13, u0 = u;
+  var fg = e.querySelector('.bt-fig'), spill = function () { // 그림이나 보기 글이 제 칸을 넘치는지
+    if (e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1) return true;
+    if (fg) { var f = fg.getBoundingClientRect(); if ([].some.call(fg.children, function (c) { var r = c.getBoundingClientRect(); return r.top < f.top + 1 || r.bottom > f.bottom - 1 || r.left < f.left - 1 || r.right > f.right + 1; })) return true; }
+    return [].some.call(e.querySelectorAll('.bt-o'), function (b) { return b.scrollHeight > b.clientHeight + 3 || b.scrollWidth > b.clientWidth + 2; });
+  };
+  while (spill() && u > lo) { u -= .5; e.style.setProperty('--u', u + 'px'); }
+  var qb = e.querySelector('.bt-q'); if (!qb || u < u0) return;
+  var boxes = [].slice.call(e.querySelectorAll('.bt-fig,.bt-card,.bt-maze,.bt-opts,.bt-link,.bt-lights,.bt-pairs,.bt-o,.bt-pad'));
+  var over = function () { return boxes.map(function (b) { return [Math.max(0, b.scrollHeight - b.clientHeight), Math.max(0, b.scrollWidth - b.clientWidth)]; }); }, base = over();
+  var ok = function () { // 다른 그림이나 보기가 눌리거나 잘리지 않을 때만
+    if (spill() || e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1 || qb.scrollWidth > qb.clientWidth + 1 || qb.offsetHeight > e.clientHeight * .36) return false;
+    return over().every(function (o, i) { return o[0] <= base[i][0] + 1 && o[1] <= base[i][1] + 1; });
+  };
+  var q0 = qb.classList.contains('big') ? 1.3 : 1.12, q, k;
+  for (k = 1.14; k > 1.01; k -= .07) { e.style.setProperty('--u', (u0 * k) + 'px'); if (ok()) break; } if (k <= 1.01) e.style.removeProperty('--u'); // 보기 글자도 조금 크게
+  for (q = 1.62; q > q0 + .02; q -= .06) { e.style.setProperty('--q', q.toFixed(2)); if (ok()) return; } e.style.removeProperty('--q');
 };
 B.stop = function () { gen++; };
+function veil(f) { if (document.getElementById('ov')) setTimeout(function () { veil(f); }, 250); else f(); } // 도움말 창이 닫힌 뒤에 하기
 function draw(host, p, h, live, done) {
   var bad = function (el) { h.sound('bad'); if (el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('no', 'shake'); } h.wrong(); };
   var qhtml = '<div class="bt-q' + (p.bigq ? ' big' : '') + '">' + p.q + (p.sub ? '<small>' + p.sub + '</small>' : '') + '</div>', over = false;
-  B.step = p; B.open = null; setTimeout(function () { if (live()) B.fit(); }, 0);
+  B.step = p; B.used = 0; B.ready = null; setTimeout(function () { if (live()) B.fit(); }, 0);
   var end = function () { if (over) return; over = true; h.sound('ok'); setTimeout(function () { if (live()) done(); }, 350); };
   var cols = p.cols || 2, cls = 'bt-opts' + (p.pic ? ' pic' : '') + (p.lg ? ' lg' : '') + (p.small ? ' sm' : '') + (p.tight ? ' tight' : '') + (p.cls ? ' ' + p.cls : '') + ((p.kind === 'one' || p.kind === 'many') && !p.fig && !p.tight ? ' tall' : '');
-  var grid = function (o, extra) { return '<div class="' + cls + (extra || '') + '" style="grid-template-columns:repeat(' + cols + ',minmax(0,1fr))">' + o.map(function (x, i) { return '<button class="bt-o" data-i="' + i + '">' + x + '</button>'; }).join('') + '</div>'; };
-  var on = function (sel, fn) { [].forEach.call(host.querySelectorAll(sel), function (b) { b.addEventListener('click', function () { if (live() && !over) fn(+b.dataset.i, b); }); }); };
+  var grid = function (o, extra) { return '<div class="' + cls + (cols === 2 && o.length === 3 ? ' tri' : '') + (extra || '') + '" style="grid-template-columns:repeat(' + cols + ',minmax(0,1fr))">' + o.map(function (x, i) { return '<button class="bt-o" data-i="' + i + '">' + x + '</button>'; }).join('') + '</div>'; };
+  var on = function (sel, fn) { [].forEach.call(host.querySelectorAll(sel), function (b) { b.addEventListener('click', function () { if (live() && !over && !b.classList.contains('out')) fn(+b.dataset.i, b); }); }); };
 
   if (p.kind === 'one' || p.kind === 'many') {
     if (p.keep) { var r = p.opts[p.a[0]]; p.opts = p.keep; p.a = [p.opts.indexOf(r)]; }
@@ -843,35 +863,268 @@ function draw(host, p, h, live, done) {
     var c = 0, card = function () { host.querySelector('.bt-card').innerHTML = p.cards[c].h; host.querySelector('.bt-left').textContent = (c + 1) + ' / ' + p.cards.length; };
     host.innerHTML = qhtml + '<div class="bt-card"></div><div class="bt-left"></div><div class="bt-opts ox" style="grid-template-columns:1fr 1fr"><button class="bt-o o" data-i="1" aria-label="같아요">O</button><button class="bt-o x" data-i="0" aria-label="달라요">X</button></div>'; card();
     on('.bt-o', function (i, b) { if ((i === 1) !== p.cards[c].a) { bad(b); return; } [].forEach.call(host.querySelectorAll('.no'), function (x) { x.classList.remove('no'); }); c++; if (c === p.cards.length) end(); else { h.sound('tap'); card(); } });
-    B.open = function () { var b = host.querySelector(p.cards[c].a ? '.o' : '.x'); b.classList.add('yes'); setTimeout(function () { b.classList.remove('yes'); }, 1500); };
+    B.at = function () { return c; };
   } else if (p.kind === 'pair') {
     var up = [], got = 0, lock = true; host.innerHTML = qhtml + '<div class="bt-pairs' + (p.two ? ' two' : '') + '">' + p.cards.map(function (x, i) { return '<button class="bt-cardb open" data-i="' + i + '"><span>' + x + '</span></button>'; }).join('') + '</div><div class="bt-left">그림을 잘 봐 두세요</div>';
-    var bs = host.querySelectorAll('.bt-cardb'); setTimeout(function () { if (!live()) return; [].forEach.call(bs, function (b) { b.classList.remove('open'); }); host.querySelector('.bt-left').textContent = ''; lock = false; }, 4000);
-    B.open = function () { if (lock) return; lock = true; [].forEach.call(bs, function (b) { b.classList.add('open'); }); setTimeout(function () { if (!live()) return; up = []; [].forEach.call(bs, function (b) { if (!b.classList.contains('yes')) b.classList.remove('open'); }); lock = false; }, 3000); };
+    var bs = host.querySelectorAll('.bt-cardb'), hide = function () { if (!live()) return; [].forEach.call(bs, function (b) { b.classList.remove('open'); }); host.querySelector('.bt-left').textContent = ''; lock = false; };
+    setTimeout(function () { if (document.getElementById('ov')) veil(function () { setTimeout(hide, 3000); }); else hide(); }, 4000); B.ready = function () { return !lock; };
     on('.bt-cardb', function (i, b) { if (lock || b.classList.contains('open')) return; b.classList.add('open'); up.push(i); h.sound('tap'); if (up.length < 2) return; var x = up[0], y = up[1]; up = []; if (p.cards[x] === p.cards[y]) { bs[x].classList.add('yes'); bs[y].classList.add('yes'); if (++got === p.cards.length / 2) end(); else h.sound('good'); } else { lock = true; setTimeout(function () { if (!live()) return; bs[x].classList.remove('open'); bs[y].classList.remove('open'); lock = false; }, 1100); } });
   } else if (p.kind === 'light') {
     var at = 0, busy = true; host.innerHTML = qhtml + '<div class="bt-lights">' + [0, 1, 2, 3].map(function (i) { return '<button class="bt-lt c' + i + '" data-i="' + i + '" aria-label="' + ['빨강', '파랑', '초록', '노랑'][i] + '"></button>'; }).join('') + '</div><div class="bt-left" aria-live="polite"></div><button class="bt-again">불빛 다시 보기</button>';
     var lt = host.querySelectorAll('.bt-lt'), msg = host.querySelector('.bt-left'), flash = function (i, ms) { lt[i].classList.add('on'); h.sound('tone', i); setTimeout(function () { lt[i].classList.remove('on'); }, ms); };
-    var run = function () { busy = true; at = 0; msg.textContent = '잘 보세요'; p.seq.forEach(function (s, i) { setTimeout(function () { if (live()) flash(s, 600); }, 700 + i * 950); }); setTimeout(function () { if (live()) { busy = false; msg.textContent = '이제 눌러 보세요'; } }, 700 + p.seq.length * 950); };
+    var run = function () { var hid = 0; busy = true; at = 0; msg.textContent = '잘 보세요'; p.seq.forEach(function (s, i) { setTimeout(function () { if (document.getElementById('ov')) hid = 1; if (live() && !hid) flash(s, 600); }, 700 + i * 950); }); setTimeout(function () { if (!live()) return; if (hid) { veil(run); return; } busy = false; msg.textContent = '이제 눌러 보세요'; }, 700 + p.seq.length * 950); };
+    B.ready = function () { return !busy; }; B.flash = flash; B.lightZero = function () { at = 0; msg.textContent = '이제 눌러 보세요'; };
     run(); host.querySelector('.bt-again').addEventListener('click', function () { if (live() && !busy && !over) run(); });
     on('.bt-lt', function (i, b) { if (busy) return; if (p.seq[at] !== i) { bad(b); setTimeout(function () { b.classList.remove('no'); }, 500); at = 0; msg.textContent = '처음부터 다시 눌러 보세요'; return; } flash(i, 250); at++; msg.textContent = at + ' / ' + p.seq.length; if (at === p.seq.length) end(); });
   } else if (p.kind === 'maze') {
     var S = 40, N = p.N, px = 0, py = 0, g = '', D = [[0, -1], [1, 0], [0, 1], [-1, 0]], trail = [[0, 0]];
     p.w.forEach(function (w, i) { var x = 4 + (i % N) * S, y = 4 + Math.floor(i / N) * S; if (w[0]) g += 'M' + x + ' ' + y + 'h' + S; if (w[3]) g += 'M' + x + ' ' + y + 'v' + S; if (w[1]) g += 'M' + (x + S) + ' ' + y + 'v' + S; if (w[2]) g += 'M' + x + ' ' + (y + S) + 'h' + S; });
-    host.innerHTML = qhtml + '<div class="bt-maze">' + '<svg viewBox="0 0 ' + (N * S + 8) + ' ' + (N * S + 8) + '" aria-hidden="true"><rect width="100%" height="100%" rx="8" fill="#FFFDF8"/><polyline class="gd" fill="none" stroke="#1971C2" stroke-width="5" stroke-dasharray="1 11" stroke-linecap="round"/><polyline class="tr" fill="none" stroke="#FFC078" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="' + g + '" stroke="#5C3D2E" stroke-width="5" stroke-linecap="round" fill="none"/><text x="' + (4 + (N - .5) * S) + '" y="' + (14 + (N - .5) * S) + '" font-size="28" text-anchor="middle">🏠</text><text class="me" font-size="28" text-anchor="middle">🐕</text></svg></div><div class="bt-arrows">' + [['왼쪽', 3, 180], ['위', 0, 270], ['아래', 2, 90], ['오른쪽', 1, 0]].map(function (a) { return '<button class="bt-o" data-i="' + a[1] + '" aria-label="' + a[0] + '"><svg viewBox="0 0 40 40" width="38" height="38" style="transform:rotate(' + a[2] + 'deg)" aria-hidden="true"><path d="M12 6 L32 20 L12 34Z" fill="#1f1a14"/></svg></button>'; }).join('') + '</div>';
+    host.innerHTML = qhtml + '<div class="bt-maze">' + '<svg viewBox="0 0 ' + (N * S + 8) + ' ' + (N * S + 8) + '" aria-hidden="true"><rect width="100%" height="100%" rx="8" fill="#FFFDF8"/><polyline class="tr" fill="none" stroke="#FFC078" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="' + g + '" stroke="#5C3D2E" stroke-width="5" stroke-linecap="round" fill="none"/><text x="' + (4 + (N - .5) * S) + '" y="' + (14 + (N - .5) * S) + '" font-size="28" text-anchor="middle">🏠</text><text class="me" font-size="28" text-anchor="middle">🐕</text></svg></div><div class="bt-arrows">' + [['왼쪽', 3, 180], ['위', 0, 270], ['아래', 2, 90], ['오른쪽', 1, 0]].map(function (a) { return '<button class="bt-o" data-i="' + a[1] + '" aria-label="' + a[0] + '"><svg viewBox="0 0 40 40" width="38" height="38" style="transform:rotate(' + a[2] + 'deg)" aria-hidden="true"><path d="M12 6 L32 20 L12 34Z" fill="#1f1a14"/></svg></button>'; }).join('') + '</div>';
     var me = host.querySelector('.me'), tr = host.querySelector('.tr'), put = function () { me.setAttribute('x', 4 + (px + .5) * S); me.setAttribute('y', 14 + (py + .5) * S); tr.setAttribute('points', trail.map(function (q) { return (4 + (q[0] + .5) * S) + ',' + (4 + (q[1] + .5) * S); }).join(' ')); }; put();
     B.mazeAt = function () { return [px, py]; };
     var go = function (d) { if (p.w[py * N + px][d]) { h.sound('bump'); return; } h.sound('tap'); // 갈림길이나 꺾이는 곳까지 쭉 가요
       do { px += D[d][0]; py += D[d][1]; var j = trail.length - 2; if (j >= 0 && trail[j][0] === px && trail[j][1] === py) trail.pop(); else trail.push([px, py]); var w = p.w[py * N + px], open = 4 - w[0] - w[1] - w[2] - w[3]; } while (!w[d] && open === 2 && !(px === N - 1 && py === N - 1));
       put(); if (px === N - 1 && py === N - 1) end(); };
     on('.bt-arrows .bt-o', function (d) { go(d); });
-    B.open = function () { // 집까지 가는 길을 점으로 보여 줘요
-      var Q = [[px, py]], from = {}, e; from[px + ',' + py] = 0; while (Q.length) { e = Q.shift(); if (e[0] === N - 1 && e[1] === N - 1) break; D.forEach(function (d, k) { var n = [e[0] + d[0], e[1] + d[1]]; if (!p.w[e[1] * N + e[0]][k] && from[n] === undefined) { from[n] = e; Q.push(n); } }); }
-      var pts = []; while (e) { pts.push((4 + (e[0] + .5) * S) + ',' + (4 + (e[1] + .5) * S)); e = from[e]; } host.querySelector('.gd').setAttribute('points', pts.join(' ')); };
     var sx, sy, mz = host.querySelector('.bt-maze'); mz.addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; }); mz.addEventListener('pointerup', function (e) { var dx = e.clientX - sx, dy = e.clientY - sy; if (!live() || over || Math.max(Math.abs(dx), Math.abs(dy)) < 18) return; go(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : 3) : (dy > 0 ? 2 : 0)); });
   } else if (p.kind === 'memo') {
     host.innerHTML = qhtml + '<div class="bt-fig">' + p.show + '</div><button class="bt-go">' + p.btn + '</button>';
     host.querySelector('.bt-go').addEventListener('click', function () { if (!live()) return; h.sound('tap'); var i = 0, nx = function () { if (i < p.next.length) draw(host, p.next[i++], h, live, nx); else done(); }; nx(); });
   }
 }
+
+/* ================= 도와주세요: 푸는 방법을 쉬운 말로 =================
+   답은 알려 주지 않아요. 종류마다 두세 줄. 고치고 싶으면 따옴표 안의 글만 바꾸면 돼요 */
+function plain(t) { return String(t || '').replace(/<br\s*\/?>/g, ' ').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim(); }
+function nj(n, a, b) { return n + ('013678'.indexOf(String(n).slice(-1)) >= 0 ? a : b); } // 숫자 뒤의 을/를, 이/가
+var HOW = {
+  date: function (p, q) {
+    if (/요일/.test(q)) return ['어제가 무슨 요일이었는지 떠올려요', '그다음 요일이 오늘이에요', '달력을 보고 와도 괜찮아요'];
+    if (/내일/.test(q)) return ['오늘이 며칠인지 먼저 떠올려요', '거기에 하루를 더해요', '달이 끝났으면 다음 달 1일이에요'];
+    if (/어제/.test(q)) return ['오늘이 며칠인지 먼저 떠올려요', '거기서 하루를 빼요'];
+    if (/계절/.test(q)) return ['창밖이 더운지 추운지 떠올려요', '지금 입고 있는 옷을 보세요', '지금과 어울리는 계절을 골라요'];
+    if (/년 전/.test(q)) return ['올해가 몇 년도인지 먼저 떠올려요', '거기서 ' + nj(parseInt(q, 10), '을', '를') + ' 빼면 돼요'];
+    return ['벽에 걸린 달력을 떠올려 보세요', '맨 위에 적힌 네 자리 숫자가 올해예요'];
+  },
+  season: function (p, q) {
+    return /낱말/.test(q) ? ['낱말 네 개를 하나씩 읽어요', '언제 보거나 먹던 것인지 떠올려요', '넷이 모두 어울리는 계절을 골라요'] :
+      ['보기의 날이 몇 월에 있는지 떠올려요', '봄 3~5월, 여름 6~8월', '가을 9~11월, 겨울 12~2월이에요'];
+  },
+  need: ['어떤 일인지 천천히 읽어요', '나라면 어떻게 할지 떠올려요', '가장 알맞은 것 하나를 골라요'],
+  cal: function (p, q) {
+    var m = q.match(/의 (\S+) 번째 (\S)요일/);
+    return ['맨 윗줄에서 “' + m[2] + '” 글자를 찾아요', '그 아래로 숫자를 따라 내려가요', '위에서 ' + m[1] + ' 번째 숫자를 고르면 돼요'];
+  },
+  clock: ['짧고 굵은 검은 바늘이 “시”예요', '길고 가는 주황 바늘이 “분”이에요', '긴 바늘은 1이면 5분, 2면 10분이에요'],
+  fill: ['그림의 이름을 소리 내어 말해요', '노란 칸에 들어갈 소리를 찾아요', '비슷한 글자가 많으니 천천히 보세요'],
+  cho: ['노란 칸에는 글자의 첫소리만 있어요', 'ㄱ은 “가, 고, 김, 국”이 될 수 있어요', '보기를 하나씩 맞춰 읽어 보세요'],
+  len: function (p, q) { return ['그림의 이름을 소리 내어 말해요', '손가락을 꼽으며 글자를 세어요', '“바람”은 두 글자, “아버지”는 세 글자예요']; },
+  prov: function (p) { return p.sub ? ['속담을 소리 내어 읽어요', '언제 쓰던 말인지 떠올려요', '그때와 어울리는 뜻을 골라요'] : ['아래에 적힌 뜻을 먼저 읽어요', '보기를 ○ 자리에 하나씩 넣어 읽어요', '귀에 익은 말을 고르면 돼요']; },
+  common: ['두 속담에 똑같은 말이 빠져 있어요', '보기를 ○ 자리에 넣어 읽어요', '두 줄이 다 말이 되는 것을 골라요'],
+  link: ['왼쪽에서 하나를 누르면 노래져요', '뒤에 이어지는 말을 오른쪽에서 눌러요', '아는 속담부터 해도 돼요'],
+  chain: ['가운데 낱말의 끝 글자를 봐요', '그 글자로 시작하는 낱말을 찾아요', '이렇게요: 사과 → 과자 → 자두'],
+  short: ['가진 돈을 큰 돈부터 모두 더해요', '물건 값에서 그 돈을 빼요', '남은 만큼이 더 필요한 돈이에요'],
+  addsub: function (p) { return /\+/.test(p.say) ? ['두 수를 더하는 문제예요', '뒤의 수를 나누어 더하면 쉬워요', '숫자를 누르고 확인을 눌러요'] : ['앞의 수에서 뒤의 수를 빼요', '뒤의 수를 나누어 빼면 쉬워요', '숫자를 누르고 확인을 눌러요']; },
+  run: ['왼쪽부터 차례대로 하나씩 해요', '+ 는 더하기, − 는 빼기예요', '나온 수로 그다음 계산을 이어 가요'],
+  sum: function (p) { return p.kind === 'many' ? ['먼저 수 하나를 골라 봐요', '만들 수에서 그 수를 빼요', '남은 수가 보기에 있으면 그 둘이에요'] : ['앞의 두 수를 먼저 더해요', '만들 수에서 그만큼 빼요', '남은 수가 빈칸에 들어가요']; },
+  change: ['물건 값을 모두 더해요', '낸 돈에서 그 값을 빼요', '남은 돈이 거스름돈이에요'],
+  group: ['무엇을 고르는지 먼저 읽어요', '그림마다 “이것도 그럴까?” 물어봐요', '맞는 것 세 개를 눌러요'],
+  sort: ['무엇을 고르는지 먼저 읽어요', '낱말을 하나씩 소리 내어 읽어요', '같은 종류 네 개를 눌러요'],
+  rule: function (p, q) {
+    if (/화살표/.test(q)) return ['화살표가 어느 쪽으로 도는지 봐요', '한 번에 얼마나 도는지 봐요', '똑같이 한 번 더 돌려 보세요'];
+    if (/점들/.test(q)) return ['점 하나만 골라 눈으로 따라가요', '점은 시계 방향으로 돌고 있어요', '한 번 더 돈 그림을 찾아요. 색도 보세요'];
+    if (/올 수/.test(q)) return ['옆에 있는 수와 얼마나 다른지 봐요', '늘 똑같은 만큼 커지고 있어요', '마지막 수에 그만큼 더해요'];
+    return ['왼쪽부터 모양을 말해 봐요', '똑같이 되풀이되는 묶음을 찾아요', '그 차례대로 다음 모양을 골라요'];
+  },
+  steps: ['맨 처음 올 것을 찾아 눌러요', '누르면 번호가 붙어요', '남은 것 중 그다음 것을 눌러요'],
+  shadow: ['위의 그림이 어느 쪽을 보는지 봐요', '모양이 다른 그림자는 빼요', '보는 쪽까지 같은 것을 골라요'],
+  rope: ['끈이 위아래로 몇 번 오가는지 세어요', '많이 오갈수록 펴면 더 길어요', '가장 많이 오가는 끈을 골라요'],
+  area: ['네모 조각이 몇 개인지 세어요', '조각 크기는 모두 똑같아요', '조각이 가장 많은 것을 골라요'],
+  path: ['길마다 지나는 칸을 세어요', '꺾인 다음에도 이어서 세어요', '칸이 가장 많은 길을 골라요'],
+  behind: function (p, q) { return /맨 위/.test(q) ? ['그림이 겹친 곳을 봐요', '가려진 그림은 아래에 있는 거예요', '하나도 안 가려진 그림을 찾아요'] : ['그림이 겹친 곳을 봐요', '가려진 그림이 아래에 있는 거예요', '옆 그림을 하나도 안 가린 그림을 찾아요']; },
+  stick: function (p, q) { return ['막대가 겹친 곳을 봐요', '하나도 안 가려진 막대가 맨 위예요', '맨 위부터 차례로 세어 내려가요']; },
+  maze: ['강아지를 🏠 집까지 데려가요', '화살표를 누르면 갈림길까지 쭉 가요', '막힌 길이면 되돌아 나오면 돼요'],
+  ox: ['글자를 읽어요. 무슨 색 이름일까요?', '이번에는 글자에 칠한 색을 봐요', '둘이 같으면 O, 다르면 X를 눌러요'],
+  same: ['찾을 글자를 소리 내어 읽어요', '왼쪽 위부터 한 줄씩 봐요', '한 획만 달라도 다른 글자예요'],
+  count: ['세어야 할 그림만 봐요', '왼쪽 위부터 한 줄씩 세어요', '손가락으로 짚으며 세면 쉬워요'],
+  odd: ['그림들이 어느 쪽을 보는지 봐요', '한 줄씩 천천히 살펴요', '혼자 반대쪽을 보는 것을 눌러요'],
+  trail: function (p, q) { return /번갈아/.test(q) ? ['숫자 1을 누르고, 다음은 “가”예요', '그다음은 2, 또 그다음은 “나”예요', '숫자와 글자를 하나씩 번갈아 눌러요'] : ['1을 찾아서 눌러요', '그다음 2, 3, 4 차례로 찾아요', '서두르지 않아도 괜찮아요']; },
+  pair: ['카드 두 장을 뒤집어 봐요', '같은 그림이면 그대로 남아요', '다르면 덮이니 자리를 기억해 두세요'],
+  light: ['불이 켜지는 차례를 잘 봐요', '“빨강, 파랑…” 하고 말하며 외워요', '다 켜지면 같은 차례로 눌러요'],
+  story: [['이야기를 소리 내어 읽어요', '주황색 글자를 잘 기억해요', '다 외웠으면 아래 주황 단추를 눌러요'], ['방금 읽은 이야기를 떠올려요', '머릿속에 그림을 그려 보세요', '떠오르는 것을 고르면 돼요']],
+  back: [['숫자를 소리 내어 여러 번 읽어요', '끝에서부터 거꾸로도 말해 봐요', '다 외웠으면 아래 주황 단추를 눌러요'], ['맨 끝에 본 숫자부터 눌러요', '1, 2, 3을 보았다면 3, 2, 1이에요', '다 눌렀으면 확인을 눌러요']]
+};
+B.how = function () { var c = B.cur, s = B.step, h = HOW[c.type.id]; if (c.kind === 'memo') h = h[s === c ? 0 : 1]; return typeof h === 'function' ? h(s, plain(s.q)) : h; };
+
+/* ================= 손가락이 풀어 주기 (아이템) =================
+   손가락이 사람처럼 눌러 보이며 앞부분만 풀어 줘요. 마지막은 늘 직접 풀게 남겨 둬요
+   걸음 하나 = { to: 가리킬 곳, say: 하는 말, act: 누를 때 할 일, w: 기다리는 시간 }, 맨 끝의 글은 남기는 물음 */
+var CNAME = { '#D6201F': '빨강', '#1860B8': '파랑', '#22803A': '초록', '#6B34D9': '보라' }, NTHW = ['첫', '두', '세', '네', '다섯'], CNT = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열', '열한', '열두'];
+function qa(s, e) { return [].slice.call((e || B.host).querySelectorAll(s)); }
+function q1(s) { return B.host.querySelector(s); }
+function mid(e, fx, fy) { var r = e.getBoundingClientRect(); return [r.left + r.width * (fx == null ? .5 : fx), r.top + r.height * (fy == null ? .55 : fy)]; }
+function onSvg(sv, x, y) { var m = sv.getScreenCTM(); return [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]; }
+function hit(b) { return function () { b.click(); }; }
+function cross(b) { return function () { b.classList.remove('no'); b.classList.add('out'); }; }
+function badge(b, n) { var o = b.querySelector('.bt-n'); if (o) o.remove(); b.insertAdjacentHTML('afterbegin', '<i class="bt-n cn">' + n + '</i>'); }
+function lb(p, i) { return plain(p.opts[i]); }
+function names(p, i) { var t = lb(p, i), m = t.match(/[가-힣]+/); if (m) return m[0]; var f = PIC.filter(function (x) { return t.indexOf(x.e) === 0; })[0]; return f ? f.w : ''; }
+var WHY = { // 틀린 보기를 지우면서 하는 말
+  season: function (p, i) { var o = lb(p, i), k = Object.keys(DAYS).filter(function (s) { return DAYS[s].indexOf(o) >= 0; })[0]; return k ? josa(o, '은', '는') + ' ' + k + '에 있어요' : ''; },
+  fill: function (p, i) { return '“' + qa('.bt-tiles i').map(function (e) { return e.classList.contains('q') ? lb(p, i) : e.textContent; }).join('') + '”? 그림과 달라요'; },
+  cho: function (p, i) { return josa(lb(p, i), '은', '는') + ' 첫소리가 달라요'; },
+  prov: function (p, i) { return p.sub ? '' : '“' + plain(p.q).replace(/○+/, lb(p, i)) + '”? 어색해요'; },
+  common: function (p, i) { return '“' + plain(qa('.bt-two p')[0].textContent).replace(/○+/g, lb(p, i)) + '”? 어색해요'; },
+  chain: function (p, i) { return '“' + lb(p, i) + '”' + (hasEnd(lb(p, i)) ? '은' : '는') + ' “' + lb(p, i)[0] + '”' + ro(lb(p, i)[0]).slice(1) + ' 시작해요'; },
+  shadow: function (p, i) { return /flip/.test(p.opts[i]) ? '보는 쪽이 반대예요' : '모양이 달라요'; },
+  len: function (p, i) { var w = names(p, i); return w.split('').join('·') + ', ' + CNT[w.length] + ' 글자라 아니에요'; },
+  group: function (p, i) { return josa(names(p, i), '은', '는') + ' 여기에 안 맞아요'; },
+  sort: function (p, i) { return josa(names(p, i), '은', '는') + ' 여기에 안 맞아요'; },
+  same: function () { return '비슷하지만 다른 글자예요'; },
+  story: function () { return '이건 아니었어요'; }
+}, YES = {
+  len: function (p, i) { var w = names(p, i); return w.split('').join('·') + ', ' + CNT[w.length] + ' 글자! 맞아요'; },
+  group: function (p, i) { return names(p, i) + ', 맞아요!'; }, sort: function (p, i) { return names(p, i) + ', 맞아요!'; }, same: function () { return '여기 있네요!'; }
+};
+function wrongs(p) { var b = qa('.bt-o'); return range(p.opts.length).filter(function (i) { return p.a.indexOf(i) < 0 && !b[i].classList.contains('out'); }); }
+function strike(p, id, n, keepText) { // 틀린 보기 n개를 이유와 함께 지우기
+  var b = qa('.bt-o'), ws = wrongs(p), no = ws.filter(function (i) { return b[i].classList.contains('no'); }), rest = mix(ws.filter(function (i) { return no.indexOf(i) < 0; }));
+  if (id === 'shadow') rest.sort(function (x, y) { return /flip/.test(p.opts[x]) - /flip/.test(p.opts[y]); });
+  return no.concat(rest).slice(0, n).map(function (i, k) { return { to: b[i], say: (WHY[id] && WHY[id](p, i)) || (k ? '이것도 아니에요' : '이건 아니에요'), act: cross(b[i]) }; });
+}
+var BASE = {
+  one: function (p, id) {
+    var w = wrongs(p).length; if (!w) return '남은 하나를 눌러 보세요'; if (w > 6 || (id === 'odd' && w > 3)) return ODD(p);
+    return strike(p, id, w > 1 ? w - 1 : 1).concat(w > 1 ? '둘 중에 어느 쪽일까요?' : '남은 하나를 눌러 보세요');
+  },
+  many: function (p, id) {
+    var b = qa('.bt-o'), left = p.a.filter(function (i) { return !b[i].classList.contains('yes'); }), w = wrongs(p).length; if (left.length < 2) { if (!w) return '남은 하나를 눌러 보세요'; return strike(p, id, w > 2 ? w - 2 : w).concat(w > 2 ? '남은 것 중에 하나 더 있어요' : '남은 하나를 눌러 보세요'); }
+    var n = Math.floor(left.length / 2), s = strike(p, id, w > 1 ? 1 : 0); mix(left).slice(0, n).forEach(function (i) { s.push({ to: b[i], say: YES[id] ? YES[id](p, i) : '이거예요', act: hit(b[i]) }); });
+    return s.concat('이제 ' + CNT[left.length - n] + ' 개 남았어요. 찾아 보세요');
+  },
+  order: function (p) {
+    var b = qa('.bt-o'), k = qa('.bt-o.yes').length, left = p.order.length - k; if (left < 2) return '마지막 하나예요. 눌러 보세요';
+    var n = p.num ? Math.min(2, left - 1) : Math.max(1, Math.min(4, left - 3)), s = p.order.slice(k, k + n).map(function (i, j) { var t = lb(p, i); return { to: b[i], say: p.num ? (k + j ? '그다음은 “' : '맨 처음은 “') + t + '”' : j ? '' : '“' + t + '”부터 찾아볼게요', act: hit(b[i]) }; });
+    return s.concat(p.num ? '그다음은 무엇일까요?' : '“' + lb(p, p.order[k + n]) + '”부터 이어서 눌러 보세요');
+  },
+  pad: function (p) { // 앞의 숫자부터 하나씩 눌러 줘요
+    var t = plain(q1('.bt-ans').textContent), ok = p.a.indexOf(t) === 0 && t.length < p.a.length ? t.length : 0, s = [], B2 = function (n) { return q1('.bt-pad [data-n="' + n + '"]'); }, j;
+    if (p.a.length - ok < 2) return '숫자 하나만 더 누르면 돼요';
+    for (j = 0; j < t.length - ok; j++) s.push({ to: B2('x'), say: j ? '' : '먼저 지울게요', act: hit(B2('x')) });
+    s.push({ to: B2(p.a[ok]), say: (ok ? '그다음 숫자는 ' : '첫 숫자는 ') + nj(p.a[ok], '이에요', '예요'), act: hit(B2(p.a[ok])) }); return s.concat('다음 숫자는 무엇일까요?');
+  },
+  link: function (p) {
+    var ls = qa('.l').filter(function (x) { return !x.classList.contains('set'); }), n = ls.length; if (n < 2) return '남은 짝을 이어 보세요'; var s = [];
+    mix(ls).slice(0, n > 3 ? 2 : 1).forEach(function (l, j) { var i = l.dataset.i, r = q1('.r[data-i="' + i + '"]'); s.push({ to: l, say: '“' + p.left[i] + '”…', act: hit(l) }, { to: r, say: '“' + p.right[i] + '”!', act: hit(r) }); }); return s.concat('나머지도 이어 보세요');
+  },
+  ox: function (p) {
+    var c = B.at(), left = p.cards.length - c; if (left < 2) return '마지막 한 장이에요. 직접 해 보세요';
+    var s = []; range(Math.min(2, left - 1)).forEach(function (j) { var k = p.cards[c + j], col = CNAME[(k.h.match(/#[0-9A-F]{6}/) || [])[0]], t = plain(k.h); s.push({ to: q1('.bt-card'), say: '글자는 “' + t + '”, 칠한 색은 ' + col }, { to: q1(k.a ? '.o' : '.x'), say: k.a ? '둘이 같으니 O' : '둘이 다르니 X', act: hit(q1(k.a ? '.o' : '.x')) }); }); return s.concat('다음 글자도 읽고, 색을 보세요');
+  },
+  pair: function (p) {
+    var b = qa('.bt-cardb'), rest = range(b.length).filter(function (i) { return !b[i].classList.contains('yes'); }), up = rest.filter(function (i) { return b[i].classList.contains('open'); }), n = rest.length / 2; if (n < 2) return '마지막 짝이에요. 직접 뒤집어 보세요';
+    var seen = {}, s = [], ps = up.concat(mix(rest.filter(function (i) { return up.indexOf(i) < 0; }))), t = n > 4 ? 2 : 1, i;
+    for (i = 0; i < ps.length && t; i++) { var c = p.cards[ps[i]]; if (seen[c]) continue; seen[c] = 1; t--; var m = rest.filter(function (k) { return k !== ps[i] && p.cards[k] === c; })[0]; if (up.indexOf(ps[i]) < 0) s.push({ to: b[ps[i]], say: '하나를 뒤집어 볼게요', act: hit(b[ps[i]]) }); s.push({ to: b[m], say: '같은 그림이 여기 있었네요', act: hit(b[m]) }); } return s.concat('나머지 짝도 찾아 보세요');
+  },
+  light: function (p) {
+    var g = ['빨강', '파랑', '초록', '노랑'], l = qa('.bt-lt'); B.lightZero();
+    return p.seq.map(function (c, i) { return { to: l[c], say: (i ? '그다음 ' : '먼저 ') + g[c], act: function () { B.flash(c, 700); }, w: 900 }; }).concat('손가락이 누른 차례대로 눌러 보세요');
+  },
+  maze: function (p) { // 집까지 가는 길의 앞쪽 절반만
+    var N = p.N, D = [[0, -1], [1, 0], [0, 1], [-1, 0]], A = B.mazeAt(), x = A[0], y = A[1], Q = [[N - 1, N - 1]], dist = {}, ds = [], e; dist[(N - 1) + ',' + (N - 1)] = 0;
+    while (Q.length) { e = Q.shift(); D.forEach(function (d, k) { var n = [e[0] + d[0], e[1] + d[1]]; if (!p.w[e[1] * N + e[0]][k] && dist[n] === undefined) { dist[n] = dist[e] + 1; Q.push(n); } }); }
+    while (x !== N - 1 || y !== N - 1) { var d = range(4).filter(function (k) { return !p.w[y * N + x][k] && dist[[x + D[k][0], y + D[k][1]]] < dist[[x, y]]; })[0], w; ds.push(d); do { x += D[d][0]; y += D[d][1]; w = p.w[y * N + x]; } while (!w[d] && w[0] + w[1] + w[2] + w[3] === 2 && !(x === N - 1 && y === N - 1)); }
+    if (ds.length < 2) return '한 번만 더 누르면 집이에요'; var nm = ['위쪽', '오른쪽', '아래쪽', '왼쪽'];
+    return ds.slice(0, Math.min(5, Math.ceil((ds.length - 1) / 2))).map(function (k) { var b = q1('.bt-arrows [data-i="' + k + '"]'); return { to: b, say: '길이 난 ' + nm[k] + '으로', act: hit(b) }; }).concat('여기서부터 집을 찾아가 보세요');
+  }
+};
+function ODD(p) { // 다른 하나 찾기: 없는 줄부터 지워요
+  var b = qa('.bt-o'), r = Math.floor(p.a[0] / 4), rows = range(b.length / 4).filter(function (k) { return k !== r && !b[k * 4].classList.contains('out'); });
+  return mix(rows).slice(0, rows.length > 1 ? rows.length - 1 : 1).map(function (k, j) { return { to: b[k * 4], then: b[k * 4 + 3], say: j ? '이 줄에도 없어요' : '이 줄은 모두 같은 쪽을 봐요', act: function () { for (var i = 0; i < 4; i++) cross(b[k * 4 + i])(); } }; }).concat(rows.length > 1 ? '남은 두 줄에 숨어 있어요' : '남은 한 줄에 숨어 있어요');
+}
+/* 처음 한 번은 그 문제에 맞게 풀이 순서를 보여 줘요. 여기 없는 종류는 위의 BASE대로 해요 */
+var FIRST = {
+  date: function (p, q) {
+    var d = new Date(), t = q1('.bt-q'), y = d.getFullYear(), now = '오늘은 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일이에요';
+    if (/요일/.test(q)) return [{ to: t, say: '어제는 ' + '일월화수목금토'[(d.getDay() + 6) % 7] + '요일이었어요' }, '그럼 오늘은 무슨 요일일까요?'];
+    if (/내일/.test(q)) return [{ to: t, say: now }, '여기에 하루를 더하면 며칠일까요?']; if (/어제/.test(q)) return [{ to: t, say: now }, '여기서 하루를 빼면 며칠일까요?'];
+    if (/년 전/.test(q)) return [{ to: t, say: '올해는 ' + y + '년이에요' }, y + '에서 ' + nj(parseInt(q, 10), '을', '를') + ' 빼면 몇일까요?']; if (/올해/.test(q)) return [{ to: t, say: '작년은 ' + (y - 1) + '년이었어요' }, '그럼 올해는 몇 년도일까요?'];
+  },
+  season: function (p, q) { if (!/낱말/.test(q)) return; var w = qa('.bt-words span'); return [{ to: w[0], say: '“' + w[0].textContent + '”' }, { to: w[1], say: '“' + w[1].textContent + '”… 언제일까요?' }].concat(BASE.one(p, 'x')); },
+  cal: function (p, q) {
+    var m = q.match(/의 (\S+) 번째 (\S)요일/), n = NTHW.indexOf(m[1]), w = '일월화수목금토'.indexOf(m[2]), c = qa('.bt-cal td.w' + w), s = [{ to: q1('.bt-cal th.w' + w), say: '먼저 “' + m[2] + '”을 찾아요'.replace('을', hasEnd(m[2]) ? '을' : '를'), act: function () { q1('.bt-cal th.w' + w).classList.add('bt-mk'); } }];
+    c.slice(0, n).forEach(function (e, i) { s.push({ to: e, say: NTHW[i] + ' 번째', act: function () { e.classList.add('bt-mk'); } }); }); return s.concat(n ? '그다음 칸이 ' + m[1] + ' 번째예요. 며칠일까요?' : '바로 아래 첫 숫자는 며칠일까요?');
+  },
+  clock: function (p) {
+    var r = lb(p, p.a[0]).match(/(\d+)시(?: (\d+)분)?/), h = r[1], m = +(r[2] || 0), sv = q1('.bt-fig svg'), l = qa('.bt-fig line'), at = function (e) { return function () { return onSvg(sv, +e.getAttribute('x2'), +e.getAttribute('y2')); }; };
+    return [{ to: at(l[0]), say: '짧은 바늘은 ' + (m ? nj(h, '을', '를') + ' 지났어요' : nj(h, '을', '를') + ' 가리켜요') + '. ' + h + '시!' }, { to: at(l[1]), say: '긴 바늘은 ' + nj(m / 5 || 12, '을', '를') + ' 가리켜요' }, m ? '숫자 하나에 5분이면, ' + nj(m / 5, '은', '는') + ' 몇 분일까요?' : '12를 가리키면 딱 그 시예요. 몇 시일까요?'];
+  },
+  fill: function (p) { return [{ to: q1('.bt-side .bt-e'), say: '이 그림의 이름은 무엇일까요?', w: 2200 }].concat(BASE.one(p, 'fill')); },
+  chain: function (p) { var e = q1('.bt-chain b'), s = BASE.one(p, 'chain'); s[s.length - 1] = '“' + e.textContent + '”' + ro(e.textContent).slice(1) + ' 이어지는 것은 어느 쪽일까요?'; return [{ to: e, say: '끝 글자가 “' + e.textContent + '”' + (hasEnd(e.textContent) ? '이에요' : '예요') }].concat(s); },
+  shadow: function (p) { var s = BASE.one(p, 'shadow'); s[s.length - 1] = '보는 쪽까지 같은 것은 어느 쪽일까요?'; return s; },
+  short: function (p) { var v = p.say.match(/[\d,]+원/g); var t = 0, b = qa('.bt-money span'), s = b.map(function (e, i) { t += +e.textContent.replace(/,/g, ''); return { to: e, say: won(t), w: i === b.length - 1 ? 1300 : 420, act: function () { e.classList.add('bt-mk'); } }; }); return s.concat([{ to: q1('.bt-shop b'), say: '가진 돈은 ' + v[1] + ', 물건은 ' + v[0] }, v[0] + '에서 ' + v[1] + '을 빼면 얼마일까요?']); },
+  change: function (p) { var v = p.say.match(/[\d,]+원/g), r = qa('.bt-bill2 div'), n = r.length; return [{ to: r[0], say: '물건 값을 모두 더해 볼게요' }].concat(r.slice(1, n - 1).map(function (e, i) { return { to: e, say: i === n - 3 ? '모두 ' + v[1] + '이에요' : '여기도 더하고' }; }), [{ to: r[n - 1], say: '낸 돈은 ' + v[0] + '이에요' }, v[0] + '에서 ' + v[1] + '을 빼면 얼마일까요?']); },
+  addsub: function (p) {
+    var m = p.say.match(/(\d+) ([+−]) (\d+)/), a = +m[1], b = +m[3], pl = m[2] === '+', T = b - b % 10, O = b % 10, f = q1('.bt-big'), k = pl ? (10 - a % 10) % 10 : a % 10, one, rest, s = pl ? 1 : -1;
+    if (T && O) { one = T; rest = O; } else if (!T && k && k < O) { one = k; rest = O - k; } else return [{ to: f, say: '손가락을 하나씩 꼽아 보세요' }, { to: f, say: a + (pl ? ' 다음은 ' : ' 앞은 ') + nj(a + s, '이에요', '예요') }, pl ? a + '에서 ' + b + '만큼 더 세면 몇일까요?' : a + '에서 ' + b + '만큼 거꾸로 세면요?'];
+    return [{ to: f, say: nj(b, '을', '를') + ' ' + nj(one, '과', '와') + ' ' + nj(rest, '으로', '로').replace(/([178])으로$/, '$1로') + ' 나눠요' }, { to: f, say: a + (pl ? ' 더하기 ' : ' 빼기 ') + nj(one, '은', '는') + ' ' + (a + s * one) }, (a + s * one) + (pl ? '에 ' : '에서 ') + nj(rest, '을', '를') + (pl ? ' 더하면 몇일까요?' : ' 빼면 몇일까요?')];
+  },
+  run: function (p) {
+    var n = p.say.split('=')[0].match(/[+−]?\s?\d+/g).map(function (x) { return +x.replace('−', '-').replace(/\s/g, '').replace('+', ''); }), c = qa('.bt-run span'), v = n[0], s = [], say = function (a, d) { return a + (d > 0 ? ' 더하기 ' : ' 빼기 ') + nj(Math.abs(d), '은', '는') + ' '; };
+    n.slice(1, -1).forEach(function (d, i) { var t = v + d; s.push({ to: c[i + 1], say: say(v, d) + t, act: function () { c[i + 1].textContent = t; c[i + 1].classList.remove('q'); } }); v = t; }); return s.concat(say(v, n[n.length - 1]) + '몇일까요?');
+  },
+  sum: function (p) {
+    var v = p.say.match(/\d+/g).map(Number), b = qa('.bt-o'); if (p.kind === 'one') return [{ to: q1('.bt-big'), say: v[0] + ' 더하기 ' + nj(v[1], '은', '는') + ' ' + nj(v[0] + v[1], '이에요', '예요') }, v[3] + '에서 ' + nj(v[0] + v[1], '을', '를') + ' 빼면 몇일까요?'];
+    if (qa('.bt-o.yes').length) return; var i = p.a[rnd(2)], x = +lb(p, i); return [{ to: b[i], say: '먼저 ' + nj(x, '을', '를') + ' 골라 볼게요', act: hit(b[i]) }, v[2] + '에서 ' + nj(x, '을', '를') + ' 빼면 몇일까요?'];
+  },
+  rule: function (p, q) {
+    var c, s = [], L; if (/올 수/.test(q)) { c = qa('.bt-run span'); var n = c.slice(0, 4).map(function (e) { return +e.textContent; }), d = n[1] - n[0]; return [{ to: c[1], say: n[0] + '에서 ' + nj(n[1], '은', '는') + ' ' + d + '만큼 커졌어요' }, { to: c[2], say: n[1] + '에서 ' + n[2] + '도 ' + d + '만큼 커졌어요' }, { to: c[3], say: '여기도 똑같아요' }, n[3] + '보다 ' + d + '만큼 큰 수는 몇일까요?']; }
+    if (/화살표/.test(q)) { c = qa('.bt-fig .bt-ar'); L = c.map(function (e) { return +e.style.transform.match(/-?\d+/)[0]; }); var t = L[1] - L[0]; return [{ to: c[0], say: '여기서 시작해요' }, { to: c[1], say: t < 0 ? '왼쪽으로 돌았어요' : t < 60 ? '오른쪽으로 조금 돌았어요' : '오른쪽으로 돌았어요' }, { to: c[2], say: '똑같이 한 번 더 돌았어요' }, '한 번 더 돌면 어느 쪽을 볼까요?']; }
+    if (/점들/.test(q)) return qa('.bt-seq>span').slice(0, 3).map(function (e, i) { return { to: qa('circle', e)[0], say: ['이 색 점만 따라가 볼게요', '여기로 옮겨 갔어요', '또 이렇게 돌았어요'][i] }; }).concat('다음에는 이 점이 어디로 갈까요?');
+    c = qa('.bt-seq>span').slice(0, 7); var h = c.map(function (e) { return e.innerHTML; }); for (L = 2; L < 5; L++) if (range(7 - L).every(function (i) { return h[i] === h[i + L]; })) break;
+    range(L * 2 > 7 ? 7 : L * 2).forEach(function (i) { s.push({ to: c[i], say: i === 0 ? '여기부터' : i === L - 1 ? '여기까지가 한 묶음이에요' : i === L ? '여기부터 똑같이 되풀이돼요' : '', act: function () { c[i].classList.add(i < L ? 'g1' : 'g2'); } }); }); return s.concat('? 자리에는 무엇이 올까요?');
+  },
+  rope: function (p) { var b = qa('.bt-o'), n = b.map(function (e) { return e.querySelector('path').getAttribute('d').match(/V/g).length; }); return wrongs(p).sort(function (x, y) { return n[x] - n[y]; }).slice(0, 2).map(function (i) { return { to: b[i], say: '이 끈은 위아래로 ' + CNT[n[i]] + ' 번 지나가요', act: function () { badge(b[i], n[i]); } }; }).concat('남은 끈도 세어 보세요'); },
+  area: function (p) {
+    var b = qa('.bt-o'), n = b.map(function (e) { return qa('rect', e).length; }), s = []; wrongs(p).sort(function (x, y) { return n[x] - n[y]; }).slice(0, 2).forEach(function (i, j) { qa('rect', b[i]).forEach(function (r, k, l) { s.push({ to: r, say: k === l.length - 1 ? '이 천은 ' + CNT[n[i]] + ' 조각이에요' : k || j ? '' : '조각을 하나씩 세어요', w: k === l.length - 1 || !(k || j) ? 0 : 130, act: function () { r.setAttribute('fill', '#fff'); if (k === l.length - 1) badge(b[i], n[i]); } }); }); }); return s.concat('남은 천도 세어 보세요');
+  },
+  path: function (p) {
+    var b = qa('.bt-o'), g = qa('.bt-fig path'), sv = q1('.bt-fig svg'), n = g.map(function (e) { return Math.round(e.getTotalLength() / 26); }), i = wrongs(p).sort(function (x, y) { return n[x] - n[y]; })[0], s = [], c = plain(b[i].textContent); c = { '빨강': '빨간', '파랑': '파란' }[c] || c + '색';
+    range(n[i]).forEach(function (k) { s.push({ to: function () { var q = g[i].getPointAtLength((k + .5) * 26); return onSvg(sv, q.x, q.y); }, say: k ? '' : c + ' 길을 세어 볼게요', tap: 1, w: k ? 130 : 0 }); }); s.push({ to: b[i], say: c + ' 길은 ' + n[i] + '칸이에요', act: function () { badge(b[i], n[i]); } }); return s.concat('다른 길도 칸을 세어 보세요');
+  },
+  behind: function (p, q) {
+    var up = /맨 위/.test(q), g = [].slice.call(q1('.bt-fig svg').children), b = qa('.bt-o'), fl = function (e) { return e.getAttribute('fill'); }, c = function (e) { var r = e.getBBox(); return [r.x + r.width / 2, r.y + r.height / 2]; }, sv = q1('.bt-fig svg'), s = [];
+    var n_ = 0; (up ? [0, 1, 2] : [3, 2, 1]).forEach(function (j) { var k = up ? j + 1 : j - 1, A = c(g[j]), Z = c(g[k]), o = b.filter(function (x) { return fl(x.querySelector('svg').firstElementChild) === fl(g[j]); })[0]; if (!o || o.classList.contains('out') || n_ >= Math.min(2, wrongs(p).length - 1)) return; n_++; s.push({ to: function () { return onSvg(sv, (A[0] + Z[0]) / 2, (A[1] + Z[1]) / 2); }, say: up ? '여기를 보세요. 옆 그림에 가려졌어요' : '여기를 보세요. 옆 그림을 가렸어요' }, { to: o, say: '그러니 이건 맨 ' + (up ? '위' : '아래') + '가 아니에요', act: cross(o) }); }); return s.concat('둘 중에 어느 쪽일까요?');
+  },
+  stick: function (p, q) {
+    var n = /두 번째/.test(q) ? 2 : 3, g = qa('.bt-fig g'), b = qa('.bt-o'), s = []; range(n - 1).forEach(function (k) { var r = g[3 - k].firstElementChild, o = b.filter(function (x) { return x.querySelector('.bt-dot').style.background.replace(/\s/g, '') === rgb(r.getAttribute('fill')); })[0], t = COL.filter(function (c) { return c[1] === r.getAttribute('fill'); })[0][0]; s.push({ to: function () { return mid(r); }, say: k ? '바로 아래에 ' + t + '. 두 번째예요' : '안 가려진 ' + t + '이 맨 위예요'.replace(/^이/, hasEnd(t) ? '이' : '가') }); if (o && b.length > 3) s.push({ to: o, say: '', act: cross(o) }); }); // 쉬움에서는 그 보기가 없을 수 있어요 return s.concat('그 바로 아래 막대는 무슨 색일까요?');
+  },
+  count: function (p) { var e = qa('.bt-count span').filter(function (x) { return x.textContent === p.e; }), n = Math.max(2, e.length - 3); return e.slice(0, n).map(function (x, i) { return { to: x, say: i ? i === n - 1 ? '여기까지 ' + CNT[n] + ' 개예요' : '' : '하나씩 짚으며 세어요', act: function () { x.classList.add('bt-mk'); } }; }).concat(CNT[n] + ' 개 다음부터 이어서 세어 보세요'); }
+};
+function rgb(h) { return 'rgb(' + [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }).join(',') + ')'; }
+B.demo = function (foot, end) { // 손가락을 움직여요. 풀어 줄 것이 없으면 그 까닭을 글로 돌려줘요
+  if (B.busy || !B.host || !B.host.isConnected) return '';
+  var host = B.host, p = B.step, id = B.cur.type.id, my = gen, list; if (p.kind === 'memo') return '문제가 나오면 쓸 수 있어요';
+  var make = function () { var f = B.used ? null : FIRST[id]; return (f && f(p, plain(p.q))) || BASE[p.kind](p, id); };
+  if (B.ready && !B.ready()) list = null; else { list = make(); if (typeof list === 'string') return list; }
+  B.busy = 1; var app = host.parentNode, sh = document.createElement('div'), hd = document.createElement('div'), say = document.createElement('div');
+  sh.className = 'bt-shield'; hd.className = 'bt-hand'; hd.innerHTML = '<i></i><span>👆</span>'; say.className = 'bt-say'; say.setAttribute('role', 'status'); hd.style.opacity = 0; [sh, say, hd].forEach(function (e) { app.appendChild(e); });
+  var r = foot.getBoundingClientRect(); say.style.left = r.left + 'px'; say.style.width = r.width + 'px'; say.style.top = (r.top - 5) + 'px'; say.style.minHeight = (r.height + 7) + 'px';
+  var tell = function (t) { say.textContent = t; say.style.fontSize = ''; var f = parseFloat(getComputedStyle(say).fontSize); while (say.offsetHeight > window.innerHeight - r.top + 2 && f > 13) say.style.fontSize = (f -= .5) + 'px'; };
+  var ok = function () { return my === gen && host.isConnected; }, off = function () { B.busy = 0; [sh, hd].forEach(function (e) { e.remove(); }); };
+  var go = function (i) {
+    if (!ok()) { off(); say.remove(); return; } var s = list[i];
+    if (typeof s === 'string') { // 남은 것은 직접: 무언가 누르면 글이 사라져요
+      tell('👉 ' + s); say.classList.add('ask'); off(); var bye = function () { if (say.isConnected) say.remove(); document.removeEventListener('pointerdown', bye, true); }; setTimeout(function () { document.addEventListener('pointerdown', bye, true); }, 60); if (end) end(); return;
+    }
+    var xy = typeof s.to === 'function' ? s.to() : mid(s.to), w0 = hd.offsetWidth; hd.style.opacity = 1; hd.style.transform = 'translate(' + (xy[0] - w0 * .42) + 'px,' + (xy[1] - w0 * .06) + 'px)'; if (s.say) setTimeout(function () { if (ok()) tell(s.say); }, i ? 330 : 0); // 손가락이 닿을 즈음에 말해요
+    var quick = !s.say && s.w; setTimeout(function () {
+      if (!ok()) { off(); say.remove(); return; }
+      if (s.then) { xy = mid(s.then); hd.style.transform = 'translate(' + (xy[0] - w0 * .42) + 'px,' + (xy[1] - w0 * .06) + 'px)'; }
+      setTimeout(function () { if (!ok()) { off(); say.remove(); return; } hd.classList.remove('tap'); void hd.offsetWidth; hd.classList.add('tap'); if (s.act) s.act(); setTimeout(function () { go(i + 1); }, s.w || (s.say ? 650 + s.say.length * 62 : 330)); }, s.then ? 560 : 0);
+    }, quick ? 330 : 620);
+  };
+  var from = Date.now(), wait = function () { if (!ok()) { off(); say.remove(); return; } if (B.ready && !B.ready() && Date.now() - from < 15000) { tell('먼저 잘 봐 두세요'); setTimeout(wait, 250); return; } if (!list) { list = make(); if (typeof list === 'string') list = [list]; } B.used++; go(0); };
+  wait(); return true;
+};
 })();

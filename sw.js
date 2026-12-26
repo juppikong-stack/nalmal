@@ -1,5 +1,5 @@
 /* 두뇌튼튼 낱말놀이 - 인터넷이 없어도 열리게 해 주는 파일 (고칠 필요 없음) */
-var CACHE = 'nalmal-v11';
+var CACHE = 'nalmal-v12';
 var FILES = ['./', './index.html', './art.js', './words.js', './tips.js', './brain.js', './music.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
